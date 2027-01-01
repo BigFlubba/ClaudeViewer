@@ -15,6 +15,11 @@ name: Publish Docker image
 # NOTE: this workflow only fires on release/dispatch events, so it never runs
 # on pull requests — a PR that changes it will show no result here by design.
 # After merging, verify by dispatching it manually.
+#
+# release-please.yml also dispatches this workflow (workflow_dispatch with
+# publish_latest=true) for releases it cuts: releases created with
+# GITHUB_TOKEN do not trigger other workflows, so the release: trigger above
+# never hears about release-please cuts and the dispatch step fills that gap.
 
 on:
   release:
