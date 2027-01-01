@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="light">
+<html lang="zh" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <!--
@@ -900,7 +900,7 @@ let curTab='convs',curMemSection='';
 // LocalStorage state
 let favorites=new Set(JSON.parse(localStorage.getItem('cv_favs')||'[]'));
 let tags=JSON.parse(localStorage.getItem('cv_tags')||'{}');
-let darkMode=localStorage.getItem('cv_dark')==='1';
+let darkMode=localStorage.getItem('cv_dark')!=='0'; // fork: dark by default — only an explicit '0' (user chose light) turns it off
 let filterFav=false,filterTag='';
 let dayFilter='';
 // v5.7: 全空对话（导出数据里每条消息都是空的）默认收起，避免污染列表；
