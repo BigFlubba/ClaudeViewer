@@ -1,0 +1,123 @@
+name: Publish PR images
+
+# Runs after the Test workflow finishes and pushes the PR image built by
+# test.yml's docker-pr job. workflow_run executes in the trusted base-repo
+# context (the version of this file on the default branch) with a write-capable
+# GITHUB_TOKEN, so it can push fork PR images that the build job itself cannot.
+# It only loads and pushes the prebuilt image tarball — it never checks out or
+# runs untrusted PR code, so the write token is never exposed to fork-controlled
+# code.
+#
+# "Only when needed": the workflow_run trigger is inherently unconditional
+# (GitHub cannot path-filter it), but the docker-pr job only produces the
+# pr-image artifact when a PR changes claude_viewer.html, server/**, the
+# Dockerfile, the compose files, or the workflows — every other Test run hits
+# the artifact check below and no-ops without doing any work.
+# This workflow is not a required status check, so no-op runs never block merges.
+#
+# NOTE: workflow_run runs the DEFAULT-BRANCH copy of this file, so this
+# workflow only takes effect after it lands on main.
+
+on:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+
+permissions:
+  packages: write
+  actions: read
+  pull-requests: write
+
+jobs:
+  publish:
+    name: Push PR image to GHCR
+    runs-on: ubuntu-latest
+    # Only for Test runs that succeeded and were triggered by a pull request.
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request'
+    steps:
+      # PRs that touched nothing docker-related (and any run where docker-pr
+      # was skipped) produce no pr-image artifact. Detect that and no-op
+      # instead of failing noisily.
+      - name: Check for image artifact
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count=$(gh api \
+            "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/artifacts" \
+            --jq '[.artifacts[] | select(.name == "pr-image")] | length')
+          if [ "$count" -gt 0 ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No pr-image artifact for this run; nothing to publish."
+          fi
+
+      - name: Download image artifact
+        if: steps.check.outputs.exists == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pr-image
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Read metadata
+        if: steps.check.outputs.exists == 'true'
+        id: meta
+        run: |
+          echo "pr=$(cat meta/pr)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(cat meta/sha)" >> "$GITHUB_OUTPUT"
+
+      - name: Login to GitHub Container Registry
+        if: steps.check.outputs.exists == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # PR tags live in the same claudeviewer package as the release tags
+      # (version + latest, published by docker-publish.yml); the "pr-N-<sha>"
+      # form keeps them distinct and self-documenting.
+      - name: Load and push image
+        id: push
+        if: steps.check.outputs.exists == 'true'
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -eu
+          # GHCR requires lowercase repository names; github.repository_owner
+          # can be mixed case ("BigFlubba").
+          owner="${OWNER,,}"
+          docker load -i image.tar
+          tag="ghcr.io/${owner}/claudeviewer:pr-${{ steps.meta.outputs.pr }}-${{ steps.meta.outputs.sha }}"
+          docker tag "claudeviewer-pr:${{ steps.meta.outputs.pr }}" "$tag"
+          docker push "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      # Comment the published tag back on the PR. workflow_run runs in the
+      # base-repo context with a write token, so this works for fork PRs too.
+      # One comment per push (duplicates accepted) — each documents the image
+      # for that specific head SHA. The body is written to a file so the
+      # markdown backticks never fight with YAML or shell quoting.
+      - name: Comment image tag on PR
+        if: steps.check.outputs.exists == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.push.outputs.tag }}
+          PR_NUM: ${{ steps.meta.outputs.pr }}
+          SHA: ${{ steps.meta.outputs.sha }}
+        run: |
+          {
+            printf '%s\n' "🐳 PR image for commit ${SHA}:"
+            printf -- '- %s\n' "$TAG"
+            printf '\nRun it:\n\n```\n'
+            printf 'docker run -d -p 8080:8080 -e CV_ENABLE_DB=true %s\n' "$TAG"
+            printf '```\n'
+            printf '\n> **Note:** PR-tag packages may be private until the\n'
+            printf '> package visibility is set to public; run\n'
+            printf '> `docker login ghcr.io` before pulling if needed.\n'
+          } > body.txt
+          gh api "repos/${{ github.repository }}/issues/${PR_NUM}/comments" -F body=@body.txt
