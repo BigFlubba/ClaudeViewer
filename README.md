@@ -1,10 +1,14 @@
+<div align="center">
+
 # 🗂️ Claude Data Viewer
 
-> **English-only enhanced fork** of the upstream repo — [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer) (GPL-3.0), maintained by [BigFlubba](https://github.com/BigFlubba).
-> Runs locally · Zero install · Your data never leaves your device
+A single-file HTML tool for viewing and analyzing your personal data exported from Claude.ai. Double-click to use — no server, no network, no account required. All dependencies are inlined into the single file, so it works fully offline with zero external requests. The viewer defaults to English and keeps a one-click toggle back to the original Chinese UI.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-·
+![GitHub release](https://img.shields.io/github/v/release/BigFlubba/ClaudeViewer)
+![Tests](https://img.shields.io/github/actions/workflow/status/BigFlubba/ClaudeViewer/test.yml?label=tests)
+![Docker](https://img.shields.io/github/actions/workflow/status/BigFlubba/ClaudeViewer/docker-publish.yml?label=docker&color=2496ED)
+
 📥 [Download the single file](https://github.com/BigFlubba/ClaudeViewer/releases/latest)
 ·
 🌐 [Live demo (GitHub Pages)](https://bigflubba.github.io/ClaudeViewer/)
@@ -12,14 +16,19 @@
 🐳 [Self-host with Docker](#self-hosting-optional)
 ·
 🗺️ [Roadmap](docs/ROADMAP.md)
+·
+📋 [Changelog](CHANGELOG.md)
 
-A single-file HTML tool for viewing and analyzing your personal data exported from Claude.ai. Double-click to use — no server, no network, no account required. All dependencies are inlined into the single file, so it works fully offline with zero external requests. The viewer defaults to English and keeps a one-click toggle back to the original Chinese UI.
+</div>
 
+> [!NOTE]
+> **English-only enhanced fork** of the upstream repo — [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer) (GPL-3.0), maintained by [BigFlubba](https://github.com/BigFlubba).
+> Runs locally · Zero install · Your data never leaves your device
+
+> [!NOTE]
 > **Want a fully offline setup?** You have two options, and both keep every byte on your machine:
 > 1. **Run it in Docker** — self-host the viewer on your own server, optionally persisting your exports on the server's disk. See [Self-hosting](#self-hosting-optional).
 > 2. **Download `claude_viewer.html`** — the [latest release](https://github.com/BigFlubba/ClaudeViewer/releases/latest) is a single file. Double-click it and everything works offline from `file://`.
-
-<p align="center"><img src="assets/main.png" alt="Claude Data Viewer" width="640"></p>
 
 ## Contents
 
@@ -31,9 +40,9 @@ A single-file HTML tool for viewing and analyzing your personal data exported fr
 - [Export formats](#export-formats)
 - [Privacy](#privacy)
 - [FAQ](#faq)
-- [Version history](#version-history)
 - [Acknowledgements](#acknowledgements)
 - [License & attribution](#license--attribution)
+- [Star history](#star-history)
 
 ---
 
@@ -49,11 +58,12 @@ A single-file HTML tool for viewing and analyzing your personal data exported fr
 
 ## 🚀 Quick start
 
-1. **Export from Claude**: claude.ai → avatar → **Settings** → **Privacy** → **Export data** → download every file the manifest email links. **Each link works only once** — download them all in one go.
+1. **Export from Claude**: [claude.ai](https://claude.ai) → avatar → **Settings** → **Privacy** → **Export data** → download every file the manifest email links. **Each link works only once** — download them all in one go.
 2. **Keep everything in one folder**: the `manifest-….json` plus the category `.zip` files. Don't delete the manifest — it is the only record of how many shards there should be.
 3. **Open the viewer**: double-click `claude_viewer.html`, or open the [live demo](https://bigflubba.github.io/ClaudeViewer/).
 4. **Click "📁 Select export folder"** and pick that folder — or drag the whole folder onto the page. Legacy single-ZIP exports work too (drag the `.zip` or pick individual files).
 
+> [!NOTE]
 > Recommended browsers: Chrome / Edge. Safari views conversations fine; PDF export is limited.
 
 ---
@@ -111,8 +121,10 @@ CV_ENABLE_DB=true docker compose up -d
 | `CV_DATA_DIR` | `/data` (volume) | where exports are stored |
 | `CV_ENABLE_DB` | `false` | `true` keeps a SQLite index of stored exports |
 
+> [!IMPORTANT]
 > **File System Access API note**: "remember folder" / one-click local-directory reload needs a secure context. It works on `localhost`; on a LAN address serve over HTTPS, or the app falls back to the folder picker. Via `file://` it also falls back gracefully.
 
+> [!NOTE]
 > **Removed in this fork**: the upstream macOS desktop companion (`macos/`). The web viewer is the product; the companion remains available in [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer).
 
 ---
@@ -147,38 +159,12 @@ Yes — browser-side storage (cache, archives, history) is wiped; no page can pr
 
 ---
 
-## 📋 Version history
-
-**v1.0.0** *(2027-01-01) — BigFlubba fork baseline*
-
-Version numbering restarts here: fork releases are numbered from the fork's
-own commits (upstream base: crownleo/ClaudeViewer v6.0; the interim v6.1.0 /
-v6.1.1 numbering is retired). Milestones:
-
-- **English-first UI** with a one-click toggle back to Chinese (choice persists as `cv_lang`).
-- **Import history** (small IndexedDB store) + one-click reload from a remembered local directory.
-- **Optional Docker self-hosting** + GHCR publish workflow; stored exports on a volume with an optional SQLite index (`CV_ENABLE_DB`).
-- Fix: import the new `{memory_files, account_uuid}` memory export shape (stock v6.0 missed it).
-- English-only repository; macOS companion removed; upstream credited; GitHub Pages entry; grammar polish.
-
-**Earlier upstream versions (v5.x – v6.0)** — see the [upstream README](https://github.com/crownleo/ClaudeViewer): v6.0 added sharded-export support, the archive library and CSP hardening; v5.6 added Claude Code local sessions; v5.2 inlined all dependencies for full offline use.
-
----
-
 ## 🙏 Acknowledgements
 
 - **Upstream: [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer)** — the original single-file viewer this fork is built on (GPL-3.0). All upstream features, design, data model and code are crownleo's; this fork adds the English-first interface, import history, server storage and the Docker option on top of v6.0, and removes the optional macOS companion.
 - [**@LiuHangyuWE**](https://github.com/LiuHangyuWE) — the archive-library design (byte-faithful originals, switching between archives, per-archive favorites and tags), several security and race-condition fixes, and the CSP nonce idea come from [PR #3](https://github.com/crownleo/ClaudeViewer/pull/3); they also contributed the upstream macOS desktop companion.
 
 Contributions are welcome — please read the [contributing guide](CONTRIBUTING.md) first.
-
----
-
-## ⭐ Star
-
-If this tool helps you, a Star would mean a lot ⭐
-
-[![GitHub stars](https://img.shields.io/github/stars/BigFlubba/ClaudeViewer?style=for-the-badge&logo=github&label=Star&color=f5c518)](https://github.com/BigFlubba/ClaudeViewer/stargazers)
 
 ---
 
@@ -192,6 +178,12 @@ Open source under the [GNU GPL-3.0](LICENSE) — you are free to use, study, mod
 - **Fork maintained by [BigFlubba](https://github.com/BigFlubba)** — reach out via [Issues](https://github.com/BigFlubba/ClaudeViewer/issues)
 
 © 2026 crownleo (upstream) · Fork modifications © 2027 BigFlubba · Released under GPL-3.0
+
+---
+
+## 📈 Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=BigFlubba/ClaudeViewer&type=Date)](https://www.star-history.com/#BigFlubba/ClaudeViewer&type=Date)
 
 ---
 
