@@ -149,19 +149,17 @@ Yes — browser-side storage (cache, archives, history) is wiped; no page can pr
 
 ## 📋 Version history
 
-**v6.1.1** *(2027-01-01) — BigFlubba fork*
+**v1.0.0** *(2027-01-01) — BigFlubba fork baseline*
 
-- Grammar polish of the English translations (more fluent phrasing throughout the UI).
-- Docker option: stored exports on a server volume + optional SQLite index (`CV_ENABLE_DB`).
-- GitHub Pages entry configured (`index.html` forwards to the viewer, `.nojekyll` added); README restructured.
-
-**v6.1.0** *(2027-01-01) — BigFlubba fork*
+Version numbering restarts here: fork releases are numbered from the fork's
+own commits (upstream base: crownleo/ClaudeViewer v6.0; the interim v6.1.0 /
+v6.1.1 numbering is retired). Milestones:
 
 - **English-first UI** with a one-click toggle back to Chinese (choice persists as `cv_lang`).
 - **Import history** (small IndexedDB store) + one-click reload from a remembered local directory.
-- **Optional Docker self-hosting** + GHCR publish workflow (SHA-pinned actions).
+- **Optional Docker self-hosting** + GHCR publish workflow; stored exports on a volume with an optional SQLite index (`CV_ENABLE_DB`).
 - Fix: import the new `{memory_files, account_uuid}` memory export shape (stock v6.0 missed it).
-- English-only repository; macOS companion removed; upstream credited.
+- English-only repository; macOS companion removed; upstream credited; GitHub Pages entry; grammar polish.
 
 **Earlier upstream versions (v5.x – v6.0)** — see the [upstream README](https://github.com/crownleo/ClaudeViewer): v6.0 added sharded-export support, the archive library and CSP hardening; v5.6 added Claude Code local sessions; v5.2 inlined all dependencies for full offline use.
 
@@ -197,4 +195,4 @@ Open source under the [GNU GPL-3.0](LICENSE) — you are free to use, study, mod
 
 ---
 
-*Claude Data Viewer v6.1.1 (BigFlubba fork) · Your data, under your control*
+*Claude Data Viewer v1.0.0 (BigFlubba fork) · Your data, under your control*
