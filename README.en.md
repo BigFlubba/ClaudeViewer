@@ -1,4 +1,4 @@
-# 🗂️ Claude Data Viewer v6.0
+# 🗂️ Claude Data Viewer v6.1.0
 
 [简体中文](README.md) · **English**
 
@@ -12,6 +12,8 @@ A single-file HTML tool for viewing and analyzing your personal data exported fr
 <p align="center"><img src="assets/main.png" alt="Claude Data Viewer" width="640"></p>
 
 > The live demo also runs entirely in your browser and uploads nothing. For long-term use, [download the single file](https://github.com/crownleo/ClaudeViewer/releases/latest) and keep it offline.
+
+> **BigFlubba fork (v6.1.0):** adds an English-first interface (one click back to Chinese), an import-history database with one-click reload from a remembered local directory, and optional Docker self-hosting (GHCR image). Product principles unchanged: local-first, single file, zero external requests, `file://` compatible. See [CHANGELOG.md](CHANGELOG.md) and the version history below.
 
 ---
 
@@ -360,6 +362,17 @@ You can also verify by hand: unzip the export, open `conversations.json` in a te
 ---
 
 ## 📋 Version History
+
+**v6.1.0** *(2027-01-01) — BigFlubba fork*
+
+> Fork of crownleo v6.0. Adds: an English-first interface (one click back to Chinese), an import-history database with one-click reload from a remembered local directory, and optional Docker self-hosting. Product principles unchanged: local-first, single file, zero external requests, `file://` compatible.
+
+- **English / 中文 toggle** — English by default; one click on the upload screen or sidebar switches back to the original Chinese; the choice persists (`cv_lang`); switching language re-renders the open view, title and static text live
+- **Import history** — every fresh import records its name, time and conversation/message/memory counts in a small IndexedDB store; the upload screen lists the last 8 entries with Open / Remove actions
+- **Local-directory reload** — folder-picker imports remember the directory handle (File System Access API); clicking a history entry re-opens that export straight from disk without re-selecting files (permission re-request handled; falls back to the file picker when the API is unavailable)
+- **Docker self-hosting (optional)** — `Dockerfile` + compose files serve the single file via nginx; `docker-publish.yml` builds and pushes a GHCR image on releases (SHA-pinned actions). The container only serves static HTML — all processing stays in the browser
+- **Repo hygiene** — issue templates, dependabot, PR template, SECURITY.md, bilingual README sync
+- Fix: import the new `{memory_files, account_uuid}` memory export shape (stock v6.0 missed it)
 
 **v6.0** *(2026-09-08)*
 

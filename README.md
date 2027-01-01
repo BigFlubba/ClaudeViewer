@@ -1,4 +1,4 @@
-# 🗂️ Claude 数据查看器 v6.0
+# 🗂️ Claude 数据查看器 v6.1.0
 
 **简体中文** · [English](README.en.md)
 
@@ -12,6 +12,8 @@
 <p align="center"><img src="assets/main.png" alt="Claude 数据查看器" width="640"></p>
 
 > 在线体验版同样在你的浏览器本地运行、不上传任何数据；如需长期使用，建议[下载单文件](https://github.com/crownleo/ClaudeViewer/releases/latest)离线保存。
+
+> **BigFlubba fork（v6.1.0）**：在 crownleo v6.0 基础上增加——英文界面（默认英文，一键切回中文）、导入历史数据库 + 本地目录一键重开、可选 Docker 自托管（GHCR 镜像）。产品底线不变：本地优先、单文件、零外部请求、`file://` 可用。详见 [CHANGELOG.md](CHANGELOG.md) 与下方版本历史。
 
 ---
 
@@ -361,6 +363,17 @@ v5.6 及更早版本会把这类空消息**静默过滤掉**，于是「Claude �
 ---
 
 ## 📋 版本历史
+
+**v6.1.0** *(2027-01-01) — BigFlubba fork*
+
+> Fork 自 crownleo v6.0。新增：英文优先界面（可一键切回中文）、导入历史数据库与本地目录一键重开、可选 Docker 自托管。产品底线不变：本地优先、单文件、零外部请求、`file://` 兼容。
+
+- **英文 / 中文切换** — 默认英文；上传页与侧栏各有一个按钮一键切回原始中文；选择持久化（`cv_lang`）；切换语言即时重渲染当前视图、标题与静态文案
+- **导入历史** — 每次新导入都会记录（名称、时间、对话/消息/记忆数量）到一个小型 IndexedDB 存储；上传页列出最近 8 条，可一键打开或移除
+- **本地目录一键重开** — 通过文件夹选择器导入时记住目录句柄（File System Access API）；点历史记录即可直接从磁盘重开该导出，无需重新选择文件（权限自动重申请；API 不可用时回退到文件选择）
+- **Docker 自托管（可选）** — `Dockerfile` + compose 文件用 nginx 服务单文件；`docker-publish.yml` 在发布时构建并推送 GHCR 镜像（SHA 固定的 actions）。容器只提供静态 HTML——所有处理仍在浏览器本地
+- **仓库规范** — issue 模板、dependabot、PR 模板、SECURITY.md、双语文档同步
+- 修复：导入新版 `{memory_files, account_uuid}` 记忆导出结构（原版 v6.0 会漏读）
 
 **v6.0** *(2026-09-08)*
 

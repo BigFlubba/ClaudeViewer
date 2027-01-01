@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **Fork 说明（BigFlubba/ClaudeViewer，基于 crownleo v6.0）**
+> - **i18n**：默认英文、可一键切回中文。运行时字典 `I18N_EN` + `t(zh, vars)` 位于 IIFE 顶部（`APP_VERSION` 之后）；`LANG` 持久化于 `localStorage cv_lang`。静态骨架用 `data-i18n*` 属性 + `applyI18nStatic()`。新增界面文案一律写成 `t("中文键")` 并把中文键加入 `I18N_EN`，不要硬编码 UI 文本；语言切换经 `rerenderForLang()` 重渲染当前视图。
+> - **导入历史**：IndexedDB `claude_viewer_v4` 版本升为 **2**，新增 `history` store（keyPath `id`，索引 `importedAt`）；`histAdd/histList/histRemove`；`finalizeData` 对新导入记录（含 `pickExportDir` 记住的目录句柄）；上传页 `renderHistory` 渲染，`openHistoryEntry` 一键从本地目录重开。
+> - **Docker（可选）**：根目录 `Dockerfile`（nginx 服务 `claude_viewer.html`）、`docker-compose.yml` / `docker-compose.ghcr.yml`、`.github/workflows/docker-publish.yml`（发布/手动触发时推 GHCR，actions 全部 SHA 固定，参照 OpenHaven 模式）。
+> - **验证方式**：无头 jsdom harness（`%TEMP%\viewer-test`，DB 路径配 fake-indexeddb）+ `node --check`；未经同意不要驱动桌面浏览器。
+> - **发版同步**：`APP_VERSION`、`README.md` + `README.en.md`（双语同改）、`CHANGELOG.md`、必要时 `docs/ROADMAP.md`。
+
 ## 项目性质
 
 ClaudeViewer 是一个**单文件**浏览器应用：`claude_viewer.html`（约 940 KB，含内联依赖）。没有构建系统、没有依赖管理器、没有测试框架。改代码 = 直接编辑这一个文件，改完在浏览器里刷新即可验证。
