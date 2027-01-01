@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/BigFlubba/ClaudeViewer/compare/v1.0.0...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* **ui:** dark mode by default + conversation width option ([#5](https://github.com/BigFlubba/ClaudeViewer/issues/5)) ([545a182](https://github.com/BigFlubba/ClaudeViewer/commit/545a1827ab1d815b857d3e77f12d1c46bf0abce4))
+
 ## 1.0.0 (2027-01-01) — BigFlubba fork baseline
 
 Version history restarts here: fork releases are numbered from the fork's own
