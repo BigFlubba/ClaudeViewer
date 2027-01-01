@@ -1,0 +1,135 @@
+name: Release Please
+
+# Watches main for conventional commits. Accumulates them into a
+# "chore: release X.Y.Z" pull request that bumps .release-please-manifest.json,
+# rewrites the APP_VERSION literal next to the `// x-release-please-version`
+# marker in claude_viewer.html, and writes CHANGELOG.md; merging that PR cuts
+# the v* GitHub Release.
+#
+# Releases cut with GITHUB_TOKEN do not trigger other workflows, so the
+# release: published trigger on docker-publish.yml never hears about them —
+# the dispatch step below publishes the GHCR image instead, and the
+# release-asset job below attaches the viewer HTML to the new v* release in
+# the same run. The concurrency group serializes runs so rapid consecutive
+# pushes to main cannot race two release-please runs into "A pull request
+# already exists" (seen once live on OpenHaven).
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  # The dispatch step below triggers docker-publish.yml via the REST API,
+  # which requires the actions scope on the token (403 "Resource not
+  # accessible by integration" without it — hit once live on OpenHaven v1.1.1).
+  actions: write
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      # True exactly when this run cut a GitHub release (set by the action at
+      # runtime; verified in dist/index.js). Passed to the release-asset job.
+      releases_created: ${{ steps.release.outputs.releases_created }}
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # Mirror the release-event path: publish the version tag plus `latest`.
+      # releases_created is set by the action at runtime (verified in
+      # dist/index.js); it is true exactly when this run cut a GitHub release,
+      # not when it only opened/updated a release PR.
+      - name: Publish image for the new release
+        if: steps.release.outputs.releases_created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          # Latest v* release.
+          tag=$(gh api "repos/${{ github.repository }}/releases?per_page=20" \
+            --jq '[.[] | select(.tag_name | startswith("v"))][0].tag_name')
+          if [ -z "$tag" ]; then
+            echo "No v* release found after the release cut; aborting" >&2
+            exit 1
+          fi
+          version="${tag#v}"
+          echo "Cut ${tag}; dispatching docker-publish for ${version} + latest"
+          # NOTE: the dispatch API wants a JSON body with the inputs nested
+          # under "inputs" — `gh api -f tag=... publish_latest=...` sends them
+          # as top-level form fields and gets a 422 ("not permitted keys").
+          curl -sf -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${{ github.repository }}/actions/workflows/docker-publish.yml/dispatches" \
+            -d "{\"ref\":\"main\",\"inputs\":{\"tag\":\"${version}\",\"publish_latest\":true}}"
+
+  # Attaches the viewer HTML from the release commit to the v* release cut by
+  # the release-please job above, named after the tag:
+  # claude_viewer_<tag>.html (v1.0.0 -> claude_viewer_v1.0.0.html). The
+  # checkout's SHA is the release commit, so it contains the released viewer.
+  # GITHUB_TOKEN-created releases do not trigger other workflows, so the
+  # asset must be attached from within this same run. This job is not a
+  # required status check: when no release was cut it is skipped, and a
+  # skipped job reports Success.
+  release-asset:
+    needs: release-please
+    if: needs.release-please.outputs.releases_created == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Attach viewer HTML to the new release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # The release-please job cut the v* release with GITHUB_TOKEN, which
+          # does not trigger other workflows, so the asset is attached here.
+          # The newest v* tag in the list is the release just cut.
+          curl -sf \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${{ github.repository }}/releases?per_page=20" \
+            -o releases.json
+          release_id=$(jq -r '([.[] | select(.tag_name | startswith("v"))][0].id) // empty' releases.json)
+          tag_name=$(jq -r '([.[] | select(.tag_name | startswith("v"))][0].tag_name) // empty' releases.json)
+          if [ -z "$release_id" ]; then
+            echo "No v* release found after the release cut; aborting" >&2
+            exit 1
+          fi
+          echo "New release: ${tag_name} (id ${release_id})"
+          asset_name="claude_viewer_${tag_name}.html"
+          cp claude_viewer.html "${asset_name}"
+          asset_id=$(jq -r --arg name "$asset_name" '[.[] | select(.tag_name | startswith("v"))][0] | (.assets // []) | map(select(.name == $name)) | .[0].id // empty' releases.json)
+          # Idempotent: replace an asset a previous attempt may have left.
+          if [ -n "$asset_id" ]; then
+            echo "Asset ${asset_name} already present (id ${asset_id}); replacing"
+            curl -sf -X DELETE \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "${GITHUB_API_URL}/repos/${{ github.repository }}/releases/assets/${asset_id}"
+          fi
+          # Asset uploads live on uploads.github.com, NOT api.github.com —
+          # the api.github.com releases/{id}/assets path returns 404 even for
+          # a valid release id (verified live on OpenHaven; the release object's
+          # own upload_url points at uploads.github.com).
+          curl -sf -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary "@${asset_name}" \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${release_id}/assets?name=${asset_name}" \
+            -o asset.json
+          echo "Attached ${asset_name} to ${tag_name}"
+          jq -r '"Asset id: \(.id), state: \(.state)"' asset.json
