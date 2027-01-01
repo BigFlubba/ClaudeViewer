@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a bug in the ClaudeViewer fork
+title: '[Bug] <your title here>'
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report!
+        Please include your viewer version and browser — most issues depend on them.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: To reproduce
+      description: 'Steps to reproduce the behavior:'
+      placeholder: |
+        1. Go to '...'
+        2. Import an export '...'
+        3. Click on '...'
+        4. See error
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected behavior
+      description: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        - **Viewer version** (page title or the badge on the upload screen):
+        - **Language** (EN / 中文 toggle state):
+        - **Browser** + version:
+        - **How the export was loaded**: folder picker / drag & drop / loose files / history "Open" / remembered local directory
+        - **Export layout**: new sharded (manifest + ZIPs) / legacy single ZIP / loose JSON
+        - **OS**:
+      placeholder: |
+        Viewer: v6.1.0
+        Language: EN
+        Browser: Chrome 143
+        Loaded via: folder picker
+        Export: sharded (manifest + 5 zips)
+        OS: Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant console logs
+      description: Open the browser console (F12) and paste any errors, if applicable.
+      render: shell
+    validations:
+      required: false
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If applicable, add screenshots to help explain your problem.
+    validations:
+      required: false

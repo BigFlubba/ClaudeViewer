@@ -1,0 +1,21 @@
+name: claudeviewer
+
+# Optional self-hosted deployment for the ClaudeViewer fork.
+# The image is a static nginx serving claude_viewer.html; the app remains
+# fully local-first (all processing happens in the visitor's browser,
+# nothing is stored server-side).
+#
+#   docker compose up -d --build          # build locally, serve on :8080
+#
+# To run the prebuilt GHCR image instead (published by
+# .github/workflows/docker-publish.yml on releases):
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+
+services:
+  claudeviewer:
+    build: .
+    image: claudeviewer:local
+    restart: unless-stopped
+    ports:
+      - "8080:80"

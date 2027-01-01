@@ -1,0 +1,3 @@
+# Only the viewer file is needed to build the image.
+*
+!claude_viewer.html
