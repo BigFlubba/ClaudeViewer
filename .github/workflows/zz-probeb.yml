@@ -1,0 +1,34 @@
+name: ZzProbeB
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: probeB-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      x: ${{ steps.f.outputs.x }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
+        id: f
+        with:
+          filters: |
+            x:
+              - '*.md'
+  gated:
+    needs: changes
+    if: needs.changes.outputs.x == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo gated
