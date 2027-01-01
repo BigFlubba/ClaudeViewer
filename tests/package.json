@@ -1,0 +1,11 @@
+{
+  "name": "claudeviewer-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless harnesses for the ClaudeViewer fork viewer (jsdom) and the storage server smoke test.",
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0"
+  }
+}
