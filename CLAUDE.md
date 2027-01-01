@@ -116,7 +116,10 @@ IndexedDB `claude_viewer_v4` version **2** adds a `history` object store (keyPat
 
 ## Releases
 
-- Release snapshots go to `_release/claude_viewer_v{X.Y}.html`; `.gitignore` ignores `_*/`, so they stay out of the repo.
-- Sync on release: `APP_VERSION`, `README.md` (English-only — there is no second README), `CHANGELOG.md`, and `docs/ROADMAP.md` when needed.
-- Publishing a GitHub release triggers `.github/workflows/docker-publish.yml`, which builds and pushes the GHCR image (tag = release tag without the leading `v`, plus `latest`).
+Releases are automated with release-please (the release-please branch adds the config + workflow):
+
+- Conventional commits on `main` are collected by `.github/workflows/release-please.yml`, which opens a **"chore: release X.Y.Z"** PR that bumps `.release-please-manifest.json`, rewrites `APP_VERSION` in `claude_viewer.html` via the `// x-release-please-version` marker, and writes `CHANGELOG.md`.
+- Merging that PR cuts the GitHub release; a release-asset job attaches `claude_viewer.html` to it as `claude_viewer_v{tag}.html`.
+- The same release-please run dispatches `.github/workflows/docker-publish.yml` for the GHCR image (tag = release tag without the leading `v`, plus `latest`) — releases cut with `GITHUB_TOKEN` do not trigger other workflows, hence the explicit dispatch.
+- Version history restarts at **1.0.0** (bootstrap-sha `336fe39`, upstream crownleo v6.0); the interim v6.1.0/v6.1.1 numbering is retired. `_release/` snapshots are no longer the release path (`.gitignore` still ignores `_*/`).
 - `vercel.json` rewrites `/` → `/claude_viewer.html`; the upstream online demo is deployed that way.
