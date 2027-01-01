@@ -1,0 +1,19 @@
+name: ZzProbeI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      x: ${{ steps.f.outputs.x }}
+    steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
+        id: f
+        with:
+          filters: |
+            x:
+              - '*.md'
