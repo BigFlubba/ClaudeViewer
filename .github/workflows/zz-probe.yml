@@ -1,0 +1,12 @@
+name: ZzProbe
+
+# Minimal probe: does a brand-new workflow start at all?
+on:
+  push:
+    branches: [main]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo probe-ok
