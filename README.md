@@ -183,7 +183,15 @@ Open source under the [GNU GPL-3.0](LICENSE) — you are free to use, study, mod
 
 ## 📈 Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=BigFlubba/ClaudeViewer&type=Date)](https://www.star-history.com/#BigFlubba/ClaudeViewer&type=Date)
+<div align="center">
+<a href="https://www.star-history.com/?repos=bigflubba%2Fclaudeviewer&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=bigflubba/claudeviewer&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=bigflubba/claudeviewer&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=bigflubba/claudeviewer&type=date&legend=top-left" />
+ </picture>
+</a>
+</div>
 
 ---
 
