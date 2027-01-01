@@ -1588,7 +1588,7 @@ function classifyJson(name,data,fullPath){
   // v6.0: 记忆有两种布局——旧版根目录 memories.json（数组），新版 memories/{account_uuid}.json（对象）
   else if(name==='memories.json'&&Array.isArray(data))setMemories(data[0]);
   else if(p.includes('memories/')&&isObj
-    &&(data.conversations_memory!==undefined||data.project_memories!==undefined))setMemories(data);
+    &&(data.conversations_memory!==undefined||data.project_memories!==undefined||data.memory_files!==undefined))setMemories(data);
   // v6.0: 官方回顾（feedback-000.zip → reflections/{account_uuid}.json）
   else if(p.includes('reflections/')&&isObj&&Array.isArray(data.reflections))appData.reflections=data;
   // v6.0: 登录历史（light_metadata-000.zip）
