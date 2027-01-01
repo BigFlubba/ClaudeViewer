@@ -1,0 +1,21 @@
+name: ZzProbeF
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      x: ${{ steps.f.outputs.x }}
+    steps:
+      - id: f
+        run: echo "x=true" >> "$GITHUB_OUTPUT"
+  gated:
+    needs: changes
+    if: needs.changes.outputs.x == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo gated
