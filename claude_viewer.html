@@ -669,31 +669,36 @@ mark.hl.cur{background:var(--primary);color:#fff}
 <div id="upload-screen">
   <div class="u-logo">🗂️</div>
   <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
-    <div class="u-title">Claude 数据查看器</div>
+    <div class="u-title" data-i18n="Claude 数据查看器">Claude 数据查看器</div>
     <!-- 不写版本号：与 <title> 同理，DOMContentLoaded 时由 APP_VERSION 填充 -->
     <div class="ver-badge" id="ver-badge"></div>
-    <div class="u-sub">数据完全本地处理 · 不上传任何内容</div>
+    <div class="u-sub" data-i18n="数据完全本地处理 · 不上传任何内容">数据完全本地处理 · 不上传任何内容</div>
   </div>
   <div class="drop-zone" id="drop-zone">
     <div class="drop-icon">📦</div>
-    <div class="drop-label">拖入 Claude 导出的<strong>整个文件夹</strong></div>
-    <div class="drop-hint">新版导出是 <code class="tag">manifest</code> + 多个 <code class="tag">.zip</code>，整包丢进来即可<br>
+    <div class="drop-label" data-i18n-html="拖入 Claude 导出的<strong>整个文件夹</strong>">拖入 Claude 导出的<strong>整个文件夹</strong></div>
+    <div class="drop-hint" data-i18n-html='新版导出是 <code class="tag">manifest</code> + 多个 <code class="tag">.zip</code>，整包丢进来即可<br>
+      旧版单 <code class="tag">.zip</code>、<code class="tag">conversations.json</code>、<code class="tag">.md</code> 也支持'>新版导出是 <code class="tag">manifest</code> + 多个 <code class="tag">.zip</code>，整包丢进来即可<br>
       旧版单 <code class="tag">.zip</code>、<code class="tag">conversations.json</code>、<code class="tag">.md</code> 也支持</div>
     <div class="pick-row">
-      <button type="button" class="pick-btn" id="pick-dir">📁 选择导出文件夹</button>
-      <label for="file-input" class="pick-btn ghost" id="pick-label">选择单个文件</label>
+      <button type="button" class="pick-btn" id="pick-dir" data-i18n="📁 选择导出文件夹">📁 选择导出文件夹</button>
+      <label for="file-input" class="pick-btn ghost" id="pick-label" data-i18n="选择单个文件">选择单个文件</label>
     </div>
     <input type="file" id="file-input" accept=".json,.zip,.md,.markdown" multiple>
   </div>
-  <button id="arc-btn" class="cc-entry-btn" type="button">📚 打开档案库（保存多次导出，随时切换）</button>
-  <button id="cc-btn" class="cc-entry-btn" type="button">📂 打开 Claude Code 本地对话</button>
-  <button id="demo-btn" class="demo-btn" type="button">✨ 没有数据？载入示例数据体验</button>
-  <div class="u-note">对话 · 项目 · 记忆 · 回顾 · 账户 · 统计 · 全局搜索 · 收藏标签 · 深色模式 · 一键复制 · 工具调用 · 对话导航<br>📦 支持 Claude 新版分片导出（manifest + 多 ZIP）与旧版单 ZIP<br>📂 Claude Code 本地会话（只读浏览 · 项目分组 · Token 统计 · 导出 MD）</div>
+  <button id="arc-btn" class="cc-entry-btn" type="button" data-i18n="📚 打开档案库（保存多次导出，随时切换）">📚 打开档案库（保存多次导出，随时切换）</button>
+  <button id="cc-btn" class="cc-entry-btn" type="button" data-i18n="📂 打开 Claude Code 本地对话">📂 打开 Claude Code 本地对话</button>
+  <button id="demo-btn" class="demo-btn" type="button" data-i18n="✨ 没有数据？载入示例数据体验">✨ 没有数据？载入示例数据体验</button>
+  <button id="lang-btn-up" class="demo-btn" type="button">中文</button>
+  <div class="u-note" data-i18n-html='对话 · 项目 · 记忆 · 回顾 · 账户 · 统计 · 全局搜索 · 收藏标签 · 深色模式 · 一键复制 · 工具调用 · 对话导航<br>📦 支持 Claude 新版分片导出（manifest + 多 ZIP）与旧版单 ZIP<br>📂 Claude Code 本地会话（只读浏览 · 项目分组 · Token 统计 · 导出 MD）'>对话 · 项目 · 记忆 · 回顾 · 账户 · 统计 · 全局搜索 · 收藏标签 · 深色模式 · 一键复制 · 工具调用 · 对话导航<br>📦 支持 Claude 新版分片导出（manifest + 多 ZIP）与旧版单 ZIP<br>📂 Claude Code 本地会话（只读浏览 · 项目分组 · Token 统计 · 导出 MD）</div>
   <div class="u-credit">
-    作者 <span class="cr-id">crownleo</span> · 小红书 <span class="cr-id">kingguan4</span><br>
+    <span data-i18n-html='作者 <span class="cr-id">crownleo</span> · 小红书 <span class="cr-id">kingguan4</span><br>
     <a href="https://github.com/crownleo/" target="_blank" rel="noopener">GitHub</a> ·
     <a href="https://github.com/crownleo/ClaudeViewer/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a><br>
-    © 2026 crownleo · 本工具以 GPL-3.0 开源，转载或二次开发请保留署名
+    © 2026 crownleo · 本工具以 GPL-3.0 开源，转载或二次开发请保留署名'>作者 <span class="cr-id">crownleo</span> · 小红书 <span class="cr-id">kingguan4</span><br>
+    <a href="https://github.com/crownleo/" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://github.com/crownleo/ClaudeViewer/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a><br>
+    © 2026 crownleo · 本工具以 GPL-3.0 开源，转载或二次开发请保留署名</span>
   </div>
 </div>
 
@@ -704,15 +709,16 @@ mark.hl.cur{background:var(--primary);color:#fff}
       <div class="sh-top">
         <div class="sh-logo">🗂️</div>
         <div class="sh-info">
-          <div class="sh-title">Claude 数据</div>
+          <div class="sh-title" data-i18n="Claude 数据">Claude 数据</div>
           <div class="sh-sub" id="sh-sub">—</div>
         </div>
       </div>
       <div class="sh-acts">
-      <button class="icon-btn" id="arc-open-btn" title="档案库">📚</button>
-      <button class="icon-btn" id="mode-switch" title="打开/切换 Claude Code 会话">⇄</button>
-      <button class="icon-btn" id="dark-btn" title="切换深色模式">🌙</button>
-      <button class="icon-btn" id="reset-btn" title="重新导入">↩</button>
+      <button class="icon-btn" id="arc-open-btn" title="档案库" data-i18n-title="档案库">📚</button>
+      <button class="icon-btn" id="mode-switch" title="打开/切换 Claude Code 会话" data-i18n-title="打开/切换 Claude Code 会话">⇄</button>
+      <button class="icon-btn" id="dark-btn" title="切换深色模式" data-i18n-title="切换深色模式">🌙</button>
+      <button class="icon-btn" id="reset-btn" title="重新导入" data-i18n-title="重新导入">↩</button>
+      <button class="icon-btn" id="lang-btn-sb" title="Switch to English">EN</button>
       </div>
     </div>
     <div id="tabs">
@@ -725,37 +731,37 @@ mark.hl.cur{background:var(--primary);color:#fff}
       <div class="tab" data-tab="account">👤</div>
     </div>
     <div id="cc-tabs" style="display:none">
-      <div class="tab active" data-cctab="sessions">💬 会话</div>
-      <div class="tab" data-cctab="search">🔍 搜索</div>
+      <div class="tab active" data-cctab="sessions" data-i18n="💬 会话">💬 会话</div>
+      <div class="tab" data-cctab="search" data-i18n="🔍 搜索">🔍 搜索</div>
     </div>
     <div id="sb-search-wrap">
-      <input id="sb-search" placeholder="搜索…" type="text">
+      <input id="sb-search" placeholder="搜索…" type="text" data-i18n-placeholder="搜索…">
     </div>
     <div id="sb-scroll"></div>
     <div id="cache-bar" style="display:none">
-      <span id="cache-status">🔒 仅本次会话</span>
-      <button class="cache-clear" id="cache-clear" style="display:none">清除</button>
+      <span id="cache-status" data-i18n="🔒 仅本次会话">🔒 仅本次会话</span>
+      <button class="cache-clear" id="cache-clear" style="display:none" data-i18n="清除">清除</button>
     </div>
     <div class="sb-credit">
-      © 2026 <a href="https://github.com/crownleo/" target="_blank" rel="noopener">crownleo</a> · 小红书 kingguan4 · GPL-3.0
+      <span data-i18n-html='© 2026 <a href="https://github.com/crownleo/" target="_blank" rel="noopener">crownleo</a> · 小红书 kingguan4 · GPL-3.0'>© 2026 <a href="https://github.com/crownleo/" target="_blank" rel="noopener">crownleo</a> · 小红书 kingguan4 · GPL-3.0</span>
     </div>
   </div>
   <div id="content-area">
-    <button id="m-back" class="m-back" type="button">← 返回列表</button>
+    <button id="m-back" class="m-back" type="button" data-i18n="← 返回列表">← 返回列表</button>
     <div id="static-panel"></div>
     <div id="detail-view">
       <div class="detail-header">
-        <button id="back-btn">← 返回</button>
+        <button id="back-btn" data-i18n="← 返回">← 返回</button>
         <div id="detail-title"></div>
         <div class="dh-actions">
-          <button class="srch-toggle-btn" id="srch-toggle" title="搜索结果面板">📋</button>
+          <button class="srch-toggle-btn" id="srch-toggle" title="搜索结果面板" data-i18n-title="搜索结果面板">📋</button>
           <button class="exp-btn" id="exp-md">↓ MD</button>
           <button class="exp-btn primary" id="exp-pdf">↓ PDF</button>
         </div>
       </div>
       <div class="search-bar">
-        <input id="search-input" placeholder="在当前对话中搜索…" type="text">
-        <button class="sb-btn" id="search-btn">搜索</button>
+        <input id="search-input" placeholder="在当前对话中搜索…" type="text" data-i18n-placeholder="在当前对话中搜索…">
+        <button class="sb-btn" id="search-btn" data-i18n="搜索">搜索</button>
         <button class="sb-nav" id="search-prev" disabled>↑</button>
         <button class="sb-nav" id="search-next" disabled>↓</button>
         <span id="search-count"></span>
@@ -763,18 +769,18 @@ mark.hl.cur{background:var(--primary);color:#fff}
       <div id="detail-body">
         <div class="messages-vp" id="vp"><div id="vc"></div>
           <div class="scroll-btns">
-            <button class="scroll-btn" id="scroll-top" title="回到顶部">⤒</button>
-            <button class="scroll-btn" id="scroll-bottom" title="跳到底部">⤓</button>
+            <button class="scroll-btn" id="scroll-top" title="回到顶部" data-i18n-title="回到顶部">⤒</button>
+            <button class="scroll-btn" id="scroll-bottom" title="跳到底部" data-i18n-title="跳到底部">⤓</button>
           </div>
         </div>
         <div id="srch-sidebar">
           <div class="srch-sb-head">
-            <span>搜索结果 <span id="srch-sb-count"></span></span>
+            <span><span data-i18n="搜索结果">搜索结果</span> <span id="srch-sb-count"></span></span>
             <button class="srch-sb-close" id="srch-sb-close">✕</button>
           </div>
           <div class="srch-sb-list" id="srch-sb-list"></div>
         </div>
-        <div id="nav-rail" title="对话导航：每条提问一个刻度，悬停展开，点击跳转"></div>
+        <div id="nav-rail" title="对话导航：每条提问一个刻度，悬停展开，点击跳转" data-i18n-title="对话导航：每条提问一个刻度，悬停展开，点击跳转"></div>
       </div>
     </div>
   </div>
@@ -782,14 +788,14 @@ mark.hl.cur{background:var(--primary);color:#fff}
 <div id="arc-panel">
   <div class="arc-sheet">
     <div class="arc-head">
-      <div class="arc-title">📚 档案库</div>
-      <button class="arc-btn" id="arc-close">返回查看器</button>
+      <div class="arc-title" data-i18n="📚 档案库">📚 档案库</div>
+      <button class="arc-btn" id="arc-close" data-i18n="返回查看器">返回查看器</button>
     </div>
-    <div class="arc-desc">一份档案 = <strong>一次完整导出</strong>（manifest + 全部 ZIP），保存的是<strong>原始字节</strong>，随时可原样取出。切换档案时对话、项目、记忆、回顾、账户以及收藏和标签一起切换，互不干扰。<br><strong>档案存在此浏览器本地，不上传。</strong>浏览器的「清除浏览数据 / 清除站点数据」会连同档案库一起清空——这是浏览器行为，网页无法阻止。所以：<strong>请始终把 Claude 导出的原始文件留在磁盘或网盘上</strong>，档案库是为了「随时切换、随时查」，不是唯一的备份。需要时可用下面每份档案的「↓ 导出整套」把原件原样取回。</div>
+    <div class="arc-desc" data-i18n-html='一份档案 = <strong>一次完整导出</strong>（manifest + 全部 ZIP），保存的是<strong>原始字节</strong>，随时可原样取出。切换档案时对话、项目、记忆、回顾、账户以及收藏和标签一起切换，互不干扰。<br><strong>档案存在此浏览器本地，不上传。</strong>浏览器的「清除浏览数据 / 清除站点数据」会连同档案库一起清空——这是浏览器行为，网页无法阻止。所以：<strong>请始终把 Claude 导出的原始文件留在磁盘或网盘上</strong>，档案库是为了「随时切换、随时查」，不是唯一的备份。需要时可用下面每份档案的「↓ 导出整套」把原件原样取回。'>一份档案 = <strong>一次完整导出</strong>（manifest + 全部 ZIP），保存的是<strong>原始字节</strong>，随时可原样取出。切换档案时对话、项目、记忆、回顾、账户以及收藏和标签一起切换，互不干扰。<br><strong>档案存在此浏览器本地，不上传。</strong>浏览器的「清除浏览数据 / 清除站点数据」会连同档案库一起清空——这是浏览器行为，网页无法阻止。所以：<strong>请始终把 Claude 导出的原始文件留在磁盘或网盘上</strong>，档案库是为了「随时切换、随时查」，不是唯一的备份。需要时可用下面每份档案的「↓ 导出整套」把原件原样取回。</div>
     <div class="arc-actions">
-      <button type="button" class="pick-btn" id="arc-add-dir">📁 添加导出文件夹</button>
-      <button type="button" class="pick-btn ghost" id="arc-add-zip">添加 ZIP / JSON</button>
-      <button type="button" class="arc-btn" id="arc-temp">临时查看（不入库）</button>
+      <button type="button" class="pick-btn" id="arc-add-dir" data-i18n="📁 添加导出文件夹">📁 添加导出文件夹</button>
+      <button type="button" class="pick-btn ghost" id="arc-add-zip" data-i18n="添加 ZIP / JSON">添加 ZIP / JSON</button>
+      <button type="button" class="arc-btn" id="arc-temp" data-i18n="临时查看（不入库）">临时查看（不入库）</button>
       <input type="file" id="arc-zip-input" accept=".zip,.json,.md,.markdown" multiple style="display:none">
     </div>
     <div id="arc-status"></div>
@@ -800,18 +806,18 @@ mark.hl.cur{background:var(--primary);color:#fff}
 
 <div id="modal-overlay">
   <div class="modal">
-    <div class="modal-title" id="modal-title">数据导入成功</div>
+    <div class="modal-title" id="modal-title" data-i18n="数据导入成功">数据导入成功</div>
     <div class="modal-sub" id="modal-sub"></div>
     <div class="modal-btns" id="modal-btns"></div>
     <label class="modal-check" id="modal-remember-wrap">
-      <input type="checkbox" id="modal-remember"> 记住我的选择，下次不再询问
+      <input type="checkbox" id="modal-remember"><span data-i18n="记住我的选择，下次不再询问">记住我的选择，下次不再询问</span>
     </label>
     <div class="modal-note" id="modal-note"></div>
   </div>
 </div>
 <div id="loading">
   <div class="spinner"></div>
-  <div class="loading-msg" id="loading-msg">解析中…</div>
+  <div class="loading-msg" id="loading-msg" data-i18n="解析中…">解析中…</div>
   <div class="progress-wrap" id="progress-wrap" style="display:none">
     <div class="progress-bar" id="progress-bar" style="width:0%"></div>
   </div>
@@ -822,9 +828,38 @@ mark.hl.cur{background:var(--primary);color:#fff}
 (function(){
 'use strict';
 // ── 版本号（发版只改这一处，标题与徽章自动同步）──
-const APP_VERSION='v6.0';
+const APP_VERSION='v6.1.0';
+// ── i18n (fork: English default, toggle back to Chinese; stored as cv_lang) ──
+let LANG=(function(){try{return localStorage.getItem('cv_lang')==='zh'?'zh':'en';}catch(e){return 'en';}})();
+const I18N_EN={"✅ 已复制":"✅ Copied","❌ 失败":"❌ Failed","导出文件夹":"Export folder","（无标题对话）":"(Untitled conversation)"," 条":" msgs","无结果":"No results","📋 复制":"📋 Copy","此条消息在导出数据中为空":"This message is empty in the export","复制":"Copy","；":"; ","📋 复制思考":"📋 Copy thinking","📋 复制内容":"📋 Copy content","解析失败：":"Parse failed: ","缺少：":"Missing: ","、":", ","解析 (":"Parsing (","Claude 导出 ":"Claude export ","<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← 点击左侧对话开始查看</div>":"<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← Click a conversation on the left to start viewing</div>","📋 复制体检报告":"📋 Copy health report","<div class=\"empty-hint\">无数据</div>":"<div class=\"empty-hint\">No data</div>","（无名项目）":"(Unnamed project)","此轮无回复内容 — 导出数据中该消息为空（当时生成失败或被中断）":"No reply for this turn — the message is empty in the export (generation failed or was interrupted at the time)","：":": ","（错误）":"(error)","Claude 数据查看器 ":"Claude Data Viewer ","浏览器没能打开本地数据库。常见原因：无痕/隐私模式、浏览器设置里禁用了站点数据，或存储空间不足。":"The browser could not open the local database. Common causes: incognito/private mode, site data disabled in browser settings, or not enough storage.","🗂 发现本地缓存":"🗂 Local cache found","直接加载":"Load directly","重新导入":"Re-import","读取文件夹…":"Reading folder…","读取文件夹失败：":"Failed to read folder: ","对话":"Conversations","项目":"Projects","记忆":"Memories","回顾":"Reflections","账户信息":"Account info","打开文件夹失败：":"Failed to open folder: ","这个文件夹里没有文件。":"This folder contains no files.","📦 发现多份导出":"📦 Multiple exports found","这个文件夹里有 ":"This folder contains "," 份 Claude 导出清单，选择要打开的一份：":" Claude export manifest(s) — choose one to open: "," 个文件</span>":" files</span>","取消":"Cancel","（":" (","-xxx.zip）":"-xxx.zip)","⚠️ 导出包可能不完整":"⚠️ Export archive may be incomplete","清单里共 ":"The manifest lists "," 个文件，有 ":" files, of which "," 个没在文件夹里找到。":" were not found in the folder.","按文件名推断，这几类数据没有找到。":"Based on file names, these data categories were not found.","已导入的部分可以正常查看。注意：manifest 里的下载链接是一次性的，缺的文件无法重新下载，需要在 Claude 设置里重新导出。":"The imported part can be viewed normally. Note: download links in the manifest are single-use — missing files cannot be re-downloaded; export again from Claude settings.","知道了":"Got it","扫描文件夹…":"Scanning folder…","解析中…":"Parsing…","这个文件夹里没有找到 .zip 导出包或 .json 数据文件。":"No .zip export archive or .json data file found in this folder.","另一个窗口正在更新档案库，请先关闭它":"Another window is updating the archive library — close it first","：无法读取，可能下载损坏（":": unreadable — the download may be corrupted (","）":")","这一套里没有找到 conversations 数据，不像是 Claude 导出包":"No conversations data found in this set — it does not look like a Claude export archive","校验中…":"Verifying…","未命名导出":"Untitled export","✅ 已加入档案库：":"✅ Added to the archive library: ","没有可存入的原始文件":"No original files to store","存入档案库…":"Saving to the archive library…","✅ 已存入档案库：":"✅ Saved to the archive library: ","（原始文件已完整保留，可随时「↓ 导出整套」取回）":"(Original files are kept intact — use “↓ Export all” to retrieve them at any time)","打开档案…":"Opening archive…","打包档案…":"Packaging archive…","<div class=\"arc-empty\">还没有档案。点上面「添加导出文件夹」，把一次导出整包存进来。</div>":"<div class=\"arc-empty\">No archives yet. Use “Add export folder” above to store a complete export.</div>"," 个文件":" files"," 个 ZIP":" ZIPs","导出于 ":"Exported ","加入于 ":"Added ","<span class=\"arc-badge\">正在查看</span>":"<span class=\"arc-badge\">Viewing</span>","重新载入":"Reload","打开":"Open","档案名称":"Archive name","重命名":"Rename","已重命名为：":"Renamed to: ","↓ 导出整套":"↓ Export all","移除":"Remove","从档案库移除「":"Remove “","已移除":"Removed","取出原件：":"Originals retrieved: ","档案库占用 <b>":"Archive library uses <b>","</b>（":"</b> ("," 份）":" archives)","本站可用配额约 <b>":"Site storage quota about <b>","<span class=\"ok\">✅ 已获持久化存储</span>——磁盘紧张时浏览器不会自动清理本站数据":"<span class=\"ok\">✅ Persistent storage granted</span> — the browser will not auto-clear this site’s data when disk space is tight","<span class=\"warn\">⚠️ 未获持久化存储</span>——磁盘紧张时浏览器可能自动清理本站数据":"<span class=\"warn\">⚠️ No persistent storage</span> — the browser may auto-clear this site’s data when disk space is tight","<div class=\"arc-empty\">读取档案库…</div>":"<div class=\"arc-empty\">Reading the archive library…</div>","<div class=\"arc-empty\">⚠️ 档案库当前不可用<br><br>":"<div class=\"arc-empty\">⚠️ Archive library unavailable<br><br>","<br><br>其余功能（导入、查看、导出）不受影响。</div>":"<br><br>Other features (import, view, export) are unaffected.</div>","这个文件夹里没有 .zip / .json 文件":"No .zip / .json files in this folder","解析文件中…":"Parsing files…","解析 ZIP（":"Parsing ZIP ("," 个文件）…":" files)…","读取失败":"Read failed","条对话":" conversations","个项目":" projects","个记忆文件":" memory files","✅ 数据导入成功":"✅ Data imported successfully","💡 数据将保存在此设备的浏览器本地（仅本机可见，不会上传）。可随时在左下角点击「清除」删除。":"💡 Data is saved locally in this device’s browser (visible only on this machine, never uploaded). Click “Clear” at the bottom left to remove it at any time.","📚 存入档案库":"📚 Save to archive library","💾 只存解析结果":"💾 Parsed result only","💾 保存到本地":"💾 Save locally","🔒 仅本次使用":"🔒 This session only","保存到本地失败：":"Save failed: ","📦 档案 · ":"📦 Archive · ","💾 本地已缓存":"💾 Cached locally","🔒 仅本次会话":"🔒 This session","搜索…":"Search…","⭐ 收藏":"⭐ Favorites","这些对话的每条消息在导出数据中都是空的（Claude 当时未生成内容）。点击":"Every message in these conversations is empty in the export (Claude generated no content at the time). Click ","显示":"show","隐藏":"hide","↓ 全部导出":"↓ Export all","<div class=\"empty-hint\">无匹配对话</div>":"<div class=\"empty-hint\">No matching conversations</div>","消息数量":"Message count","思考块数量":"Thinking block count","附件/文件数量":"Attachment/file count"," 条消息在导出数据中为空（Claude 当时未生成内容），非查看器丢失":" messages are empty in the export (Claude generated no content at the time), not lost by this viewer","+ 标签":"+ Tag","标签名…":"Tag name…","添加":"Add","<div class=\"empty-hint\" style=\"font-size:12px\">在右侧输入关键词搜索全部对话</div>":"<div class=\"empty-hint\" style=\"font-size:12px\">Type a keyword on the right to search all conversations</div>","（无标题）":"(Untitled)","ClaudeViewer 数据体检报告 ":"ClaudeViewer data health report ","对话 ":"Convs "," 个 · 消息 ":" · messages ","导出数据中为空的消息：":"Empty messages in the export: ","整段全空的对话：":"Fully empty conversations: "," 个":" fully empty","受影响的对话（空消息/总消息 · Claude 连续无回复轮数）：":"Affected conversations (empty/total messages · longest Claude no-reply run): "," · 连续":" · run of ","轮　":" rounds ","　[":" [","按月分布（空/总）：":"By month (empty/total): ","　":" ","　(":" (","说明：空消息 = 导出包中 content 为空、无正文/思考/工具/附件的消息。":"Note: an empty message = one whose content is empty in the export — no text, thinking, tools, or attachments.","通常是 Claude 当时生成失败或被中断，原始对话在 claude.ai 上也是空白的，":"Usually Claude’s generation failed or was interrupted at the time; the original conversation was blank on claude.ai as well — ","并非查看器丢失内容。v5.7 起这类消息会显示为占位提示而不再被隐藏。":"this viewer did not lose the content. Since v5.7 these messages show a placeholder instead of being hidden."," <span style=\"color:var(--t3)\">（全空）</span>":" <span style=\"color:var(--t3)\">(fully empty)</span>","　·　":" · ","<div class=\"empty-hint\" style=\"font-size:12px\">统计数据见右侧</div>":"<div class=\"empty-hint\" style=\"font-size:12px\">Statistics are shown on the right</div>","<div class=\"panel-title\">📊 统计</div><div class=\"empty-hint\">请先导入数据</div>":"<div class=\"panel-title\">📊 Stats</div><div class=\"empty-hint\">Import data first</div>","一":"M","三":"W","五":"F","<span>少</span>":"<span>Less</span>","<span>多</span>":"<span>More</span>","<div class=\"empty-hint\">无项目数据</div>":"<div class=\"empty-hint\">No project data</div>","<div class=\"empty-hint\">导入 ZIP 或项目 JSON 查看</div>":"<div class=\"empty-hint\">Import a ZIP or project JSON to view</div>","<span class=\"badge gray\">🔒私有</span>":"<span class=\"badge gray\">🔒 Private</span>","<span class=\"badge gray\">公开</span>":"<span class=\"badge gray\">Public</span>","<span class=\"badge\">有指令</span>":"<span class=\"badge\">Has instructions</span>","<span class=\"badge green\">有文档</span>":"<span class=\"badge green\">Has docs</span>","🔒 私有":"🔒 Private","🌐 公开":"🌐 Public","文档":"Document","🧠 个人记忆":"🧠 Personal memories","＋ 导入全局记忆 .md":"+ Import global memory .md","导入记忆文件…":"Import memory file…","<div class=\"empty-hint\" style=\"font-size:12px\">暂无记忆数据</div>":"<div class=\"empty-hint\" style=\"font-size:12px\">No memory data</div>","<div class=\"empty-hint\">账户信息见右侧</div>":"<div class=\"empty-hint\">Account info is shown on the right</div>","<div class=\"panel-title\">👤 账户</div><div class=\"empty-hint\">未导入 users.json</div>":"<div class=\"panel-title\">👤 Account</div><div class=\"empty-hint\">users.json not imported</div>","未绑定":"Not linked"," 期":" periods","<div class=\"empty-hint\">暂无回顾数据</div>":"<div class=\"empty-hint\">No reflection data</div>","📊 主题分布":"📊 Topic distribution","⏱️ 时间都去哪了":"⏱️ Where the time went","🚀 在拓展的能力":"🚀 Capabilities being expanded","💡 值得想一想":"💡 Worth reflecting on","文件":"Files","原始导出包里这条消息的 content 就是空的，不是查看器丢失了内容":"The content of this message is empty in the original export archive — the viewer did not lose it","\n> ⚠️ **此处原为公式或可视化组件** — Claude 导出数据未包含其源码，请在 Claude 网页版查看。\n":"\n> ⚠️ **This was originally a formula or visual component** — the Claude export does not include its source. View it on claude.ai.\n","⚠️ 此处原为公式或可视化组件（导出数据未包含源码）":"⚠️ This was originally a formula or visual component (the export does not include its source)","已复制 ✓":"Copied ✓","复制失败":"Copy failed","🔧 工具调用":"🔧 Tool call","↩ 工具结果":"↩ Tool result","系统注入提示":"System-injected prompt","思考过程":"Thinking process","附件":"Attachments","<div class=\"empty-hint\" style=\"font-size:12px;padding:20px\">无匹配结果</div>":"<div class=\"empty-hint\" style=\"font-size:12px;padding:20px\">No matching results</div>"," · 最后更新：":" · Last updated: ","\n…（工具结果已截断）":"\n… (tool result truncated)","\n…（附件内容已截断）":"\n… (attachment content truncated)","此轮无回复内容 — 导出数据中该消息为空":"No reply for this turn — the message is empty in the export","请允许弹出窗口以导出PDF":"Allow pop-ups to export the PDF","准备导出…":"Preparing export…","导出失败：":"Export failed: ","\n`[图片]`\n":"\n`[image]`\n","无法打开目录：":"Cannot open directory: ","扫描 Claude Code 项目…":"Scanning Claude Code projects…","扫描失败：":"Scan failed: ","未找到任何 Claude Code 会话。\n请选择 .claude 目录（内含 projects/ 子目录）。":"No Claude Code sessions found.\nSelect the .claude directory (it contains a projects/ subdirectory).","切换到 Claude.ai 导出数据":"Switch to Claude.ai export data","打开/切换 Claude Code 会话":"Open/switch Claude Code sessions"," 个项目 · Claude Code":" projects · Claude Code","<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← 展开项目并选择一个会话开始查看</div>":"<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← Expand a project and pick a session to start viewing</div>","有活跃会话":"has active sessions","无匹配会话":"No matching sessions","（空）":"(empty)","读取会话列表…":"Reading session list…"," 轮":" rounds","用户轮数":"User turns","输入/输出 token":"Input/output tokens","缓存读取 token":"Cache-read tokens","● 活跃":"● Active","子代理会话":"Sub-agent session","读取会话…":"Reading session…","读取失败：":"Read failed: ","读取…":"Reading…","<div class=\"empty-hint\" style=\"font-size:12px\">在右侧输入关键词，搜索全部 Claude Code 会话</div>":"<div class=\"empty-hint\" style=\"font-size:12px\">Type a keyword on the right to search all Claude Code sessions</div>","搜索中…":"Searching…","搜索失败：":"Search failed: ","全局搜索":"Global search","搜索":"Search","找到":"Found ","仅显示前":"Showing only the first ","条，共":" of ","数据体检":"Data health","对话名称":"Conversation name","思考块":"Thinking blocks","项目数":"Projects","项目记忆":"Project memories","个人记忆":"Personal memories","记忆文件":"Memory files","导出":"Export","条消息":" messages","检测到上次保存的数据：约":"Found previously saved data: ~","上次导入":"last imported ","已加载":"Loaded ","条对话。要在这台设备上保存吗？":" conversations. Save them on this device?","已筛选":"Filtered by ","条）":" items)","清除":"Clear","个全空对话已隐藏":" fully empty conversations hidden","全空对话显示中":" showing fully empty conversations","搜索全部对话内容…":"Search all conversation content…","条匹配":" matches","条结果":" results","未发现空消息，":"No empty messages found, ","个对话、":" conversations and ","条消息均有内容。":" messages, all with content.","导出数据中有":"The export contains ","条消息是空的（占":" empty messages (","），其中":" of which ","个对话整段全空。":" conversations are fully empty.","这些消息在原始导出包里":"These messages, in the original export archive, have an empty ","就是空的——通常是":" — usually ","当时生成失败或被中断，":"'s generation failed or was interrupted at the time, ","上当时也是空白，":" was blank there as well, ","并非本查看器丢失内容":"this viewer did not lose the content","。":". ","自":"Since ","起它们会显示为灰色占位提示，不再被隐藏。":" onward they show a gray placeholder instead of being hidden.","空":"E","总":"T","连续多少轮没有回复——即对话看起来「只剩你一个人说话」的长度":"how many consecutive turns went without a reply — the length of a “you were talking to yourself” stretch","连续无回复":"No-reply run","复制体检报告":"Copy health report","按月分布：":"By month: ","集中在个别月份说明是平台阶段性故障，而非你的数据或本工具的问题。":"Concentration in a few months indicates a platform-side outage, not a problem with your data or this tool.","统计概览":"Statistics overview","有效对话":"Conversations","消息总数":"Total messages","附件 ":"Attachments ","文件 ":"Files ","对话创建分布（按月）":"Conversation creation by month","活动热力图（按天）":"Activity heatmap (by day)","消息最多的对话":"Most active conversations","消息数":"Messages","最后活跃":"Last active","基本信息":"Basics","创建时间":"Created","最后更新":"Updated","可见性":"Visibility","描述":"Description","系统指令":"System instructions","记忆 ":"Memories ","跨对话记住的关于你的信息）就在导出包里——新版在":"'s memories about you across conversations — they live in the export: new exports keep them in ","，旧版在":", older ones in ","，导入后会自动显示在这里；本次数据未包含。":"; after import they appear here automatically. Not included in this import.","导出包里的":"The export archive lists its ","）也会自动列出，无需手工导入。你仍可以点击左侧「＋":" (<code>memory_files</code>) automatically — no manual import needed. You can still click “+ ","导入全局记忆":"Import global memory","」，补充自己的":"” to add your own ","文件。":" files.","你的数据包含":"Your data contains ","个 ":" ","，已归入":", filed under the ","项目 ":"Projects ","标签页对应项目下查看。":" tab — open them there.","跨对话记住的关于你的信息（新版导出":"What Claude remembers about you across conversations (newer exports ","，旧版":", older: ","账户信息 ":"Account info ","用户名":"Username","邮箱":"Email","手机号":"Phone","数据统计":"Usage statistics","对话数":"Conversations","总消息数":"Total messages","收藏对话":"Favorite conversations","记忆数据":"Memory data","登录记录（":"Login history (","时间":"Time","地区":"Region","设备":"Device","方式":"Method","来自导出包":"From the export archive ","是":" is","官方按月生成的使用回顾——你把时间花在了哪些主题上、用得最多的能力是什么、有什么值得想一想的地方。":"'s official monthly usage review — what topics your time went to, your most-used capabilities, and things worth reflecting on.","它在导出包的":" It lives in the export archive","里（":"'s ","）。旧版单":"). Older single-","从":" exports also carry this data from ","年":" ","月起也含有这份数据。本次导入未包含。":" onward. Not included in this import.","由":"Made by ","官方生成，来自导出包":"officially — generated from the export archive ","创建：":"Created: ","工具调用":"Tool call","工具结果":"Tool result","附件：":"Attachment: ","搜索全部会话内容…":"Search all session content…","个会话":" sessions","条":"","对话 {c} 个 · 消息 {m} 条":"{c} conversations · {m} messages","Claude 数据查看器":"Claude Data Viewer","数据完全本地处理 · 不上传任何内容":"Everything is processed locally · nothing is uploaded","拖入 Claude 导出的<strong>整个文件夹</strong>":"Drop the <strong>entire folder</strong> of a Claude export","新版导出是 <code class=\"tag\">manifest</code> + 多个 <code class=\"tag\">.zip</code>，整包丢进来即可<br>\n      旧版单 <code class=\"tag\">.zip</code>、<code class=\"tag\">conversations.json</code>、<code class=\"tag\">.md</code> 也支持":"New exports are a <code class=\"tag\">manifest</code> + several <code class=\"tag\">.zip</code> files — just drop the whole set.<br>\n      Older single <code class=\"tag\">.zip</code>, <code class=\"tag\">conversations.json</code> and <code class=\"tag\">.md</code> files work too.","📁 选择导出文件夹":"📁 Select export folder","选择单个文件":"Select individual files","📚 打开档案库（保存多次导出，随时切换）":"📚 Open archive library (keep multiple exports, switch anytime)","📂 打开 Claude Code 本地对话":"📂 Open Claude Code local sessions","✨ 没有数据？载入示例数据体验":"✨ No data? Load the demo","对话 · 项目 · 记忆 · 回顾 · 账户 · 统计 · 全局搜索 · 收藏标签 · 深色模式 · 一键复制 · 工具调用 · 对话导航<br>📦 支持 Claude 新版分片导出（manifest + 多 ZIP）与旧版单 ZIP<br>📂 Claude Code 本地会话（只读浏览 · 项目分组 · Token 统计 · 导出 MD）":"Conversations · Projects · Memories · Reflections · Account · Stats · Global search · Favorites & tags · Dark mode · One-click copy · Tool calls · Conversation navigation<br>📦 Supports Claude’s new sharded exports (manifest + multiple ZIPs) and older single ZIPs<br>📂 Claude Code local sessions (read-only browsing · project groups · token stats · MD export)","作者 <span class=\"cr-id\">crownleo</span> · 小红书 <span class=\"cr-id\">kingguan4</span><br>\n    <a href=\"https://github.com/crownleo/\" target=\"_blank\" rel=\"noopener\">GitHub</a> ·\n    <a href=\"https://github.com/crownleo/ClaudeViewer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GPL-3.0</a><br>\n    © 2026 crownleo · 本工具以 GPL-3.0 开源，转载或二次开发请保留署名":"Author <span class=\"cr-id\">crownleo</span> · RED <span class=\"cr-id\">kingguan4</span><br>\n    <a href=\"https://github.com/crownleo/\" target=\"_blank\" rel=\"noopener\">GitHub</a> ·\n    <a href=\"https://github.com/crownleo/ClaudeViewer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GPL-3.0</a><br>\n    © 2026 crownleo · Open source under GPL-3.0 — please keep the attribution when reposting or modifying.","档案库":"Archive library","切换深色模式":"Toggle dark mode","💬 会话":"💬 Sessions","🔍 搜索":"🔍 Search","© 2026 <a href=\"https://github.com/crownleo/\" target=\"_blank\" rel=\"noopener\">crownleo</a> · 小红书 kingguan4 · GPL-3.0":"© 2026 <a href=\"https://github.com/crownleo/\" target=\"_blank\" rel=\"noopener\">crownleo</a> · RED kingguan4 · GPL-3.0","← 返回列表":"← Back to list","← 返回":"← Back","搜索结果面板":"Search results panel","在当前对话中搜索…":"Search in this conversation…","回到顶部":"Scroll to top","跳到底部":"Scroll to bottom","搜索结果":"Search results","对话导航：每条提问一个刻度，悬停展开，点击跳转":"Conversation navigation: one tick per question — hover to expand, click to jump","📚 档案库":"📚 Archive library","返回查看器":"Back to viewer","一份档案 = <strong>一次完整导出</strong>（manifest + 全部 ZIP），保存的是<strong>原始字节</strong>，随时可原样取出。切换档案时对话、项目、记忆、回顾、账户以及收藏和标签一起切换，互不干扰。<br><strong>档案存在此浏览器本地，不上传。</strong>浏览器的「清除浏览数据 / 清除站点数据」会连同档案库一起清空——这是浏览器行为，网页无法阻止。所以：<strong>请始终把 Claude 导出的原始文件留在磁盘或网盘上</strong>，档案库是为了「随时切换、随时查」，不是唯一的备份。需要时可用下面每份档案的「↓ 导出整套」把原件原样取回。":"One archive = <strong>one complete export</strong> (manifest + all ZIPs), stored as <strong>original bytes</strong> you can extract unchanged at any time. Switching archives switches conversations, projects, memories, reflections, account, plus favorites and tags — all kept separate.<br><strong>Archives live in this browser; nothing is uploaded.</strong> The browser’s “Clear browsing data / clear site data” also empties the archive library — that is browser behavior a page cannot prevent. So: <strong>always keep the original Claude export files on disk or cloud storage</strong>. The archive library is for “switching and checking anytime”, not the only backup. Use “↓ Export all” on any archive below to get the originals back as-is.","📁 添加导出文件夹":"📁 Add export folder","添加 ZIP / JSON":"Add ZIP / JSON","临时查看（不入库）":"Temporary view (not saved)","数据导入成功":"Data imported successfully","记住我的选择，下次不再询问":"Remember my choice and don’t ask again","」？\n\n这会删除它的原始文件副本以及该档案下的收藏和标签。电脑上的原文件不受影响。":"”?\r\n\r\nThis deletes its original file copy plus the favorites and tags under this archive. Files on your computer are not affected.","<br><span class=\"warn\">无论如何，手动「清除浏览数据」都会清空档案库。原始导出文件请留在磁盘上。</span>":"<br><span class=\"warn\">Either way, manually clearing browsing data empties the archive library. Keep the original export files on disk.</span>","📚 存入档案库＝保留这次导出的原始文件，可随时原样取出、与其他备份来回切换。\n⚠️ 无论选哪种，都请把原始导出文件留在磁盘上——清理浏览器数据会一并清空浏览器内的存储。":"📚 Save to the archive library = keep this export’s original files, retrievable as-is at any time and switchable between backups.\n⚠️ Whichever you choose, keep the original export files on disk — clearing browser data also empties in-browser storage.","月":"月","\n…（截断）":"\r\n… (truncated)","个":" ","Claude 数据":"Claude Data"};
+function t(zh,vars){let s=LANG==='en'?(Object.prototype.hasOwnProperty.call(I18N_EN,zh)?I18N_EN[zh]:zh):zh;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(String(vars[k]));return s;}
+function applyI18nStatic(){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){el.innerHTML=t(el.getAttribute('data-i18n-html'));});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){el.placeholder=t(el.getAttribute('data-i18n-placeholder'));});
+  document.querySelectorAll('[data-i18n-title]').forEach(function(el){el.title=t(el.getAttribute('data-i18n-title'));});
+}
+function updateLangBtns(){
+  var label=LANG==='zh'?'EN':'中文',tip=LANG==='zh'?'Switch to English':'切换到中文';
+  ['lang-btn-up','lang-btn-sb'].forEach(function(id){var b=document.getElementById(id);if(b){b.textContent=label;b.title=tip;}});
+}
+function rerenderForLang(){
+  applyI18nStatic();updateLangBtns();
+  document.title=t('Claude 数据查看器 ')+APP_VERSION;
+  try{
+    if(appMode==='cc'){renderCCSidebar();return;}
+    if(!hasExportData()){showUpload();return;}
+    showMain();setTab(curTab);
+    if(curConv)openConv(typeof curConv==='string'?curConv:curConv.uuid);
+    updateCacheBar();
+  }catch(e){}
+}
+function setLang(l){LANG=l;try{localStorage.setItem('cv_lang',l);}catch(e){}rerenderForLang();}
+['lang-btn-up','lang-btn-sb'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){setLang(LANG==='zh'?'en':'zh');});});
+applyI18nStatic();updateLangBtns();
+
 const DEMO_DATA=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJhY2NvdW50Ijp7InV1aWQiOiJkZW1vLXVzZXIiLCJmdWxsX25hbWUiOiLlsI/mn6/vvIjnpLrkvovvvIkiLCJlbWFpbF9hZGRyZXNzIjoiZGVtb0BjbGF1ZGV2aWV3ZXIuYXBwIiwidmVyaWZpZWRfcGhvbmVfbnVtYmVyIjpudWxsfSwibWVtb3JpZXMiOnsiY29udmVyc2F0aW9uc19tZW1vcnkiOiIqKuWFs+S6juS9oCoqXG5cbuWwj+afr+aYr+S4gOWQjeS6p+WTgeiuvuiuoeW4iO+8jOWWnOasoueugOa0geWlveeUqOeahOW3peWFt++8jOaXpeW4uOeUqCBDbGF1ZGUg5aSE55CG5YaZ5L2c44CB57+76K+R44CB5Luj56CB54mH5q615ZKM6LWE5paZ5pW055CG44CCXG5cbioq5YGP5aW9Kipcblxu5Zac5qyi5p6B566A6K6+6K6h5LiO5byA5rqQ5bel5YW377yM5Lmg5oOv5oqK6YeN6KaB5a+56K+d5pys5Zyw5a2Y5qGj77yb5L2/55SoIE1hY++8jOWBj+Wlvea3seiJsuaooeW8j+OAglxuXG4qKuacgOi/keWcqOWBmioqXG5cbuWcqOaVtOeQhuS4jiBBSSDnmoTljoblj7Llr7nor53vvIzlr7vmib7og73mnKzlnLDmiZPlvIDjgIHmkJzntKLjgIHlr7zlh7rnmoTnrqHnkIbmlrnlvI/vvIznnIvph43jgIzmlbDmja7kuI3kuIrkvKDjgIHlrozlhajmnKzlnLDjgI3jgIIiLCJwcm9qZWN0X21lbW9yaWVzIjp7InByb2otMSI6IuivpemhueebrueUqOS6juS6p+WTgeiuvuiuoeWSqOivou+8muWwj+afr+W4uOmXruS6pOS6kua1geeoi+OAgeaWh+ahiOaOqui+nuS4juernuWTgeWIhuaekO+8jOWBj+WlveebtOaOpee7mee7k+iuuuOAgiJ9LCJhY2NvdW50X3V1aWQiOiJkZW1vLXVzZXIiLCJtZW1vcnlfZmlsZXMiOlt7InBhdGgiOiIvYXJlYXMvcHJvZHVjdC1kZXNpZ24ubWQiLCJjb250ZW50IjoiLS0tXG5uYW1lOiBwcm9kdWN0LWRlc2lnblxuZGVzY3JpcHRpb246IOWwj+afr+eahOS6p+WTgeiuvuiuoeW3peS9nOS5oOaDr1xuLS0tXG4tIOWBj+WlveaegeeugOeVjOmdou+8jOiDveecgeeahOWNoeeJh+S4gOW+i+ecgeaOiVxuLSDkuqTkupLmlofmoYjorrLnqbbjgIzkuIDlj6Xor53or7TmuIXjgI3vvIzkuI3lhpnop6Pph4rmgKfplb/lj6Vcbi0g5rex6Imy5qih5byP5piv5Yia6ZyA77yM5Lu75L2V6YWN6Imy6YO96KaB5Lik5aWX5LiA6LW36aqMXG4tIOivhOWuoeWJjeS5oOaDr+WFiOWHuuS4gOeJiOS9juS/neecn+e6v+ahhu+8jOWGjeiwiOinhuiniSJ9LHsicGF0aCI6Ii9wcmVmZXJlbmNlcy90b29saW5nLm1kIiwiY29udGVudCI6Ii0tLVxubmFtZTogdG9vbGluZ1xuZGVzY3JpcHRpb246IOW4uOeUqOW3peWFt+S4juWBj+WlvVxuLS0tXG4tIOacrOWcsOS8mOWFiO+8muiDveemu+e6v+i3keeahOW3peWFt+S8mOWFiOS6juS6keerr+acjeWKoVxuLSDljZXmlofku7bjgIHlj6/lj4zlh7vmiZPlvIDnmoTlsI/lt6XlhbfmnIDlkIjlv4PmhI9cbi0g6K6o5Y6M6ZyA6KaB5rOo5YaM6LSm5Y+35omN6IO96K+V55So55qE5Lic6KW/In1dfSwicHJvamVjdHMiOlt7InV1aWQiOiJwcm9qLTEiLCJuYW1lIjoi5Lqn5ZOB6K6+6K6h5Yqp5omLIiwiZGVzY3JpcHRpb24iOiLml6XluLjorr7orqHlt6XkvZznmoQgQUkg5Yqp5omLIiwiaXNfcHJpdmF0ZSI6dHJ1ZSwiaXNfc3RhcnRlcl9wcm9qZWN0IjpmYWxzZSwicHJvbXB0X3RlbXBsYXRlIjoi5L2g5piv5LiA5L2N6LWE5rex5Lqn5ZOB6K6+6K6h6aG+6Zeu77yM5Zue562U566A5rSB44CB57uZ57uT6K6644CB5b+F6KaB5pe26YWN5LiA5Y+l55CG55Sx44CCIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMDFUMDg6MDA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xMFQwODowMDowMCswMDowMCIsImNyZWF0b3IiOnsidXVpZCI6ImRlbW8tdXNlciIsImZ1bGxfbmFtZSI6IuWwj+afr++8iOekuuS+i++8iSJ9LCJkb2NzIjpbeyJ1dWlkIjoiZG9jLTEiLCJmaWxlbmFtZSI6IuiuvuiuoeinhOiMgy5tZCIsImNvbnRlbnQiOiIjIOiuvuiuoeinhOiMg1xuXG4tIOS4u+iJsu+8muaaluapmSAjRDk3NzU3XG4tIOWchuinku+8mjEycHhcbi0g5Y6f5YiZ77ya55WZ55m95YWF6Laz44CB5bGC57qn5riF5pmwIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMDFUMDg6MDU6MDArMDA6MDAifV19XSwiY29udnMiOlt7InV1aWQiOiJjb252LWEiLCJuYW1lIjoi5LqM5qyh5pa556iL5LiO5Yik5Yir5byPIiwic3VtbWFyeSI6IiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMjBUMDk6MDM6MTYrMDA6MDAiLCJhY2NvdW50Ijp7InV1aWQiOiJkZW1vLXVzZXIifSwiY2hhdF9tZXNzYWdlcyI6W3sidXVpZCI6InU4NTE1NTgiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMjBUMDk6MDA6MDArMDA6MDAiLCJ0ZXh0Ijoi5biu5oiR55So5YWs5byP6Kej6YeK5LiA5LiL5LqM5qyh5pa556iL55qE5rGC5qC55YWs5byPIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5biu5oiR55So5YWs5byP6Kej6YeK5LiA5LiL5LqM5qyh5pa556iL55qE5rGC5qC55YWs5byPIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTEzNjc4NiIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAwOjEyKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMjBUMDk6MDA6MTIrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRoaW5raW5nIiwidGhpbmtpbmciOiLnlKjmoIflh4YgTGFUZVgg5YaZ5Ye65YWs5byP5bm26Kej6YeK5Yik5Yir5byP77yM5L+d5oyB566A5rSB44CCIn0seyJ0eXBlIjoidGV4dCIsInRleHQiOiLkuozmrKHmlrnnqIsgJGF4XjIrYngrYz0wJO+8iCRhXFxuZXEgMCTvvInnmoTmsYLmoLnlhazlvI/mmK/vvJpcblxuJCR4ID0gXFxmcmFjey1iIFxccG0gXFxzcXJ0e2JeMi00YWN9fXsyYX0kJFxuXG7lhbbkuK0gJGJeMi00YWMkIOWPqyoq5Yik5Yir5byPKirvvIzorrDkvZwgJFxcRGVsdGEk44CCIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTcyMTcxMiIsInNlbmRlciI6Imh1bWFuIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMjBUMDk6MDE6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0yMFQwOTowMTowMCswMDowMCIsInRleHQiOiLliKTliKvlvI/mnInku4DkuYjnlKgiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLliKTliKvlvI/mnInku4DkuYjnlKgifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1MjUzMTI0Iiwic2VuZGVyIjoiYXNzaXN0YW50IiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMjBUMDk6MDE6MjArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0yMFQwOTowMToyMCswMDowMCIsInRleHQiOiIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLliKTliKvlvI8gJFxcRGVsdGE9Yl4yLTRhYyQg5Yaz5a6a5qC555qE5oOF5Ya177yaXG5cbi0gJFxcRGVsdGE+MCTvvJrkuKTkuKrkuI3lkIzlrp7moLlcbi0gJFxcRGVsdGE9MCTvvJrkuIDkuKrph43moLlcbi0gJFxcRGVsdGE8MCTvvJrkuKTkuKrlhbHova3lpI3moLkifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1Mjk5NDg1Iiwic2VuZGVyIjoiaHVtYW4iLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0yMFQwOTowMjowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAyOjAwKzAwOjAwIiwidGV4dCI6IuS4vuS4qiDOlCDlsI/kuo4gMCDnmoTkvovlrZAiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLkuL7kuKogzpQg5bCP5LqOIDAg55qE5L6L5a2QIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTkyNzI5NiIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAyOjE4KzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMjBUMDk6MDI6MTgrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5q+U5aaCICR4XjIreCsxPTAk77yMJFxcRGVsdGE9MS00PS0zPDAk77yM6Kej5Li6ICR4PVxcZnJhY3stMVxccG1cXHNxcnR7M31cXCxpfXsyfSTjgIIifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1NTY2NjcxIiwic2VuZGVyIjoiaHVtYW4iLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0yMFQwOTowMzowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAzOjAwKzAwOjAwIiwidGV4dCI6IumhuuS+v+iusuS4i+mfpui+vuWumueQhiIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IumhuuS+v+iusuS4i+mfpui+vuWumueQhiJ9XSwiZmlsZXMiOltdLCJhdHRhY2htZW50cyI6W10sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9LHsidXVpZCI6InUyMTA3MTQiLCJzZW5kZXIiOiJhc3Npc3RhbnQiLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0yMFQwOTowMzoxNiswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTIwVDA5OjAzOjE2KzAwOjAwIiwidGV4dCI6IiIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IuiuvuS4pOaguSAkeF8xLHhfMiTvvJokeF8xK3hfMj0tXFxmcmFje2J9e2F9JO+8jCR4XzEgeF8yPVxcZnJhY3tjfXthfSTjgIIifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfV19LHsidXVpZCI6ImNvbnYtYiIsIm5hbWUiOiLnlKjku6PnoIHlv6vpgJ/orqHnrpciLCJzdW1tYXJ5IjoiIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMThUMTQ6MDA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xOFQxNDowMjoyMCswMDowMCIsImFjY291bnQiOnsidXVpZCI6ImRlbW8tdXNlciJ9LCJjaGF0X21lc3NhZ2VzIjpbeyJ1dWlkIjoidTI0MTQ1NSIsInNlbmRlciI6Imh1bWFuIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMThUMTQ6MDA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xOFQxNDowMDowMCswMDowMCIsInRleHQiOiLluK7miJHnrpfkuIDkuIsgMSDliLAgMTAwIOaJgOacieaVtOaVsOeahOWSjCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IuW4ruaIkeeul+S4gOS4iyAxIOWIsCAxMDAg5omA5pyJ5pW05pWw55qE5ZKMIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTM3MjYxMSIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE4VDE0OjAwOjIwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMThUMTQ6MDA6MjArMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRoaW5raW5nIiwidGhpbmtpbmciOiLnlKjmsYLlkozlhazlvI/vvIzlho3nlKjku6PnoIHpqozor4HjgIIifSx7InR5cGUiOiJ0b29sX3VzZSIsIm5hbWUiOiJyZXBsIiwiaW5wdXQiOnsiY29kZSI6InByaW50KHN1bShyYW5nZSgxLCAxMDEpKSkifX0seyJ0eXBlIjoidG9vbF9yZXN1bHQiLCJjb250ZW50IjoiNTA1MCJ9LHsidHlwZSI6InRleHQiLCJ0ZXh0IjoiMSDliLAgMTAwIOeahOWSjOaYryAqKjUwNTAqKuOAgueUqOWFrOW8j++8miRcXGZyYWN7bihuKzEpfXsyfT1cXGZyYWN7MTAwXFx0aW1lcyAxMDF9ezJ9PTUwNTAk44CCIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTM4Nzc3Iiwic2VuZGVyIjoiaHVtYW4iLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0xOFQxNDowMTowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTE4VDE0OjAxOjAwKzAwOjAwIiwidGV4dCI6IumCoyAxIOWIsCAxMDAwIOWRoiIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IumCoyAxIOWIsCAxMDAwIOWRoiJ9XSwiZmlsZXMiOltdLCJhdHRhY2htZW50cyI6W10sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9LHsidXVpZCI6InU3OTQzMCIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE4VDE0OjAxOjE4KzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMThUMTQ6MDE6MTgrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRvb2xfdXNlIiwibmFtZSI6InJlcGwiLCJpbnB1dCI6eyJjb2RlIjoicHJpbnQoc3VtKHJhbmdlKDEsIDEwMDEpKSkifX0seyJ0eXBlIjoidG9vbF9yZXN1bHQiLCJjb250ZW50IjoiNTAwNTAwIn0seyJ0eXBlIjoidGV4dCIsInRleHQiOiLmmK8gKio1MDA1MDAqKuOAgiJ9XSwiZmlsZXMiOltdLCJhdHRhY2htZW50cyI6W10sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9LHsidXVpZCI6InU1MTc2MjYiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE4VDE0OjAyOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMThUMTQ6MDI6MDArMDA6MDAiLCJ0ZXh0Ijoi5YiX5Ye65YmNIDEwIOS4quaWkOazoumCo+WlkeaVsCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IuWIl+WHuuWJjSAxMCDkuKrmlpDms6LpgqPlpZHmlbAifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1NTY2NjY0Iiwic2VuZGVyIjoiYXNzaXN0YW50IiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMThUMTQ6MDI6MjArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xOFQxNDowMjoyMCswMDowMCIsInRleHQiOiIiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbF91c2UiLCJuYW1lIjoicmVwbCIsImlucHV0Ijp7ImNvZGUiOiJhLGI9MCwxO291dD1bXVxuZm9yIF8gaW4gcmFuZ2UoMTApOlxuIG91dC5hcHBlbmQoYSk7YSxiPWIsYStiXG5wcmludChvdXQpIn19LHsidHlwZSI6InRvb2xfcmVzdWx0IiwiY29udGVudCI6IlswLCAxLCAxLCAyLCAzLCA1LCA4LCAxMywgMjEsIDM0XSJ9LHsidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5YmNIDEwIOS4qu+8mmAwLCAxLCAxLCAyLCAzLCA1LCA4LCAxMywgMjEsIDM0YOOAgiJ9XSwiZmlsZXMiOltdLCJhdHRhY2htZW50cyI6W10sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9XX0seyJ1dWlkIjoiY29udi1jIiwibmFtZSI6IuadreW3nuS4pOWkqeihjOeoiyIsInN1bW1hcnkiOiIiLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0xNVQyMDowMDowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAyOjE2KzAwOjAwIiwiYWNjb3VudCI6eyJ1dWlkIjoiZGVtby11c2VyIn0sImNoYXRfbWVzc2FnZXMiOlt7InV1aWQiOiJ1MjYwNTUzIiwic2VuZGVyIjoiaHVtYW4iLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0xNVQyMDowMDowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAwOjAwKzAwOjAwIiwidGV4dCI6Iui/meaYr+aIkeaVtOeQhueahOadreW3nuaZr+eCue+8jOW4ruaIkeaOkuS4qui9u+advueCueeahOS4pOWkqeihjOeoiyIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6Iui/meaYr+aIkeaVtOeQhueahOadreW3nuaZr+eCue+8jOW4ruaIkeaOkuS4qui9u+advueCueeahOS4pOWkqeihjOeoiyJ9XSwiZmlsZXMiOlt7ImZpbGVfbmFtZSI6IuihjOeoi+iNieeovy5wZGYiLCJmaWxlX3V1aWQiOiJkZW1vLWZpbGUtMSJ9XSwiYXR0YWNobWVudHMiOlt7ImZpbGVfbmFtZSI6IuaZr+eCuea4heWNlS50eHQiLCJmaWxlX3R5cGUiOiJ0eHQiLCJmaWxlX3NpemUiOiI5NiIsImV4dHJhY3RlZF9jb250ZW50Ijoi6KW/5rmWXG7ngbXpmpDlr7pcbuays+Wdiuihl1xu6KW/5rqq5rm/5ZywXG7ljZflrovlvqHooZcifV0sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9LHsidXVpZCI6InU4Mjg4MTUiLCJzZW5kZXIiOiJhc3Npc3RhbnQiLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0xNVQyMDowMDoyNSswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAwOjI1KzAwOjAwIiwidGV4dCI6IiIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6Iue7meS9oOaOkuS6huS4quS4jei1tui3r+eahOS4pOWkqeeJiO+8mlxuXG4qKkRheSAx77yI6KW/5rmW54mH5Yy677yJKipcbi0g5LiK5Y2I77ya6KW/5rmW77yI5pat5qGl4oaS55m95aCk77yJXG4tIOS4i+WNiO+8mueBtemakOWvuiArIOmjnuadpeWzsFxuLSDlgo3mmZrvvJrmsrPlnYrooZflsI/lkINcblxuKipEYXkgMu+8iOiHqueEtuaFouiKguWlj++8iSoqXG4tIOS4iuWNiO+8muilv+a6qua5v+WcsOWdkOiIuVxuLSDkuIvljYjvvJrljZflrovlvqHooZfllp3ojLbmlLblsL4ifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1MTM1MjYiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAxOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTVUMjA6MDE6MDArMDA6MDAiLCJ0ZXh0Ijoi56ys5LiA5aSp5oOz5YaN6L275p2+5Lqb77yM54G16ZqQ5a+65Y675o6JIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi56ys5LiA5aSp5oOz5YaN6L275p2+5Lqb77yM54G16ZqQ5a+65Y675o6JIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTQzODI2NCIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAxOjIwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTVUMjA6MDE6MjArMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5aW977yM56ys5LiA5aSp57K+566A5Li677ya6KW/5rmW5ryr5q2lIOKGkiDmuZbovrnlkpbllaHppobmrYfohJog4oaSIOays+Wdiuihl+aZmumlreOAgiJ9XSwiZmlsZXMiOltdLCJhdHRhY2htZW50cyI6W10sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9LHsidXVpZCI6InUyMDI0OTAiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAyOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTVUMjA6MDI6MDArMDA6MDAiLCJ0ZXh0Ijoi5rmW6L655ZKW5ZWh6aaG5pyJ5o6o6I2Q5ZCXIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5rmW6L655ZKW5ZWh6aaG5pyJ5o6o6I2Q5ZCXIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTcyNTgxOSIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTE1VDIwOjAyOjE2KzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTVUMjA6MDI6MTYrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5YyX5bGx6KGX5LiA5bim55qE54us56uL5ZKW5ZWh6aaG77yM6Zyy5Y+w6IO955yL5rmW77yM6YCC5ZCI5Y+R5ZGG44CCIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH1dfSx7InV1aWQiOiJjb252LWQiLCJuYW1lIjoi5Lit6K+R6Iux5ram6ImyIiwic3VtbWFyeSI6IiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTEyVDEwOjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTJUMTA6MDE6MTArMDA6MDAiLCJhY2NvdW50Ijp7InV1aWQiOiJkZW1vLXVzZXIifSwiY2hhdF9tZXNzYWdlcyI6W3sidXVpZCI6InU2MzYzOTMiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTEyVDEwOjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTJUMTA6MDA6MDArMDA6MDAiLCJ0ZXh0Ijoi5oqK6L+Z5Y+l57+76K+R5oiQ5Zyw6YGT6Iux5paH77ya6L+Z5Liq5bel5YW36K6p5oiR55yB5LqG5b6I5aSa5pe26Ze0IiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5oqK6L+Z5Y+l57+76K+R5oiQ5Zyw6YGT6Iux5paH77ya6L+Z5Liq5bel5YW36K6p5oiR55yB5LqG5b6I5aSa5pe26Ze0In1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTUzMDQ3NSIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTEyVDEwOjAwOjEyKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTJUMTA6MDA6MTIrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5Yeg56eN6K+05rOV77yaXG4tIFRoaXMgdG9vbCBzYXZlcyBtZSBhIHRvbiBvZiB0aW1lLlxuLSBUaGlzIHRvb2wgaXMgYSByZWFsIHRpbWUtc2F2ZXIuXG5cbuWPo+ivremHjOesrOS6jOenjeabtOiHqueEtuOAgiJ9XSwiZmlsZXMiOltdLCJhdHRhY2htZW50cyI6W10sInBhcmVudF9tZXNzYWdlX3V1aWQiOm51bGx9LHsidXVpZCI6InU0MDAwNDMiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTEyVDEwOjAxOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTJUMTA6MDE6MDArMDA6MDAiLCJ0ZXh0Ijoi5pu05q2j5byP5LiA54K55ZGiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5pu05q2j5byP5LiA54K55ZGiIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTI2NTc1NyIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTEyVDEwOjAxOjEwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMTJUMTA6MDE6MTArMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiKlRoaXMgdG9vbCBoYXMgc2lnbmlmaWNhbnRseSBpbXByb3ZlZCBteSBlZmZpY2llbmN5LioifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfV19LHsidXVpZCI6ImNvbnYtZSIsIm5hbWUiOiLoh6rmiJHku4vnu43mtqboibIiLCJzdW1tYXJ5IjoiIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMTBUMjE6MDA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xMFQyMTowMDoxNCswMDowMCIsImFjY291bnQiOnsidXVpZCI6ImRlbW8tdXNlciJ9LCJjaGF0X21lc3NhZ2VzIjpbeyJ1dWlkIjoidTk1MDUyNSIsInNlbmRlciI6Imh1bWFuIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMTBUMjE6MDA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xMFQyMTowMDowMCswMDowMCIsInRleHQiOiLluK7miJHmiorov5nmrrXoh6rmiJHku4vnu43mtqboibLlvpfmm7TnroDmtIHvvJrmiJHmmK/kuIDlkI3lgZrkuobkupTlubTnmoTkuqflk4Horr7orqHluIjvvIzlubPml7bllpzmrKLnoJTnqbblkITnp43mlYjnjoflt6XlhbciLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLluK7miJHmiorov5nmrrXoh6rmiJHku4vnu43mtqboibLlvpfmm7TnroDmtIHvvJrmiJHmmK/kuIDlkI3lgZrkuobkupTlubTnmoTkuqflk4Horr7orqHluIjvvIzlubPml7bllpzmrKLnoJTnqbblkITnp43mlYjnjoflt6XlhbcifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1MjIxNDQ1Iiwic2VuZGVyIjoiYXNzaXN0YW50IiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMTBUMjE6MDA6MTQrMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0xMFQyMTowMDoxNCswMDowMCIsInRleHQiOiIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLjgIzkuqflk4Horr7orqHluIjvvIzkupTlubTnu4/pqozvvIzng63oobfmipjohb7mlYjnjoflt6XlhbfjgILjgI1cblxu5pu05a6M5pW054mI77ya44CM5oiR5piv5LiA5ZCN5pyJ5LqU5bm057uP6aqM55qE5Lqn5ZOB6K6+6K6h5biI77yM5bmz5pe25Zac5qyi56CU56m25pWI546H5bel5YW344CB5omT56Oo5bel5L2c5rWB44CC44CNIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH1dfSx7InV1aWQiOiJjb252LWYiLCJuYW1lIjoiUHl0aG9uIOe8qei/m+aKpemUmSIsInN1bW1hcnkiOiIiLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0wOFQxNjowMDowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTA4VDE2OjAxOjEyKzAwOjAwIiwiYWNjb3VudCI6eyJ1dWlkIjoiZGVtby11c2VyIn0sImNoYXRfbWVzc2FnZXMiOlt7InV1aWQiOiJ1MjMxMzUiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTA4VDE2OjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMDhUMTY6MDA6MDArMDA6MDAiLCJ0ZXh0IjoiUHl0aG9uIOaKpemUmSBJbmRlbnRhdGlvbkVycm9yIOaYr+S7gOS5iOaEj+aAnSIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlB5dGhvbiDmiqXplJkgSW5kZW50YXRpb25FcnJvciDmmK/ku4DkuYjmhI/mgJ0ifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1ODIwMzY3Iiwic2VuZGVyIjoiYXNzaXN0YW50IiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMDhUMTY6MDA6MTYrMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0wOFQxNjowMDoxNiswMDowMCIsInRleHQiOiIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLnvKnov5vplJnor6/jgIJQeXRob24g55So57yp6L+b5YiS5YiG5Luj56CB5Z2X77yM5bi46KeB5Y6f5Zug77yaXG5cbmBgYHB5dGhvblxuZGVmIGYoKTpcbnByaW50KCdoaScpICAgIyDinYwg5bCR5LqG57yp6L+bXG5gYGBcblxu5pS55oiQ77yaXG5cbmBgYHB5dGhvblxuZGVmIGYoKTpcbiAgICBwcmludCgnaGknKSAgIyDinIUg57yp6L+bIDQg56m65qC8XG5gYGBcblxu5Yir5re355SoIFRhYiDlkoznqbrmoLzjgIIifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1MTYwMjk3Iiwic2VuZGVyIjoiaHVtYW4iLCJjcmVhdGVkX2F0IjoiMjAyNi0wNi0wOFQxNjowMTowMCswMDowMCIsInVwZGF0ZWRfYXQiOiIyMDI2LTA2LTA4VDE2OjAxOjAwKzAwOjAwIiwidGV4dCI6IlZTQ29kZSDmgI7kuYjnu5/kuIDmiJDnqbrmoLwiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJWU0NvZGUg5oCO5LmI57uf5LiA5oiQ56m65qC8In1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTcwMDkwNSIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTA4VDE2OjAxOjEyKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMDhUMTY6MDE6MTIrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5bqV6YOo54q25oCB5qCP54K544CMU3BhY2VzIC8gVGFi44CN4oaSIOmAiSAqQ29udmVydCBJbmRlbnRhdGlvbiB0byBTcGFjZXMq77yM5bm25oqKIFRhYiBTaXplIOiuvuS4uiA044CCIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH1dfSx7InV1aWQiOiJjb252LWciLCJuYW1lIjoi5LiJ5YiG5YyW5YGl6Lqr6K6h5YiSIiwic3VtbWFyeSI6IiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTA1VDA3OjMwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMDVUMDc6MzA6MjArMDA6MDAiLCJhY2NvdW50Ijp7InV1aWQiOiJkZW1vLXVzZXIifSwiY2hhdF9tZXNzYWdlcyI6W3sidXVpZCI6InUyODUzMTkiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTA1VDA3OjMwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMDVUMDc6MzA6MDArMDA6MDAiLCJ0ZXh0Ijoi5biu5oiR5Yi25a6a5LiA5Liq5paw5omL5LiJ5YiG5YyW5YGl6Lqr6K6h5YiSIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5biu5oiR5Yi25a6a5LiA5Liq5paw5omL5LiJ5YiG5YyW5YGl6Lqr6K6h5YiSIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTI1MjQ3NiIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA2LTA1VDA3OjMwOjIwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDYtMDVUMDc6MzA6MjArMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiKirkuInliIbljJbvvIjnu4PkuIDkvJHkuIDlj4vlpb3niYjvvIkqKlxuLSBEYXkgQSDog7gr5LiJ5aS077ya5Y2n5o6o44CB5LiK5pac5ZOR6ZOD44CB57uz57Si5LiL5Y6LXG4tIERheSBCIOiDjCvkuozlpLTvvJrlvJXkvZMv6auY5L2N5LiL5ouJ44CB5YiS6Ii544CB5byv5Li+XG4tIERheSBDIOiFvyvogqnvvJrmt7HoubLjgIHohb/kuL7jgIHmjqjkuL7jgIHkvqflubPkuL5cblxu5q+P5Liq5Yqo5L2cIDMg57uEIMOXIDjigJMxMiDmrKHvvIzmlrDmiYvlhYjmiorliqjkvZzlgZrmoIflh4bjgIIifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfV19LHsidXVpZCI6ImNvbnYtaCIsIm5hbWUiOiLpuKHog7jogonoj5zosLEiLCJzdW1tYXJ5IjoiIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMDJUMTg6MzA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0wMlQxODozMDoxOCswMDowMCIsImFjY291bnQiOnsidXVpZCI6ImRlbW8tdXNlciJ9LCJjaGF0X21lc3NhZ2VzIjpbeyJ1dWlkIjoidTIyNTc2MSIsInNlbmRlciI6Imh1bWFuIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMDJUMTg6MzA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0wMlQxODozMDowMCswMDowMCIsInRleHQiOiLnlKjpuKHog7jogonlgZrlh6DpgZPnroDljZXnmoToj5wiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLnlKjpuKHog7jogonlgZrlh6DpgZPnroDljZXnmoToj5wifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1MTg4MDIxIiwic2VuZGVyIjoiYXNzaXN0YW50IiwiY3JlYXRlZF9hdCI6IjIwMjYtMDYtMDJUMTg6MzA6MTgrMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNi0wMlQxODozMDoxOCswMDowMCIsInRleHQiOiIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLkuInpgZPlpb3kuIrmiYvnmoTvvJpcbjEuICoq6buR5qSS6bih6IO4KirvvJrliIfniYfohYwgMTAg5YiG6ZKf77yM54WO5Yiw5b6u54Sm77yM5pKS6buR5qSS44CCXG4yLiAqKum4oeiDuOaymeaLiSoq77ya54Wu54af5pKV5LidICsg55Sf6I+c546J57GzICsg5rK56YaL5rGB44CCXG4zLiAqKueFp+eDp+m4oeiDuCoq77ya54WO5ZCO5reL54Wn54On5rGB5pS25rGB44CCIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH1dfSx7InV1aWQiOiJjb252LWkiLCJuYW1lIjoi44CK5Y6f5YiZ44CL6K+75Lmm56yU6K6wIiwic3VtbWFyeSI6IiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA1LTI4VDIyOjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDUtMjhUMjI6MDA6MjArMDA6MDAiLCJhY2NvdW50Ijp7InV1aWQiOiJkZW1vLXVzZXIifSwiY2hhdF9tZXNzYWdlcyI6W3sidXVpZCI6InU0NTE2NSIsInNlbmRlciI6Imh1bWFuIiwiY3JlYXRlZF9hdCI6IjIwMjYtMDUtMjhUMjI6MDA6MDArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNS0yOFQyMjowMDowMCswMDowMCIsInRleHQiOiLluK7miJHmiorjgIrljp/liJnjgIvov5nmnKzkuabnmoTmoLjlv4Pop4LngrnmgLvnu5PmiJDkuInmnaEiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiLluK7miJHmiorjgIrljp/liJnjgIvov5nmnKzkuabnmoTmoLjlv4Pop4LngrnmgLvnu5PmiJDkuInmnaEifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfSx7InV1aWQiOiJ1Mzg1ODExIiwic2VuZGVyIjoiYXNzaXN0YW50IiwiY3JlYXRlZF9hdCI6IjIwMjYtMDUtMjhUMjI6MDA6MjArMDA6MDAiLCJ1cGRhdGVkX2F0IjoiMjAyNi0wNS0yOFQyMjowMDoyMCswMDowMCIsInRleHQiOiIiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiIxLiAqKuaLpeaKseeOsOWunuOAgeebtOmdoumXrumimCoq77ya55eb6IumICsg5Y+N5oCdID0g6L+b5q2l44CCXG4yLiAqKuaegeW6puaxguecn+OAgeaegeW6pumAj+aYjioq77ya5oqK5YiG5q2n5pGG5Yiw5Y+w6Z2i5LiK6Kej5Yaz44CCXG4zLiAqKueUqOWOn+WImeWMluWGs+etlioq77ya5oqK5Y+N5aSN5Ye6546w55qE5oOF5Ya15rKJ5reA5oiQ5Y+v5aSN55So55qE5Y6f5YiZ44CCIn1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH1dfSx7InV1aWQiOiJjb252LWoiLCJuYW1lIjoi5q2j5oCB5YiG5biD5YWs5byPIiwic3VtbWFyeSI6IiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA1LTI1VDExOjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDUtMjVUMTE6MDA6MTYrMDA6MDAiLCJhY2NvdW50Ijp7InV1aWQiOiJkZW1vLXVzZXIifSwiY2hhdF9tZXNzYWdlcyI6W3sidXVpZCI6InU5NjY4NzAiLCJzZW5kZXIiOiJodW1hbiIsImNyZWF0ZWRfYXQiOiIyMDI2LTA1LTI1VDExOjAwOjAwKzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDUtMjVUMTE6MDA6MDArMDA6MDAiLCJ0ZXh0Ijoi5q2j5oCB5YiG5biD55qE5qaC546H5a+G5bqm5Ye95pWw6ZW/5LuA5LmI5qC3IiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5q2j5oCB5YiG5biD55qE5qaC546H5a+G5bqm5Ye95pWw6ZW/5LuA5LmI5qC3In1dLCJmaWxlcyI6W10sImF0dGFjaG1lbnRzIjpbXSwicGFyZW50X21lc3NhZ2VfdXVpZCI6bnVsbH0seyJ1dWlkIjoidTIxMDgzMyIsInNlbmRlciI6ImFzc2lzdGFudCIsImNyZWF0ZWRfYXQiOiIyMDI2LTA1LTI1VDExOjAwOjE2KzAwOjAwIiwidXBkYXRlZF9hdCI6IjIwMjYtMDUtMjVUMTE6MDA6MTYrMDA6MDAiLCJ0ZXh0IjoiIiwiY29udGVudCI6W3sidHlwZSI6InRoaW5raW5nIiwidGhpbmtpbmciOiLnu5nlh7rmoIflh4YgUERGIOWFrOW8j+W5tuivtOaYjuWPguaVsOOAgiJ9LHsidHlwZSI6InRleHQiLCJ0ZXh0Ijoi5q2j5oCB5YiG5biDICROKFxcbXUsXFxzaWdtYV4yKSQg55qE5qaC546H5a+G5bqm5Ye95pWw77yaXG5cbiQkZih4KT1cXGZyYWN7MX17XFxzaWdtYVxcc3FydHsyXFxwaX19XFwsZV57LVxcZnJhY3soeC1cXG11KV4yfXsyXFxzaWdtYV4yfX0kJFxuXG7lhbbkuK0gJFxcbXUkIOaYr+Wdh+WAvOOAgSRcXHNpZ21hJCDmmK/moIflh4blt67jgIIifV0sImZpbGVzIjpbXSwiYXR0YWNobWVudHMiOltdLCJwYXJlbnRfbWVzc2FnZV91dWlkIjpudWxsfV19XSwicmVmbGVjdGlvbnMiOnsiYWNjb3VudF91dWlkIjoiZGVtby11c2VyIiwiZmVlZGJhY2siOltdLCJyZWZsZWN0aW9ucyI6W3sicGVyaW9kIjoiMjAyNi0wNiIsImNvbnRlbnQiOnsicGVyaW9kIjoiMjAyNiDlubQgNiDmnIgiLCJoZXJvX3RpdGxlIjoi5oqK5oOz5rOV56Oo5oiQ6IO95Lqk5LuY55qE5Lic6KW/44CCIiwiaGVyb19ib2R5Ijoi6L+Z5Liq5pyI5aSn6YOo5YiG5pe26Ze06Iqx5Zyo5omT56Oo5LiK4oCU4oCU5oqK5LiA54mI57KX57OZ55qE6K6+6K6h56i/5pS55oiQ6IO96L+b6K+E5a6h55qE5pa55qGI77yM5oqK5pWj6JC955qE5pWI546H5bel5YW35pW055CG5oiQ6IO957uZ5Yir5Lq655So55qE5b2i5oCB44CC5L2g5Lmg5oOv5YWI55So5LiA5pW05q615pe26Ze05oqK6LWE5paZ5LiA5qyh5oCn6Zeu5riF5qWa77yM5YaN6Ieq5bex5YGa5Yaz5a6a77ybQ2xhdWRlIOabtOWkmuaYr+WcqOWBmuajgOe0ouWSjOWIneeov++8jOWIpOaWreWni+e7iOWcqOS9oOaJi+S4iuOAgiIsInN0YXRzIjpbeyJsYWJlbCI6IuWvueivneaVsCIsIm4iOiIxMCIsInN1YmxhYmVsIjoi5YiG5biD5ZyoIDgg5Liq5rS76LeD5pelIn0seyJsYWJlbCI6IuWNleasoeS8muivneS4reS9jeaVsCIsIm4iOiLnuqYgMiDlsI/ml7YiLCJzdWJsYWJlbCI6IjExOCDliIbpkp8ifSx7ImxhYmVsIjoi5pyA5rS76LeD5pe25q61IiwibiI6IuWRqOS4iSIsInN1YmxhYmVsIjoi5LiK5Y2IIDEwIOeCueWJjeWQjiJ9XSwidG9waWNzIjpbeyJ0aXRsZSI6IuS6p+WTgeiuvuiuoeS4juivhOWuoSIsInBlcmNlbnQiOjM4LCJkZXNjcmlwdGlvbiI6IumhtemdouS/oeaBr+WvhuW6puOAgeWNoeeJh+eyvueugOOAgUFJIOaooeWdl+eahOS6pOS6kuaWh+ahiCJ9LHsidGl0bGUiOiLmlbDlrabkuI7ku6PnoIHmsYLop6MiLCJwZXJjZW50IjoyNywiZGVzY3JpcHRpb24iOiLkuozmrKHmlrnnqIvliKTliKvlvI/jgIHmsYLlkozkuI7mlpDms6LpgqPlpZHvvIznlKjku6PnoIHkuqTlj4npqozor4Hnu5PmnpwifSx7InRpdGxlIjoi6KGM56iL5LiO55Sf5rS75a6J5o6SIiwicGVyY2VudCI6MjEsImRlc2NyaXB0aW9uIjoi5p2t5bee5Lik5aSp6L275p2+54mI6KGM56iL44CB5ZKW5ZWh6aaG5LiO5pma6aWt55qE5Y+W6IiNIn0seyJ0aXRsZSI6IuaWh+ahiOS4jue/u+ivkSIsInBlcmNlbnQiOjE0LCJkZXNjcmlwdGlvbiI6IuS4reivkeiLseeahOWcsOmBk+ivtOazleOAgeiHquaIkeS7i+e7jeeahOa2puiJsiJ9XSwiYWJvdXRfeW91cl90aW1lIjpbeyJ0aXRsZSI6IuS9oOeahOaPkOmXruaAu+aYr+W4puedgOe6puadn+adoeS7tuOAgiIsImJvZHkiOiLml6DorrrmmK/mjpLooYznqIvov5jmmK/mlLnorr7orqHvvIzkvaDpg73kvJrlhYjor7TmuIXjgIzopoHovbvmnb7jgI3jgIzopoHmm7TntKflh5HjgI3ov5nnsbvovrnnlYzvvIzogIzkuI3mmK/orqnlr7nmlrnoh6rnlLHlj5HmjKXigJTigJTnnIHmjonkuoblpKfph4/mnaXlm57jgIIifSx7InRpdGxlIjoi6aqM6K+B5oSP6K+G5b6I5by644CCIiwiYm9keSI6IumXruaxguWSjOWFrOW8j+aXtuS9oOS8mumhuuaJi+imgeS4gOasoeS7o+eggemqjOeul++8jOmXrue/u+ivkeaXtuS8mui/vemXruOAjOabtOato+W8j+S4gOeCueWRouOAje+8jOW+iOWwkeWBnOWcqOesrOS4gOS4quetlOahiOS4iuOAgiJ9XSwiZXhwYW5kaW5nX3lvdXJfc2tpbGxzIjpbeyJza2lsbCI6Iue7k+aehOWMluaPkOmXriIsInRpdGxlIjoi5YWI57uZ6IOM5pmv5ZKM6ZmQ5Yi277yM5YaN5o+Q6KaB5rGC44CCIiwiYm9keSI6IuaOkuadreW3nuihjOeoi+aXtuS9oOWFiOivtOaYjuOAjOi/meaYr+aIkeaVtOeQhueahOaZr+eCueOAjeWGjeimgeaxguOAjOi9u+advueCueOAje+8jOW+l+WIsOeahOaWueahiOS4jemcgOimgei/lOW3peOAgiJ9LHsic2tpbGwiOiLkuqTlj4npqozor4EiLCJ0aXRsZSI6IumHjeimgee7k+iuuuS4gOWumuimgeesrOS6jOenjeaWueW8j+ehruiupOOAgiIsImJvZHkiOiLmlbDlrabpopjmi7/ku6PnoIHot5HkuIDpgY3jgIHnv7vor5HopoHkuKTnp43or7Tms5Xlr7nmr5TvvIzov5nkuKrkuaDmg6/kvJrorqnnu5Porrrmm7TnqLPjgIIifV0sIndvcnRoX3RoaW5raW5nX2Fib3V0IjpbeyJ0aXRsZSI6IuaVtOeQhuW+l+W+iOe7hu+8jOaUtuWwvueVpeaFouOAgiIsImJvZHkiOiLorr7orqHmlrnmoYjlkozooYznqIvpg73lgZrliLDkuoblj6/miafooYznmoTnqIvluqbvvIzkvYblkI7nu63mmK/lkKbokL3lnLDlvojlsJHlho3mj5DotbfjgILmiorjgIzmlbTnkIblrozjgI3lkozjgIzlj5Hlh7rljrvjgI3lvZPmiJDkuKTku7bkuovmnaXlronmjpLvvIzlj6/og73kvJrmm7TpobrjgIIifV19fV19LCJsb2dpbkhpc3RvcnkiOlt7ImFjY291bnRfdXVpZCI6ImRlbW8tdXNlciIsInRpbWVzdGFtcCI6IjIwMjYtMDYtMjBUMDk6MTI6MDQrMDA6MDAiLCJpcF9hZGRyZXNzIjoiMjAzLjAuMTEzLjI0IiwibWV0aG9kIjoiZ29vZ2xlIiwidXNlcl9hZ2VudCI6eyJicm93c2VyX2ZhbWlseSI6IkNocm9tZSIsImJyb3dzZXJfdmVyc2lvbiI6IjE0Ni4wLjAiLCJvc19mYW1pbHkiOiJtYWNPUyIsIm9zX3ZlcnNpb24iOiIxNSJ9LCJsb2NhdGlvbl9pbmZvIjp7ImNvdW50cnkiOiJDTiIsInJlZ2lvbiI6IlNoYW5naGFpIiwiY2l0eSI6IlNoYW5naGFpIn19LHsiYWNjb3VudF91dWlkIjoiZGVtby11c2VyIiwidGltZXN0YW1wIjoiMjAyNi0wNi0xMlQyMjo0MTozNyswMDowMCIsImlwX2FkZHJlc3MiOiIyMDMuMC4xMTMuMjQiLCJtZXRob2QiOiJnb29nbGUiLCJ1c2VyX2FnZW50Ijp7ImJyb3dzZXJfZmFtaWx5IjoiU2FmYXJpIiwiYnJvd3Nlcl92ZXJzaW9uIjoiMTguNCIsIm9zX2ZhbWlseSI6ImlPUyIsIm9zX3ZlcnNpb24iOiIxOCJ9LCJsb2NhdGlvbl9pbmZvIjp7ImNvdW50cnkiOiJDTiIsInJlZ2lvbiI6IlNoYW5naGFpIiwiY2l0eSI6IlNoYW5naGFpIn19LHsiYWNjb3VudF91dWlkIjoiZGVtby11c2VyIiwidGltZXN0YW1wIjoiMjAyNi0wNi0wMlQxODowNToxMSswMDowMCIsImlwX2FkZHJlc3MiOiIxOTguNTEuMTAwLjciLCJtZXRob2QiOiJlbWFpbCIsInVzZXJfYWdlbnQiOnsiYnJvd3Nlcl9mYW1pbHkiOiJFZGdlIiwiYnJvd3Nlcl92ZXJzaW9uIjoiMTQ1LjAuMCIsIm9zX2ZhbWlseSI6IldpbmRvd3MiLCJvc192ZXJzaW9uIjoiMTEifSwibG9jYXRpb25faW5mbyI6eyJjb3VudHJ5IjoiQ04iLCJyZWdpb24iOiJaaGVqaWFuZyIsImNpdHkiOiJIYW5nemhvdSJ9fV19"),function(c){return c.charCodeAt(0)})));
-document.title='Claude 数据查看器 '+APP_VERSION;
+document.title=t("Claude 数据查看器 ")+APP_VERSION;
 document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('ver-badge');if(b)b.textContent=APP_VERSION;});
 if(typeof marked!=='undefined')marked.setOptions({breaks:true,gfm:true});
 
@@ -872,7 +907,7 @@ let ccActiveConvUuid=null;
 // v6.0: indexedDB.open 在无痕模式、站点数据被禁用或配额异常时，可能既不 success 也不 error，
 //        不加超时的话「保存到本地」和档案库会静默卡死，用户以为存上了其实什么都没发生。
 //        （常规的 file:// 直接双击打开是可以正常用的，已实测。）
-const IDB_MSG='浏览器没能打开本地数据库。常见原因：无痕/隐私模式、浏览器设置里禁用了站点数据，或存储空间不足。';
+const IDB_MSG=t("浏览器没能打开本地数据库。常见原因：无痕/隐私模式、浏览器设置里禁用了站点数据，或存储空间不足。");
 function idbTimeout(p,ms){
   return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(IDB_MSG)),ms||2000))]);
 }
@@ -964,19 +999,19 @@ async function checkStartupCache(){
 
 function showCachePrompt(cached){
   const n=(cached.data.convs||[]).filter(c=>(c.chat_messages||[]).some(m=>(m.text||(m.content||[]).map(b=>b.text||b.thinking||'').join('')).trim())).length;
-  modalTitle.textContent='🗂 发现本地缓存';
-  modalSub.textContent=`检测到上次保存的数据：约 ${n} 条对话 · 上次导入 ${fmtFull(cached.savedAt)}`;
+  modalTitle.textContent=t("🗂 发现本地缓存");
+  modalSub.textContent=`${t("检测到上次保存的数据：约")} ${n} ${t("条对话")} · ${t("上次导入")} ${fmtFull(cached.savedAt)}`;
   modalRememberWrap.style.display='none';
   modalNote.style.display='none';
   modalBtns.innerHTML='';
-  const b1=document.createElement('button');b1.className='modal-btn primary';b1.textContent='直接加载';
+  const b1=document.createElement('button');b1.className='modal-btn primary';b1.textContent=t("直接加载");
   b1.addEventListener('click',()=>{
     modalOverlay.classList.remove('show');
     appData=cached.data;isCached=true;
     finalizeData(true);
     updateCacheBar();
   });
-  const b2=document.createElement('button');b2.className='modal-btn';b2.textContent='重新导入';
+  const b2=document.createElement('button');b2.className='modal-btn';b2.textContent=t("重新导入");
   b2.addEventListener('click',()=>{modalOverlay.classList.remove('show');});
   modalBtns.appendChild(b1);modalBtns.appendChild(b2);
   modalOverlay.classList.add('show');
@@ -1034,12 +1069,12 @@ dropZone.addEventListener('drop',e=>{
   if(items&&items.length&&items[0].webkitGetAsEntry){
     const ents=Array.from(items).map(it=>it.webkitGetAsEntry&&it.webkitGetAsEntry()).filter(Boolean);
     if(ents.some(en=>en.isDirectory)){
-      showLoad('读取文件夹…');
+      showLoad(t("读取文件夹…"));
       (async()=>{
         const out=[];for(const en of ents)await walkDropEntry(en,'',out);
         const dir=ents.find(en=>en.isDirectory);
-        await loadExportFolder({name:dir?dir.name:'导出文件夹',files:out});
-      })().catch(err=>{hideLoad();alert('读取文件夹失败：'+((err&&err.message)||err));});
+        await loadExportFolder({name:dir?dir.name:t("导出文件夹"),files:out});
+      })().catch(err=>{hideLoad();alert(t("读取文件夹失败：")+((err&&err.message)||err));});
       return;
     }
   }
@@ -1088,7 +1123,7 @@ function loadDemo(){
 // Claude 新版导出 = manifest JSON + 多个分类 ZIP（conversations 还可能被切成多片），
 // 用户把整包文件放进一个文件夹，这里一次性吃掉。旧版单 ZIP 放在文件夹里同样能认。
 const CAT_RE=/^(conversations|projects|memories|feedback|light_metadata)-(\d+)(?: \(\d+\))?\.zip$/i;
-const CAT_CN={conversations:'对话',projects:'项目',memories:'记忆',feedback:'回顾',light_metadata:'账户信息'};
+const CAT_CN={conversations:t("对话"),projects:t("项目"),memories:t("记忆"),feedback:t("回顾"),light_metadata:t("账户信息")};
 const MANIFEST_RE=/(^|\/)manifest-[^/]*\.json$/i;
 const baseName=p=>String(p||'').split('/').pop();
 // v6.0: 本次导入的原始文件（供「存入档案库」复用，避免让用户再选一次）
@@ -1129,20 +1164,20 @@ async function pickExportDir(){
     const ents=await fsaWalkDir(root,'',[]);
     const files=[];
     for(const e of ents)files.push({path:e.path,file:await e.h.getFile()});
-    return{name:root.name||'导出文件夹',files};
+    return{name:root.name||t("导出文件夹"),files};
   }
   const fs=await ccPickWebkitDir();
   const first=(fs[0]&&fs[0].webkitRelativePath)||'';
-  return{name:first.split('/')[0]||'导出文件夹',
+  return{name:first.split('/')[0]||t("导出文件夹"),
     files:fs.map(f=>({path:(f.webkitRelativePath||f.name).replace(/\\/g,'/'),file:f}))};
 }
 async function openExportDir(){
   let picked;
   try{picked=await pickExportDir();}
-  catch(e){if(e&&e.name==='AbortError')return;alert('打开文件夹失败：'+((e&&e.message)||e));return;}
-  if(!picked.files.length){alert('这个文件夹里没有文件。');return;}
+  catch(e){if(e&&e.name==='AbortError')return;alert(t("打开文件夹失败：")+((e&&e.message)||e));return;}
+  if(!picked.files.length){alert(t("这个文件夹里没有文件。"));return;}
   try{await loadExportFolder(picked);}
-  catch(err){hideLoad();alert('解析失败：'+((err&&err.message)||err));console.error(err);}
+  catch(err){hideLoad();alert(t("解析失败：")+((err&&err.message)||err));console.error(err);}
 }
 
 async function readManifest(entry){
@@ -1157,20 +1192,20 @@ async function readManifest(entry){
 // 同一个文件夹里可能堆了多次备份，让用户选一次
 function chooseManifest(list){
   return new Promise(res=>{
-    modalTitle.textContent='📦 发现多份导出';
-    modalSub.textContent='这个文件夹里有 '+list.length+' 份 Claude 导出清单，选择要打开的一份：';
+    modalTitle.textContent=t("📦 发现多份导出");
+    modalSub.textContent=t("这个文件夹里有 ")+list.length+t(" 份 Claude 导出清单，选择要打开的一份：");
     modalRememberWrap.style.display='none';modalNote.style.display='none';
     modalBtns.innerHTML='';
     const wrap=document.createElement('div');wrap.style.cssText='width:100%;max-height:210px;overflow:auto';
     list.forEach(m=>{
       const b=document.createElement('button');b.className='man-row';
       b.innerHTML='<b>'+esc(m.created_at?fmtFull(m.created_at):baseName(m.path))+'</b>'+
-                  '<span>'+esc(baseName(m.path))+' · '+m.files.length+' 个文件</span>';
+                  '<span>'+esc(baseName(m.path))+' · '+m.files.length+t(" 个文件</span>");
       b.addEventListener('click',()=>{modalOverlay.classList.remove('show');res(m);});
       wrap.appendChild(b);
     });
     modalBtns.appendChild(wrap);
-    const cancel=document.createElement('button');cancel.className='modal-btn';cancel.textContent='取消';
+    const cancel=document.createElement('button');cancel.className='modal-btn';cancel.textContent=t("取消");
     cancel.addEventListener('click',()=>{modalOverlay.classList.remove('show');res(null);});
     modalBtns.appendChild(cancel);
     modalOverlay.classList.add('show');
@@ -1189,29 +1224,29 @@ function checkExportSet(man,zipNames){
   zipNames.forEach(n=>{const m=n.match(CAT_RE);if(m)cats.add(m[1].toLowerCase());});
   if(!cats.size)return null; // 旧版单 ZIP，没有分类概念，不做校验
   const miss=['conversations','projects','memories','light_metadata','feedback'].filter(c=>!cats.has(c));
-  return miss.length?{strict:false,missing:miss.map(c=>CAT_CN[c]+'（'+c+'-xxx.zip）')}:null;
+  return miss.length?{strict:false,missing:miss.map(c=>CAT_CN[c]+t("（")+c+t("-xxx.zip）"))}:null;
 }
 function warnIncomplete(w){
-  modalTitle.textContent='⚠️ 导出包可能不完整';
+  modalTitle.textContent=t("⚠️ 导出包可能不完整");
   modalSub.textContent=w.strict
-    ? '清单里共 '+w.total+' 个文件，有 '+w.missing.length+' 个没在文件夹里找到。'
-    : '按文件名推断，这几类数据没有找到。';
+    ? t("清单里共 ")+w.total+t(" 个文件，有 ")+w.missing.length+t(" 个没在文件夹里找到。")
+    : t("按文件名推断，这几类数据没有找到。");
   modalRememberWrap.style.display='none';
   modalNote.style.display='block';
   modalNote.textContent=(w.strict
-    ? '缺少：'+w.missing.join('、')+'\n\n'
-    : '缺少：'+w.missing.join('、')+'\n\n')+
-    '已导入的部分可以正常查看。注意：manifest 里的下载链接是一次性的，缺的文件无法重新下载，需要在 Claude 设置里重新导出。';
+    ? t("缺少：")+w.missing.join(t("、"))+'\n\n'
+    : t("缺少：")+w.missing.join(t("、"))+'\n\n')+
+    t("已导入的部分可以正常查看。注意：manifest 里的下载链接是一次性的，缺的文件无法重新下载，需要在 Claude 设置里重新导出。");
   modalNote.style.whiteSpace='pre-wrap';
   modalBtns.innerHTML='';
-  const ok=document.createElement('button');ok.className='modal-btn primary';ok.textContent='知道了';
+  const ok=document.createElement('button');ok.className='modal-btn primary';ok.textContent=t("知道了");
   ok.addEventListener('click',()=>{modalOverlay.classList.remove('show');modalNote.style.whiteSpace='';});
   modalBtns.appendChild(ok);
   modalOverlay.classList.add('show');
 }
 
 async function loadExportFolder(picked){
-  showLoad('扫描文件夹…');
+  showLoad(t("扫描文件夹…"));
   const files=picked.files;
   // 1) manifest（可选）：有就精确核对分片，没有就降级为按类别粗校验
   const mans=[];
@@ -1223,7 +1258,7 @@ async function loadExportFolder(picked){
     hideLoad();
     man=await chooseManifest(mans);
     if(!man)return;
-    showLoad('解析中…');
+    showLoad(t("解析中…"));
   }
   // 2) 挑 ZIP。manifest 点名的文件若确实都在，就只认这一套，避免把别次备份混进来
   let zips=files.filter(f=>/\.zip$/i.test(f.path));
@@ -1233,13 +1268,13 @@ async function loadExportFolder(picked){
     if(hit.length)zips=hit;
   }
   if(!zips.length&&!files.some(f=>/\.(json|md|markdown)$/i.test(f.path)&&!MANIFEST_RE.test(f.path))){
-    hideLoad();alert('这个文件夹里没有找到 .zip 导出包或 .json 数据文件。');return;
+    hideLoad();alert(t("这个文件夹里没有找到 .zip 导出包或 .json 数据文件。"));return;
   }
   // 3) 一个文件夹 = 一次完整导出，先清空，避免和上一次的数据混在一起
   resetState();resetCC();appMode='export';
   let i=0;
   for(const z of zips){
-    loadingMsg.textContent='解析 ('+(++i)+'/'+zips.length+') '+baseName(z.path)+'…';
+    loadingMsg.textContent=t("解析 (")+(++i)+'/'+zips.length+') '+baseName(z.path)+'…';
     await parseZip(z.file);
   }
   // 4) 文件夹里散落的 json / md（用户自己解压过，或额外放的记忆文件）
@@ -1271,7 +1306,7 @@ function arcOpenDB(){
     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('archives'))req.result.createObjectStore('archives',{keyPath:'id'});};
     req.onsuccess=()=>res(req.result);
     req.onerror=()=>rej(req.error);
-    req.onblocked=()=>rej(new Error('另一个窗口正在更新档案库，请先关闭它'));
+    req.onblocked=()=>rej(new Error(t("另一个窗口正在更新档案库，请先关闭它")));
   }));
 }
 // 档案库要存原始字节，没有 IndexedDB 就整个不可用——先探一次并记住结果
@@ -1334,10 +1369,10 @@ async function arcScan(files){
     const cm=bn.match(CAT_RE);if(cm)cats.add(cm[1].toLowerCase());
     let z;
     try{z=await JSZip.loadAsync(f.blob,{checkCRC32:true});}
-    catch(e){throw new Error(bn+'：无法读取，可能下载损坏（'+((e&&e.message)||e)+'）');}
+    catch(e){throw new Error(bn+t("：无法读取，可能下载损坏（")+((e&&e.message)||e)+t("）"));}
     if(Object.keys(z.files).some(n=>n.split('/').pop()==='conversations.json'))hasConv=true;
   }
-  if(!hasConv)throw new Error('这一套里没有找到 conversations 数据，不像是 Claude 导出包');
+  if(!hasConv)throw new Error(t("这一套里没有找到 conversations 数据，不像是 Claude 导出包"));
   return{man,cats};
 }
 
@@ -1352,32 +1387,32 @@ async function arcRun(fn){
 }
 
 async function arcAdd(name,files,kind){
-  arcSetStatus('校验中…');
+  arcSetStatus(t("校验中…"));
   const {man}=await arcScan(files);
   if(!name){ // v6.0: 没给名字就用导出时间，比「导入的 5 个文件」有意义
-    name=(man&&man.created_at)?('Claude 导出 '+fmtDate(man.created_at))
+    name=(man&&man.created_at)?(t("Claude 导出 ")+fmtDate(man.created_at))
       :(files.length===1?baseName(files[0].name).replace(/\.zip$/i,'')
-        :'Claude 导出 '+fmtDate(new Date().toISOString()));
+        :t("Claude 导出 ")+fmtDate(new Date().toISOString()));
   }
   const size=files.reduce((n,f)=>n+(f.blob.size||0),0);
   const rec={
     id:(Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
-    name:name||'未命名导出',kind:kind||'folder',
+    name:name||t("未命名导出"),kind:kind||'folder',
     createdAt:(man&&man.created_at)||'',
     addedAt:new Date().toISOString(),
     size,files,metadata:{favorites:[],tags:{}}
   };
   await arcPut(rec);
   await arcRefresh();
-  arcSetStatus('✅ 已加入档案库：'+rec.name);
+  arcSetStatus(t("✅ 已加入档案库：")+rec.name);
   return rec;
 }
 
 // v6.0: 数据已经解析好了，这里只把原始字节收进档案库并切到档案态——不重新解析一遍
 async function arcAdoptPending(){
   const p=pendingImport;
-  if(!p||!p.files.length)throw new Error('没有可存入的原始文件');
-  showLoad('存入档案库…');
+  if(!p||!p.files.length)throw new Error(t("没有可存入的原始文件"));
+  showLoad(t("存入档案库…"));
   const rec=await arcAdd(p.name,p.files,p.kind);
   // 继承当前的收藏与标签，避免「一入库收藏就没了」
   rec.metadata={favorites:[...favorites],tags};
@@ -1386,16 +1421,16 @@ async function arcAdoptPending(){
   isCached=false;updateCacheBar();
   await arcRefresh();await arcRenderStorage();
   hideLoad();
-  arcSetStatus('✅ 已存入档案库：'+rec.name+'（原始文件已完整保留，可随时「↓ 导出整套」取回）');
+  arcSetStatus(t("✅ 已存入档案库：")+rec.name+t("（原始文件已完整保留，可随时「↓ 导出整套」取回）"));
 }
 
 async function arcOpen(rec){
-  showLoad('打开档案…');
+  showLoad(t("打开档案…"));
   resetState();resetCC();appMode='export';
   const zips=rec.files.filter(f=>/\.zip$/i.test(baseName(f.name)));
   let i=0;
   for(const f of zips){
-    loadingMsg.textContent='解析 ('+(++i)+'/'+zips.length+') '+baseName(f.name)+'…';
+    loadingMsg.textContent=t("解析 (")+(++i)+'/'+zips.length+') '+baseName(f.name)+'…';
     await parseZip(f.blob);
   }
   for(const f of rec.files){
@@ -1412,7 +1447,7 @@ async function arcOpen(rec){
 }
 
 async function arcExportSet(rec){
-  showLoad('打包档案…');
+  showLoad(t("打包档案…"));
   const zip=new JSZip();
   for(const f of rec.files)zip.file(baseName(f.name),f.blob,{compression:'STORE'}); // 内层已压缩，不再二次压缩
   const blob=await zip.generateAsync({type:'blob',compression:'STORE'});
@@ -1431,7 +1466,7 @@ async function arcRefresh(){
 function arcRender(){
   const box=$('arc-list');box.innerHTML='';
   if(!arcRecords.length){
-    box.innerHTML='<div class="arc-empty">还没有档案。点上面「添加导出文件夹」，把一次导出整包存进来。</div>';
+    box.innerHTML=t("<div class=\"arc-empty\">还没有档案。点上面「添加导出文件夹」，把一次导出整包存进来。</div>");
     return;
   }
   const frag=document.createDocumentFragment();
@@ -1439,32 +1474,32 @@ function arcRender(){
     const on=activeArc&&activeArc.id===rec.id;
     const row=document.createElement('div');row.className='arc-row'+(on?' on':'');
     const nz=rec.files.filter(f=>/\.zip$/i.test(baseName(f.name))).length;
-    const meta=[rec.files.length+' 个文件',nz?nz+' 个 ZIP':'',formatBytes(rec.size||0),
-      rec.createdAt?'导出于 '+fmtFull(rec.createdAt):'加入于 '+fmtFull(rec.addedAt||'')].filter(Boolean).join(' · ');
-    row.innerHTML='<div class="arc-name">'+esc(rec.name)+(on?'<span class="arc-badge">正在查看</span>':'')+'</div>'+
+    const meta=[rec.files.length+t(" 个文件"),nz?nz+t(" 个 ZIP"):'',formatBytes(rec.size||0),
+      rec.createdAt?t("导出于 ")+fmtFull(rec.createdAt):t("加入于 ")+fmtFull(rec.addedAt||'')].filter(Boolean).join(' · ');
+    row.innerHTML='<div class="arc-name">'+esc(rec.name)+(on?t("<span class=\"arc-badge\">正在查看</span>"):'')+'</div>'+
                   '<div class="arc-meta">'+esc(meta)+'</div>';
     const btns=document.createElement('div');btns.className='arc-btns';
     const mk=(txt,cls,fn)=>{const b=document.createElement('button');b.className='arc-btn'+(cls?' '+cls:'');
       b.textContent=txt;b.addEventListener('click',fn);btns.appendChild(b);return b;};
-    mk(on?'重新载入':'打开','',()=>arcRun(()=>arcOpen(rec)));
+    mk(on?t("重新载入"):t("打开"),'',()=>arcRun(()=>arcOpen(rec)));
     const inp=document.createElement('input');inp.className='arc-rename';inp.value=rec.name;inp.maxLength=80;
-    inp.setAttribute('aria-label','档案名称');btns.appendChild(inp);
-    mk('重命名','',()=>arcRun(async()=>{
+    inp.setAttribute('aria-label',t("档案名称"));btns.appendChild(inp);
+    mk(t("重命名"),'',()=>arcRun(async()=>{
       const v=inp.value.trim();if(!v)return;
       rec.name=v;await arcPut(rec);
       if(activeArc&&activeArc.id===rec.id){activeArc.name=v;updateCacheBar();}
-      await arcRefresh();arcSetStatus('已重命名为：'+v);
+      await arcRefresh();arcSetStatus(t("已重命名为：")+v);
     }));
-    mk('↓ 导出整套','',()=>arcRun(()=>arcExportSet(rec)));
-    mk('移除','danger',()=>arcRun(async()=>{
-      if(!confirm('从档案库移除「'+rec.name+'」？\n\n这会删除它的原始文件副本以及该档案下的收藏和标签。电脑上的原文件不受影响。'))return;
+    mk(t("↓ 导出整套"),'',()=>arcRun(()=>arcExportSet(rec)));
+    mk(t("移除"),'danger',()=>arcRun(async()=>{
+      if(!confirm(t("从档案库移除「")+rec.name+t("」？\n\n这会删除它的原始文件副本以及该档案下的收藏和标签。电脑上的原文件不受影响。")))return;
       await arcDel(rec.id);
       if(activeArc&&activeArc.id===rec.id){arcLeave();resetState();finalizeData(true);showUpload();}
-      await arcRefresh();await arcRenderStorage();arcSetStatus('已移除');
+      await arcRefresh();await arcRenderStorage();arcSetStatus(t("已移除"));
     }));
     row.appendChild(btns);
     const fl=document.createElement('div');fl.className='arc-files';
-    fl.appendChild(Object.assign(document.createElement('span'),{textContent:'取出原件：'}));
+    fl.appendChild(Object.assign(document.createElement('span'),{textContent:t("取出原件：")}));
     rec.files.forEach(f=>{
       const b=document.createElement('button');b.className='arc-file';b.textContent=baseName(f.name);
       b.addEventListener('click',()=>arcExportOne(rec,f));fl.appendChild(b);
@@ -1493,23 +1528,23 @@ async function arcRenderStorage(){
   const st=await arcStorageInfo();
   const used=arcRecords.reduce((n,r)=>n+(r.size||0),0);
   const parts=[];
-  parts.push('档案库占用 <b>'+esc(formatBytes(used))+'</b>（'+arcRecords.length+' 份）');
-  if(st.quota)parts.push('本站可用配额约 <b>'+esc(formatBytes(st.quota))+'</b>');
+  parts.push(t("档案库占用 <b>")+esc(formatBytes(used))+t("</b>（")+arcRecords.length+t(" 份）"));
+  if(st.quota)parts.push(t("本站可用配额约 <b>")+esc(formatBytes(st.quota))+'</b>');
   parts.push(st.persisted
-    ? '<span class="ok">✅ 已获持久化存储</span>——磁盘紧张时浏览器不会自动清理本站数据'
-    : '<span class="warn">⚠️ 未获持久化存储</span>——磁盘紧张时浏览器可能自动清理本站数据');
+    ? t("<span class=\"ok\">✅ 已获持久化存储</span>——磁盘紧张时浏览器不会自动清理本站数据")
+    : t("<span class=\"warn\">⚠️ 未获持久化存储</span>——磁盘紧张时浏览器可能自动清理本站数据"));
   box.innerHTML=parts.join('<br>')+
-    '<br><span class="warn">无论如何，手动「清除浏览数据」都会清空档案库。原始导出文件请留在磁盘上。</span>';
+    t("<br><span class=\"warn\">无论如何，手动「清除浏览数据」都会清空档案库。原始导出文件请留在磁盘上。</span>");
 }
 
 function arcShow(){
   arcPanel.classList.add('show');arcSetStatus('');
-  $('arc-list').innerHTML='<div class="arc-empty">读取档案库…</div>';
+  $('arc-list').innerHTML=t("<div class=\"arc-empty\">读取档案库…</div>");
   arcRun(async()=>{
     if(!await arcProbe()){
       arcSetStatus('');
-      $('arc-list').innerHTML='<div class="arc-empty">\u26a0\ufe0f 档案库当前不可用<br><br>'+
-        esc(IDB_MSG)+'<br><br>其余功能（导入、查看、导出）不受影响。</div>';
+      $('arc-list').innerHTML=t("<div class=\"arc-empty\">⚠️ 档案库当前不可用<br><br>")+
+        esc(IDB_MSG)+t("<br><br>其余功能（导入、查看、导出）不受影响。</div>");
       ['arc-add-dir','arc-add-zip'].forEach(id=>{const b=$(id);if(b)b.style.display='none';});
       return;
     }
@@ -1533,7 +1568,7 @@ $('arc-add-dir').addEventListener('click',()=>arcRun(async()=>{
     if(!/\.(zip|json|md|markdown)$/i.test(f.path))continue;
     files.push({name:f.path,blob:f.file});
   }
-  if(!files.length)throw new Error('这个文件夹里没有 .zip / .json 文件');
+  if(!files.length)throw new Error(t("这个文件夹里没有 .zip / .json 文件"));
   const rec=await arcAdd(picked.name,files,'folder');
   await arcOpen(rec);
 }));
@@ -1553,7 +1588,7 @@ $('arc-temp').addEventListener('click',()=>{
 
 // ── LOAD FILES ─────────────────────────────────────────
 async function loadFiles(files){
-  showLoad('解析文件中…');
+  showLoad(t("解析文件中…"));
   try{
     // v6.0: 记下原始文件，导入成功后可一键存进档案库（原始字节，不是解析结果）
     pendingImport=collectPending(files.map(f=>({path:f.name,file:f})),null);
@@ -1566,13 +1601,13 @@ async function loadFiles(files){
       }
     }
     finalizeData();
-  }catch(err){hideLoad();alert('解析失败：'+err.message);console.error(err)}
+  }catch(err){hideLoad();alert(t("解析失败：")+err.message);console.error(err)}
 }
 
 async function parseZip(file){
   const zip=await JSZip.loadAsync(file,{checkCRC32:true}); // v6.0: 校验完整性，检出下载损坏
   const zfiles=Object.values(zip.files).filter(f=>!f.dir);
-  loadingMsg.textContent='解析 ZIP（'+zfiles.length+' 个文件）…';
+  loadingMsg.textContent=t("解析 ZIP（")+zfiles.length+t(" 个文件）…");
   for(const zf of zfiles){
     if(!zf.name.endsWith('.json'))continue;
     let data;try{data=JSON.parse(await zf.async('string'));}catch{continue;}
@@ -1616,7 +1651,7 @@ function readText(file){
   return new Promise((res,rej)=>{
     const r=new FileReader();
     r.onload=e=>res(e.target.result);
-    r.onerror=()=>rej(new Error('读取失败'));
+    r.onerror=()=>rej(new Error(t("读取失败")));
     r.readAsText(file,'utf-8');
   });
 }
@@ -1637,7 +1672,7 @@ function finalizeData(fromCache){
       const msgs=all.filter(m=>!isEmptyMsg(m));
       const thinkCount=msgs.reduce((s,m)=>s+(m.content||[]).filter(b=>b.type==='thinking').length,0);
       const attCount=msgs.reduce((s,m)=>s+((m.attachments||[]).length+(m.files||[]).length),0);
-      return{uuid:c.uuid,name:c.name||c.summary||'（无标题对话）',
+      return{uuid:c.uuid,name:c.name||c.summary||t("（无标题对话）"),
         msgCount:msgs.length,lastActive:c.updated_at||c.created_at||'',
         createdAt:c.created_at||'',thinkCount,attCount,
         emptyCount:all.length-msgs.length}; // v5.7: 导出数据中为空的消息条数
@@ -1645,9 +1680,9 @@ function finalizeData(fromCache){
     .sort((a,b)=>new Date(b.lastActive)-new Date(a.lastActive));
   listDisplay=filteredConvs.slice();
   const parts=[];
-  if(filteredConvs.length)parts.push(filteredConvs.length+'条对话');
-  if(appData.projects.length)parts.push(appData.projects.length+'个项目');
-  if(appData.globalMemory&&appData.globalMemory.length)parts.push(appData.globalMemory.length+'个记忆文件');
+  if(filteredConvs.length)parts.push(filteredConvs.length+t("条对话"));
+  if(appData.projects.length)parts.push(appData.projects.length+t("个项目"));
+  if(appData.globalMemory&&appData.globalMemory.length)parts.push(appData.globalMemory.length+t("个记忆文件"));
   if(appData.account)parts.push(appData.account.full_name||appData.account.email_address||'');
   exportSubText=parts.join(' · ')||'—';
   shSub.textContent=exportSubText;shSub.title=exportSubText; // v6.0: 单行省略后靠 title 看全
@@ -1667,27 +1702,27 @@ function showSavePrompt(){
   // v6.0: 刚导入的这一份如果带着原始文件，就直接给「存入档案库」，
   //        否则用户还得再去档案库重新选一次同一批文件，很不合理
   const canArc=!!(pendingImport&&pendingImport.files.length&&arcOK!==false);
-  modalTitle.textContent='✅ 数据导入成功';
-  modalSub.textContent=`已加载 ${filteredConvs.length} 条对话。要在这台设备上保存吗？`;
+  modalTitle.textContent=t("✅ 数据导入成功");
+  modalSub.textContent=`${t("已加载")} ${filteredConvs.length} ${t("条对话。要在这台设备上保存吗？")}`;
   modalRememberWrap.style.display=canArc?'none':'flex';
   modalRemember.checked=false;
   modalNote.style.display='block';
   modalNote.style.whiteSpace='pre-wrap';
   modalNote.textContent=canArc
-    ? '📚 存入档案库＝保留这次导出的原始文件，可随时原样取出、与其他备份来回切换。\n\u26a0\ufe0f 无论选哪种，都请把原始导出文件留在磁盘上——清理浏览器数据会一并清空浏览器内的存储。'
-    : '💡 数据将保存在此设备的浏览器本地（仅本机可见，不会上传）。可随时在左下角点击「清除」删除。';
+    ? t("📚 存入档案库＝保留这次导出的原始文件，可随时原样取出、与其他备份来回切换。\n⚠️ 无论选哪种，都请把原始导出文件留在磁盘上——清理浏览器数据会一并清空浏览器内的存储。")
+    : t("💡 数据将保存在此设备的浏览器本地（仅本机可见，不会上传）。可随时在左下角点击「清除」删除。");
   modalBtns.innerHTML='';
   const mk=(txt,cls,fn)=>{const b=document.createElement('button');b.className='modal-btn'+(cls?' '+cls:'');
     b.textContent=txt;b.addEventListener('click',fn);modalBtns.appendChild(b);return b;};
-  if(canArc)mk('📚 存入档案库','primary',()=>{
+  if(canArc)mk(t("📚 存入档案库"),'primary',()=>{
     modalOverlay.classList.remove('show');
     arcRun(()=>arcAdoptPending()).then(()=>{});
   });
-  mk(canArc?'💾 只存解析结果':'💾 保存到本地',canArc?'':'primary',()=>{
+  mk(canArc?t("💾 只存解析结果"):t("💾 保存到本地"),canArc?'':'primary',()=>{
     if(modalRemember.checked){cacheMode='always';localStorage.setItem('cv_cachemode','always');}
     modalOverlay.classList.remove('show');doSaveCache();
   });
-  mk('🔒 仅本次使用','',()=>{
+  mk(t("🔒 仅本次使用"),'',()=>{
     if(modalRemember.checked){cacheMode='never';localStorage.setItem('cv_cachemode','never');}
     modalOverlay.classList.remove('show');isCached=false;updateCacheBar();
   });
@@ -1704,20 +1739,20 @@ async function doSaveCache(){
     if(appData===snapshot){isCached=true;updateCacheBar();}
   }catch(e){
     isCached=false;updateCacheBar();
-    alert('保存到本地失败：'+((e&&e.message)||e));
+    alert(t("保存到本地失败：")+((e&&e.message)||e));
   }
 }
 
 function updateCacheBar(){
   cacheBar.style.display='flex';
   if(activeArc){ // v6.0
-    cacheStatus.textContent='📦 档案 · '+activeArc.name;
+    cacheStatus.textContent=t("📦 档案 · ")+activeArc.name;
     cacheClearBtn.style.display='none';
   } else if(isCached){
-    cacheStatus.textContent='💾 本地已缓存';
+    cacheStatus.textContent=t("💾 本地已缓存");
     cacheClearBtn.style.display='';
   } else {
-    cacheStatus.textContent='🔒 仅本次会话';
+    cacheStatus.textContent=t("🔒 仅本次会话");
     cacheClearBtn.style.display='none';
   }
 }
@@ -1745,7 +1780,7 @@ sbSearch.addEventListener('input',()=>{
   if(appMode==='cc'){renderCCSidebar();return;}
   const q=sbSearch.value.trim().toLowerCase();
   if(curTab==='convs'){
-    sbSearch.placeholder='搜索…';
+    sbSearch.placeholder=t("搜索…");
     applyConvFilters(q);renderConvList();
   } else renderSidebarForTab();
 });
@@ -1780,7 +1815,7 @@ function renderConvList(){
   if(dayFilter){
     const banner=document.createElement('div');
     banner.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;margin-bottom:8px;background:var(--pl);border-radius:8px;font-size:12px;color:var(--pd);cursor:pointer';
-    banner.innerHTML=`<span>📅 已筛选 ${dayFilter}（${listDisplay.length}条）</span><span style="font-weight:600">✕ 清除</span>`;
+    banner.innerHTML=`<span>📅 ${t("已筛选")} ${dayFilter}${t("（")}${listDisplay.length}${t("条）")}</span><span style="font-weight:600">✕ ${t("清除")}</span>`;
     banner.addEventListener('click',()=>{dayFilter='';applyConvFilters(sbSearch.value.trim().toLowerCase());renderConvList();});
     scroll.appendChild(banner);
   }
@@ -1789,7 +1824,7 @@ function renderConvList(){
   // Fav filter
   const fc=document.createElement('div');
   fc.className='filter-chip'+(filterFav?' active':'');
-  fc.textContent='⭐ 收藏';
+  fc.textContent=t("⭐ 收藏");
   fc.addEventListener('click',()=>{filterFav=!filterFav;applyConvFilters(sbSearch.value.toLowerCase());renderConvList();});
   fb.appendChild(fc);
   // v5.7: 全空对话开关——只在确实存在时出现，并把数量写在脸上，避免"数据不翼而飞"的观感
@@ -1797,8 +1832,8 @@ function renderConvList(){
   if(emptyN){
     const ec=document.createElement('div');
     ec.className='filter-chip'+(hideEmptyConvs?'':' active');
-    ec.textContent=hideEmptyConvs?`🫥 ${emptyN} 个全空对话已隐藏`:`👁 全空对话显示中`;
-    ec.title='这些对话的每条消息在导出数据中都是空的（Claude 当时未生成内容）。点击'+(hideEmptyConvs?'显示':'隐藏');
+    ec.textContent=hideEmptyConvs?`🫥 ${emptyN} ${t("个全空对话已隐藏")}`:`👁 ${t("全空对话显示中")}`;
+    ec.title=t("这些对话的每条消息在导出数据中都是空的（Claude 当时未生成内容）。点击")+(hideEmptyConvs?t("显示"):t("隐藏"));
     ec.addEventListener('click',()=>{
       hideEmptyConvs=!hideEmptyConvs;
       localStorage.setItem('cv_hideempty',hideEmptyConvs?'1':'0');
@@ -1816,19 +1851,19 @@ function renderConvList(){
     fb.appendChild(tc);
   });
   // Export all
-  const ea=document.createElement('div');ea.className='filter-chip';ea.textContent='↓ 全部导出';
+  const ea=document.createElement('div');ea.className='filter-chip';ea.textContent=t("↓ 全部导出");
   ea.addEventListener('click',exportAllZip);fb.appendChild(ea);
   scroll.appendChild(fb);
 
   if(!listDisplay.length){
-    scroll.insertAdjacentHTML('beforeend','<div class="empty-hint">无匹配对话</div>');
+    scroll.insertAdjacentHTML('beforeend',t("<div class=\"empty-hint\">无匹配对话</div>"));
     staticPanel.style.display='block';
-    staticPanel.innerHTML='<div style="padding:60px;text-align:center;color:var(--t3);font-size:13px">← 点击左侧对话开始查看</div>';
+    staticPanel.innerHTML=t("<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← 点击左侧对话开始查看</div>");
     return;
   }
   if(!curConv){
     staticPanel.style.display='block';
-    staticPanel.innerHTML='<div style="padding:60px;text-align:center;color:var(--t3);font-size:13px">← 点击左侧对话开始查看</div>';
+    staticPanel.innerHTML=t("<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← 点击左侧对话开始查看</div>");
   }
   const frag=document.createDocumentFragment();
   listDisplay.forEach(conv=>{
@@ -1843,13 +1878,13 @@ function renderConvList(){
     top.appendChild(name);top.appendChild(fb2);card.appendChild(top);
     // Meta
     const meta=document.createElement('div');meta.className='card-meta';
-    const b1=document.createElement('span');b1.className='badge';b1.textContent=conv.msgCount+' 条';b1.title='消息数量';
+    const b1=document.createElement('span');b1.className='badge';b1.textContent=conv.msgCount+t(" 条");b1.title=t("消息数量");
     meta.appendChild(b1);
-    if(conv.thinkCount){const b2=document.createElement('span');b2.className='badge blue';b2.textContent='💭 '+conv.thinkCount;b2.title='思考块数量';meta.appendChild(b2);}
-    if(conv.attCount){const b3=document.createElement('span');b3.className='badge gray';b3.textContent='📎 '+conv.attCount;b3.title='附件/文件数量';meta.appendChild(b3);}
+    if(conv.thinkCount){const b2=document.createElement('span');b2.className='badge blue';b2.textContent='💭 '+conv.thinkCount;b2.title=t("思考块数量");meta.appendChild(b2);}
+    if(conv.attCount){const b3=document.createElement('span');b3.className='badge gray';b3.textContent='📎 '+conv.attCount;b3.title=t("附件/文件数量");meta.appendChild(b3);}
     // v5.7: 标出导出数据中为空的消息，避免用户以为是查看器丢了内容
     if(conv.emptyCount){const b4=document.createElement('span');b4.className='badge gray';b4.textContent='⚠ '+conv.emptyCount;
-      b4.title=conv.emptyCount+' 条消息在导出数据中为空（Claude 当时未生成内容），非查看器丢失';meta.appendChild(b4);}
+      b4.title=conv.emptyCount+t(" 条消息在导出数据中为空（Claude 当时未生成内容），非查看器丢失");meta.appendChild(b4);}
     const ct=document.createElement('span');ct.className='card-time';ct.textContent=fmtDate(conv.lastActive);meta.appendChild(ct);
     card.appendChild(meta);
     // Tags
@@ -1859,7 +1894,7 @@ function renderConvList(){
       t.addEventListener('click',e=>{e.stopPropagation();removeTag(conv.uuid,tag);renderConvList();});
       ctags.appendChild(t);
     });
-    const addT=document.createElement('span');addT.className='ctag add-tag';addT.textContent='+ 标签';
+    const addT=document.createElement('span');addT.className='ctag add-tag';addT.textContent=t("+ 标签");
     addT.addEventListener('click',e=>{e.stopPropagation();showTagInput(conv.uuid,ctags,addT);});
     ctags.appendChild(addT);card.appendChild(ctags);
     card.addEventListener('click',()=>openConv(conv.uuid));
@@ -1884,8 +1919,8 @@ function removeTag(uuid,tag){
 function showTagInput(uuid,ctags,addT){
   if(ctags.querySelector('.tag-input-wrap'))return;
   const wrap=document.createElement('div');wrap.className='tag-input-wrap';
-  const inp=document.createElement('input');inp.className='tag-input';inp.placeholder='标签名…';inp.maxLength=12;
-  const btn=document.createElement('button');btn.className='tag-add-btn';btn.textContent='添加';
+  const inp=document.createElement('input');inp.className='tag-input';inp.placeholder=t("标签名…");inp.maxLength=12;
+  const btn=document.createElement('button');btn.className='tag-add-btn';btn.textContent=t("添加");
   const doAdd=()=>{
     const v=inp.value.trim();
     if(v){
@@ -1906,17 +1941,17 @@ function renderGlobalSearchSidebar(){
   sbScroll.innerHTML='';
   staticPanel.style.display='block';
   // Build global search UI in static panel
-  let html=`<div class="panel-title">🔍 全局搜索</div>
+  let html=`<div class="panel-title">🔍 ${t("全局搜索")}</div>
     <div class="gsearch-bar">
-      <input class="gsearch-input" id="gs-input" placeholder="搜索全部对话内容…" type="text">
-      <button class="gsearch-btn" id="gs-btn">搜索</button>
+      <input class="gsearch-input" id="gs-input" placeholder="${t("搜索全部对话内容…")}" type="text">
+      <button class="gsearch-btn" id="gs-btn">${t("搜索")}</button>
     </div>
     <div class="gsearch-count" id="gs-count"></div>
     <div id="gs-results"></div>`;
   staticPanel.innerHTML=html;
   $('gs-btn').addEventListener('click',doGlobalSearch);
   $('gs-input').addEventListener('keydown',e=>{if(e.key==='Enter')doGlobalSearch();});
-  sbScroll.innerHTML='<div class="empty-hint" style="font-size:12px">在右侧输入关键词搜索全部对话</div>';
+  sbScroll.innerHTML=t("<div class=\"empty-hint\" style=\"font-size:12px\">在右侧输入关键词搜索全部对话</div>");
 }
 
 function doGlobalSearch(){
@@ -1928,13 +1963,13 @@ function doGlobalSearch(){
     (c.chat_messages||[]).forEach(m=>{
       const txt=msgText(m);
       if(txt.toLowerCase().includes(ql)){
-        results.push({convUuid:c.uuid,convName:c.name||c.summary||'（无标题）',
+        results.push({convUuid:c.uuid,convName:c.name||c.summary||t("（无标题）"),
           msgUuid:m.uuid,sender:m.sender,text:txt,ts:m.created_at||''});
       }
     });
   });
   gsResults=results;
-  $('gs-count').textContent=results.length?`找到 ${results.length} 条匹配`:'无结果';
+  $('gs-count').textContent=results.length?`${t("找到")} ${results.length} ${t("条匹配")}`:t("无结果");
   const el=$('gs-results');el.innerHTML='';
   const ql2=q.toLowerCase();
   results.slice(0,100).forEach(r=>{
@@ -1956,7 +1991,7 @@ function doGlobalSearch(){
     el.appendChild(div);
   });
   if(results.length>100){const more=document.createElement('div');more.className='empty-hint';
-    more.textContent=`仅显示前100条，共${results.length}条结果`;el.appendChild(more);}
+    more.textContent=`${t("仅显示前")}100${t("条，共")}${results.length}${t("条结果")}`;el.appendChild(more);}
 }
 
 function openConvAtMsg(convUuid,msgUuid,q){
@@ -2003,7 +2038,7 @@ function buildDiag(){
     });
     if(!e)return;
     if(e===all.length)emptyConvs.push(c);
-    affected.push({name:c.name||c.summary||'（无标题对话）',uuid:c.uuid,
+    affected.push({name:c.name||c.summary||t("（无标题对话）"),uuid:c.uuid,
       total:all.length,empty:e,run:best,allEmpty:e===all.length});
   });
   affected.sort((a,b)=>b.empty-a.empty);
@@ -2011,71 +2046,71 @@ function buildDiag(){
 }
 
 function diagText(d){
-  const L=['ClaudeViewer 数据体检报告 '+APP_VERSION,
-    '对话 '+d.totalConvs+' 个 · 消息 '+d.totalMsgs+' 条',
-    '导出数据中为空的消息：'+d.emptyMsgs+' 条'+(d.totalMsgs?' ('+(d.emptyMsgs*100/d.totalMsgs).toFixed(1)+'%)':''),
-    '整段全空的对话：'+d.emptyConvs.length+' 个',''];
+  const L=[t("ClaudeViewer 数据体检报告 ")+APP_VERSION,
+    t('对话 {c} 个 · 消息 {m} 条',{c:d.totalConvs,m:d.totalMsgs}),
+    t("导出数据中为空的消息：")+d.emptyMsgs+t(" 条")+(d.totalMsgs?' ('+(d.emptyMsgs*100/d.totalMsgs).toFixed(1)+'%)':''),
+    t("整段全空的对话：")+d.emptyConvs.length+t(" 个"),''];
   if(d.affected.length){
-    L.push('受影响的对话（空消息/总消息 · Claude 连续无回复轮数）：');
-    d.affected.slice(0,25).forEach(a=>L.push('  '+a.empty+'/'+a.total+' · 连续'+a.run+'轮　'+a.name+'　['+a.uuid+']'));
+    L.push(t("受影响的对话（空消息/总消息 · Claude 连续无回复轮数）："));
+    d.affected.slice(0,25).forEach(a=>L.push('  '+a.empty+'/'+a.total+t(" · 连续")+a.run+t("轮　")+a.name+t("　[")+a.uuid+']'));
     L.push('');
   }
   const mos=Object.keys(d.byMonth).sort().filter(m=>d.byMonth[m].e);
   if(mos.length){
-    L.push('按月分布（空/总）：');
-    mos.forEach(m=>{const b=d.byMonth[m];L.push('  '+m+'　'+b.e+'/'+b.t+'　('+(b.e*100/b.t).toFixed(1)+'%)');});
+    L.push(t("按月分布（空/总）："));
+    mos.forEach(m=>{const b=d.byMonth[m];L.push('  '+m+t("　")+b.e+'/'+b.t+t("　(")+(b.e*100/b.t).toFixed(1)+'%)');});
     L.push('');
   }
-  L.push('说明：空消息 = 导出包中 content 为空、无正文/思考/工具/附件的消息。');
-  L.push('通常是 Claude 当时生成失败或被中断，原始对话在 claude.ai 上也是空白的，');
-  L.push('并非查看器丢失内容。v5.7 起这类消息会显示为占位提示而不再被隐藏。');
+  L.push(t("说明：空消息 = 导出包中 content 为空、无正文/思考/工具/附件的消息。"));
+  L.push(t("通常是 Claude 当时生成失败或被中断，原始对话在 claude.ai 上也是空白的，"));
+  L.push(t("并非查看器丢失内容。v5.7 起这类消息会显示为占位提示而不再被隐藏。"));
   return L.join('\n');
 }
 
 window.copyDiag=()=>{
   const t=diagText(buildDiag());const btn=$('diag-copy');
   navigator.clipboard.writeText(t).then(()=>{
-    if(btn){btn.textContent='✅ 已复制';setTimeout(()=>btn.textContent='📋 复制体检报告',1500);}
-  }).catch(()=>{if(btn){btn.textContent='❌ 失败';setTimeout(()=>btn.textContent='📋 复制体检报告',1500);}});
+    if(btn){btn.textContent=t("✅ 已复制");setTimeout(()=>btn.textContent=t("📋 复制体检报告"),1500);}
+  }).catch(()=>{if(btn){btn.textContent=t("❌ 失败");setTimeout(()=>btn.textContent=t("📋 复制体检报告"),1500);}});
 };
 
 function diagHtml(){
   const d=buildDiag();
   if(!d.emptyMsgs)return `<div class="section-card">
-      <div class="sc-title">🩺 数据体检</div>
+      <div class="sc-title">🩺 ${t("数据体检")}</div>
       <div style="font-size:13px;color:var(--t2);line-height:1.7">
-        ✅ 未发现空消息，${d.totalConvs} 个对话、${d.totalMsgs} 条消息均有内容。</div>
+        ✅ ${t("未发现空消息，")}${d.totalConvs} ${t("个对话、")}${d.totalMsgs} ${t("条消息均有内容。")}</div>
     </div>`;
   const pct=(d.emptyMsgs*100/Math.max(d.totalMsgs,1)).toFixed(1);
   const mos=Object.keys(d.byMonth).sort().filter(m=>d.byMonth[m].e);
   return `<div class="section-card">
-    <div class="sc-title">🩺 数据体检</div>
+    <div class="sc-title">🩺 ${t("数据体检")}</div>
     <div style="font-size:13px;color:var(--t2);line-height:1.75;margin-bottom:10px">
-      导出数据中有 <b>${d.emptyMsgs}</b> 条消息是空的（占 ${pct}%），其中 <b>${d.emptyConvs.length}</b> 个对话整段全空。<br>
-      这些消息在原始导出包里 <code>content</code> 就是空的——通常是 Claude 当时生成失败或被中断，
-      claude.ai 上当时也是空白，<b>并非本查看器丢失内容</b>。<br>
-      自 v5.7 起它们会显示为灰色占位提示，不再被隐藏。
+      ${t("导出数据中有")} <b>${d.emptyMsgs}</b> ${t("条消息是空的（占")} ${pct}%${t("），其中")} <b>${d.emptyConvs.length}</b> ${t("个对话整段全空。")}<br>
+      ${t("这些消息在原始导出包里")} <code>content</code> ${t("就是空的——通常是")} Claude ${t("当时生成失败或被中断，")}
+      claude.ai ${t("上当时也是空白，")}<b>${t("并非本查看器丢失内容")}</b>${t("。")}<br>
+      ${t("自")} v5.7 ${t("起它们会显示为灰色占位提示，不再被隐藏。")}
     </div>
     <table class="top-convs">
-      <tr><th>对话名称</th><th>空/总</th><th title="Claude 连续多少轮没有回复——即对话看起来「只剩你一个人说话」的长度">连续无回复</th></tr>
+      <tr><th>${t("对话名称")}</th><th>${t("空")}/${t("总")}</th><th title="Claude ${t("连续多少轮没有回复——即对话看起来「只剩你一个人说话」的长度")}">${t("连续无回复")}</th></tr>
       ${d.affected.slice(0,10).map(a=>`<tr>
         <td class="tc-name" title="${esc(a.uuid)}" style="cursor:pointer"
-          data-open-conv="${esc(a.uuid)}">${esc(a.name)}${a.allEmpty?' <span style="color:var(--t3)">（全空）</span>':''}</td>
+          data-open-conv="${esc(a.uuid)}">${esc(a.name)}${a.allEmpty?t(" <span style=\"color:var(--t3)\">（全空）</span>"):''}</td>
         <td>${a.empty}/${a.total}</td><td>${a.run}</td>
       </tr>`).join('')}
     </table>
     ${mos.length?`<div style="font-size:12px;color:var(--t3);margin-top:9px;line-height:1.8">
-      按月分布：${mos.map(m=>`${m} <b>${d.byMonth[m].e}</b>/${d.byMonth[m].t}`).join('　·　')}
-      <br>集中在个别月份说明是平台阶段性故障，而非你的数据或本工具的问题。</div>`:''}
+      ${t("按月分布：")}${mos.map(m=>`${m} <b>${d.byMonth[m].e}</b>/${d.byMonth[m].t}`).join(t("　·　"))}
+      <br>${t("集中在个别月份说明是平台阶段性故障，而非你的数据或本工具的问题。")}</div>`:''}
     <button id="diag-copy" class="action-btn" style="margin-top:10px;opacity:1"
-      data-copy-diag>📋 复制体检报告</button>
+      data-copy-diag>📋 ${t("复制体检报告")}</button>
   </div>`;
 }
 
 function renderStats(){
-  sbScroll.innerHTML='<div class="empty-hint" style="font-size:12px">统计数据见右侧</div>';
+  sbScroll.innerHTML=t("<div class=\"empty-hint\" style=\"font-size:12px\">统计数据见右侧</div>");
   staticPanel.style.display='block';detailView.style.display='none';
-  if(!filteredConvs.length){staticPanel.innerHTML='<div class="panel-title">📊 统计</div><div class="empty-hint">请先导入数据</div>';return;}
+  if(!filteredConvs.length){staticPanel.innerHTML=t("<div class=\"panel-title\">📊 统计</div><div class=\"empty-hint\">请先导入数据</div>");return;}
 
   const totalMsgs=filteredConvs.reduce((s,c)=>s+c.msgCount,0);
   const totalThink=filteredConvs.reduce((s,c)=>s+c.thinkCount,0);
@@ -2103,35 +2138,35 @@ function renderStats(){
     const bh=Math.max(4,Math.round((val/maxVal)*(H-40)));
     const x=PAD+i*(barW+BAR_GAP);
     const y=H-18-bh;
-    bars+=`<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="var(--primary)" opacity=".85"><title>${m}：${val} 条对话</title></rect>
+    bars+=`<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="var(--primary)" opacity=".85"><title>${m}${t("：")}${val} ${t("条对话")}</title></rect>
       <text x="${x+barW/2}" y="${H-4}" text-anchor="middle" font-size="10" fill="var(--t3)">${m.slice(2)}</text>
       <text x="${x+barW/2}" y="${y-5}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--t2)">${val}</text>`;
   });
   bars+=`<line x1="0" y1="${H-17.5}" x2="${W}" y2="${H-17.5}" stroke="var(--bd)" stroke-width="1"/>`;
   const svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${W}px;height:auto;display:block;margin:0 auto">${bars}</svg>`;
 
-  let html=`<div class="panel-title">📊 统计概览</div>
+  let html=`<div class="panel-title">📊 ${t("统计概览")}</div>
     <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num">${filteredConvs.length}</div><div class="stat-label">有效对话</div></div>
-      <div class="stat-card"><div class="stat-num">${totalMsgs}</div><div class="stat-label">消息总数</div></div>
-      <div class="stat-card"><div class="stat-num">${totalThink}</div><div class="stat-label">思考块</div></div>
-      <div class="stat-card"><div class="stat-num">${totalAtt}</div><div class="stat-label">附件/文件</div></div>
-      <div class="stat-card"><div class="stat-num">${appData.projects.length}</div><div class="stat-label">项目数</div></div>
+      <div class="stat-card"><div class="stat-num">${filteredConvs.length}</div><div class="stat-label">${t("有效对话")}</div></div>
+      <div class="stat-card"><div class="stat-num">${totalMsgs}</div><div class="stat-label">${t("消息总数")}</div></div>
+      <div class="stat-card"><div class="stat-num">${totalThink}</div><div class="stat-label">${t("思考块")}</div></div>
+      <div class="stat-card"><div class="stat-num">${totalAtt}</div><div class="stat-label">${t("附件")}/${t("文件")}</div></div>
+      <div class="stat-card"><div class="stat-num">${appData.projects.length}</div><div class="stat-label">${t("项目数")}</div></div>
     </div>
     <div class="charts-row">
       <div class="chart-wrap">
-        <div class="chart-title">对话创建分布（按月）</div>
-        ${months.length?svg:'<div class="empty-hint">无数据</div>'}
+        <div class="chart-title">${t("对话创建分布（按月）")}</div>
+        ${months.length?svg:t("<div class=\"empty-hint\">无数据</div>")}
       </div>
       <div class="chart-wrap">
-        <div class="chart-title">📅 活动热力图（按天）</div>
+        <div class="chart-title">📅 ${t("活动热力图（按天）")}</div>
         <div class="heatmap-wrap" id="heatmap-host"></div>
       </div>
     </div>
     <div class="section-card">
-      <div class="sc-title">💬 消息最多的对话</div>
+      <div class="sc-title">💬 ${t("消息最多的对话")}</div>
       <table class="top-convs">
-        <tr><th>对话名称</th><th>消息数</th><th>思考块</th><th>最后活跃</th></tr>
+        <tr><th>${t("对话名称")}</th><th>${t("消息数")}</th><th>${t("思考块")}</th><th>${t("最后活跃")}</th></tr>
         ${topConvs.map(c=>`<tr>
           <td class="tc-name" title="${esc(c.name)}" style="cursor:pointer"
             data-open-conv="${esc(c.uuid)}">${esc(c.name)}</td>
@@ -2153,7 +2188,7 @@ function renderHeatmap(host){
     const d=(c.created_at||'').slice(0,10);if(d)dayMap[d]=(dayMap[d]||0)+1;
   });
   const days=Object.keys(dayMap);
-  if(!days.length){host.innerHTML='<div class="empty-hint">无数据</div>';return;}
+  if(!days.length){host.innerHTML=t("<div class=\"empty-hint\">无数据</div>");return;}
   days.sort();
   const first=new Date(days[0]),last=new Date(days[days.length-1]);
   // Start from the Sunday before first
@@ -2183,12 +2218,12 @@ function renderHeatmap(host){
   weeks.forEach(week=>{
     const s=document.createElement('span');
     const d0=new Date(week[0].date);
-    if(d0.getMonth()!==lastMonth){s.textContent=(d0.getMonth()+1)+'月';lastMonth=d0.getMonth();}
+    if(d0.getMonth()!==lastMonth){s.textContent=(LANG==='zh'?(d0.getMonth()+1)+t("月"):new Date(d0.getFullYear(),d0.getMonth(),1).toLocaleDateString('en-US',{month:'short'}));lastMonth=d0.getMonth();}
     monthsRow.appendChild(s);
   });
   // 星期标签列（周日起始，标 一/三/五）
   const dows=document.createElement('div');dows.className='hm-dows';
-  ['','一','','三','','五',''].forEach(t=>{
+  ['',t("一"),'',t("三"),'',t("五"),''].forEach(t=>{
     const s=document.createElement('span');s.textContent=t;dows.appendChild(s);
   });
   const hm=document.createElement('div');hm.className='heatmap';
@@ -2210,15 +2245,15 @@ function renderHeatmap(host){
   body.appendChild(dows);body.appendChild(hm);
   host.innerHTML='';host.appendChild(monthsRow);host.appendChild(body);
   const legend=document.createElement('div');legend.className='hm-legend';
-  legend.innerHTML='<span>少</span>'+
+  legend.innerHTML=t("<span>少</span>")+
     ['var(--sand)','rgba(217,119,87,.3)','rgba(217,119,87,.5)','rgba(217,119,87,.75)','var(--primary)']
-    .map(c=>`<span class="hm-legend-box" style="background:${c}"></span>`).join('')+'<span>多</span>';
+    .map(c=>`<span class="hm-legend-box" style="background:${c}"></span>`).join('')+t("<span>多</span>");
   host.appendChild(legend);
 }
 let hmTip=null;
 function showHmTip(e,day){
   if(!hmTip){hmTip=document.createElement('div');hmTip.className='hm-tooltip';document.body.appendChild(hmTip);}
-  hmTip.textContent=`${day.date}：${day.count} 条对话`;
+  hmTip.textContent=`${day.date}${t("：")}${day.count} ${t("条对话")}`;
   hmTip.style.display='block';
   hmTip.style.left=(e.clientX+10)+'px';hmTip.style.top=(e.clientY-30)+'px';
 }
@@ -2239,19 +2274,19 @@ function renderProjectsList(){
   const q=sbSearch.value.trim().toLowerCase();
   const list=q?appData.projects.filter(p=>(p.name||'').toLowerCase().includes(q)):appData.projects;
   sbScroll.innerHTML='';
-  if(!list.length){sbScroll.innerHTML='<div class="empty-hint">无项目数据</div>';
-    staticPanel.style.display='block';staticPanel.innerHTML='<div class="empty-hint">导入 ZIP 或项目 JSON 查看</div>';return;}
+  if(!list.length){sbScroll.innerHTML=t("<div class=\"empty-hint\">无项目数据</div>");
+    staticPanel.style.display='block';staticPanel.innerHTML=t("<div class=\"empty-hint\">导入 ZIP 或项目 JSON 查看</div>");return;}
   renderProjectPanel(list[0]);
   const frag=document.createDocumentFragment();
   list.forEach((p,i)=>{
     const card=document.createElement('div');
     card.className='s-card'+(i===0?' active':'');
     const docs=p.docs||[],hasDocs=docs.some(d=>d.content);
-    card.innerHTML=`<div class="card-name">${esc(p.name||'（无名项目）')}</div>
+    card.innerHTML=`<div class="card-name">${esc(p.name||t("（无名项目）"))}</div>
       <div class="card-meta">
-        ${p.is_private?'<span class="badge gray">🔒私有</span>':'<span class="badge gray">公开</span>'}
-        ${p.prompt_template?'<span class="badge">有指令</span>':''}
-        ${hasDocs?'<span class="badge green">有文档</span>':''}
+        ${p.is_private?t("<span class=\"badge gray\">🔒私有</span>"):t("<span class=\"badge gray\">公开</span>")}
+        ${p.prompt_template?t("<span class=\"badge\">有指令</span>"):''}
+        ${hasDocs?t("<span class=\"badge green\">有文档</span>"):''}
       </div>`;
     card.addEventListener('click',()=>{
       sbScroll.querySelectorAll('.s-card').forEach(c=>c.classList.remove('active'));
@@ -2267,19 +2302,19 @@ function renderProjectPanel(p){
   staticPanel.style.display='block';detailView.style.display='none';
   const docs=(p.docs||[]).filter(d=>d.content&&d.content.trim());
   const mem=appData.memories&&appData.memories.project_memories&&appData.memories.project_memories[p.uuid];
-  let html=`<div class="panel-title">📁 ${esc(p.name||'（无名项目）')}</div>
-    <div class="section-card"><div class="sc-title">基本信息</div>
+  let html=`<div class="panel-title">📁 ${esc(p.name||t("（无名项目）"))}</div>
+    <div class="section-card"><div class="sc-title">${t("基本信息")}</div>
       <div class="sc-kv">
-        <span class="sc-k">创建时间</span><span class="sc-v">${fmtFull(p.created_at)}</span>
-        <span class="sc-k">最后更新</span><span class="sc-v">${fmtFull(p.updated_at)}</span>
-        <span class="sc-k">可见性</span><span class="sc-v">${p.is_private?'🔒 私有':'🌐 公开'}</span>
-        ${p.description?`<span class="sc-k">描述</span><span class="sc-v">${esc(p.description)}</span>`:''}
+        <span class="sc-k">${t("创建时间")}</span><span class="sc-v">${fmtFull(p.created_at)}</span>
+        <span class="sc-k">${t("最后更新")}</span><span class="sc-v">${fmtFull(p.updated_at)}</span>
+        <span class="sc-k">${t("可见性")}</span><span class="sc-v">${p.is_private?t("🔒 私有"):t("🌐 公开")}</span>
+        ${p.description?`<span class="sc-k">${t("描述")}</span><span class="sc-v">${esc(p.description)}</span>`:''}
       </div></div>`;
-  if(p.prompt_template)html+=`<div class="section-card"><div class="sc-title">📝 系统指令</div>
+  if(p.prompt_template)html+=`<div class="section-card"><div class="sc-title">📝 ${t("系统指令")}</div>
     <div class="sc-body"><pre>${esc(p.prompt_template)}</pre></div></div>`;
-  docs.forEach(d=>{html+=`<div class="section-card"><div class="sc-title">📄 ${esc(d.filename||'文档')}</div>
-    <div class="sc-body" style="white-space:pre-wrap;max-height:280px;overflow-y:auto">${esc(d.content.slice(0,3000)+(d.content.length>3000?'\n…（截断）':''))}</div></div>`;});
-  if(mem)html+=`<div class="section-card"><div class="sc-title">🧠 项目记忆</div>
+  docs.forEach(d=>{html+=`<div class="section-card"><div class="sc-title">📄 ${esc(d.filename||t("文档"))}</div>
+    <div class="sc-body" style="white-space:pre-wrap;max-height:280px;overflow-y:auto">${esc(d.content.slice(0,3000)+(d.content.length>3000?t("\n…（截断）"):''))}</div></div>`;});
+  if(mem)html+=`<div class="section-card"><div class="sc-title">🧠 ${t("项目记忆")}</div>
     <div class="mem-text">${renderMemText(mem)}</div></div>`;
   staticPanel.innerHTML=html;
 }
@@ -2291,7 +2326,7 @@ function renderMemoriesList(){
   const items=[];
   // v5.3: 个人记忆来自导出 memories.json 的 conversations_memory
   const cm=appData.memories&&appData.memories.conversations_memory;
-  if(cm&&cm.trim())items.push({id:'personal',label:'🧠 个人记忆',type:'personal'});
+  if(cm&&cm.trim())items.push({id:'personal',label:t("🧠 个人记忆"),type:'personal'});
   if(appData.globalMemory&&appData.globalMemory.length)
     appData.globalMemory.forEach((m,i)=>items.push({id:'g'+i,label:'🌐 '+m.filename.replace(/\.md$/i,''),type:'global',idx:i}));
   // Import button
@@ -2299,23 +2334,23 @@ function renderMemoriesList(){
   const importBtn=document.createElement('label');
   importBtn.className='pick-btn';
   importBtn.style.cssText='font-size:11px;padding:6px 14px;display:inline-block';
-  importBtn.textContent='＋ 导入全局记忆 .md';
+  importBtn.textContent=t("＋ 导入全局记忆 .md");
   const mdInput=document.createElement('input');mdInput.type='file';mdInput.accept='.md,.markdown';
   mdInput.multiple=true;mdInput.style.display='none';
   mdInput.addEventListener('change',async e=>{
-    if(!e.target.files.length)return;showLoad('导入记忆文件…');
+    if(!e.target.files.length)return;showLoad(t("导入记忆文件…"));
     for(const f of Array.from(e.target.files)){classifyMd(f.name,await readText(f));}
     hideLoad();renderMemoriesList();
   });
   importBtn.appendChild(mdInput);importWrap.appendChild(importBtn);scroll.appendChild(importWrap);
   const pmCount=Object.keys((appData.memories&&appData.memories.project_memories)||{}).length;
   if(!items.length){
-    scroll.insertAdjacentHTML('beforeend','<div class="empty-hint" style="font-size:12px">暂无记忆数据</div>');
-    staticPanel.innerHTML=`<div class="panel-title">🧠 记忆</div>
+    scroll.insertAdjacentHTML('beforeend',t("<div class=\"empty-hint\" style=\"font-size:12px\">暂无记忆数据</div>"));
+    staticPanel.innerHTML=`<div class="panel-title">🧠 ${t("记忆")}</div>
       <div class="section-card"><div class="sc-body">
-<strong>个人记忆</strong>（Claude 跨对话记住的关于你的信息）就在导出包里——新版在 <code>memories/{uuid}.json</code>，旧版在 <code>memories.json</code>，导入后会自动显示在这里；本次数据未包含。<br><br>
-      导出包里的 <strong>记忆文件</strong>（<code>memory_files</code>）也会自动列出，无需手工导入。你仍可以点击左侧「＋ 导入全局记忆 .md」，补充自己的 <code>.md</code> 文件。
-      ${pmCount?`<br><br>💡 你的数据包含 ${pmCount} 个<strong>项目记忆</strong>，已归入 <strong>📁 项目</strong> 标签页对应项目下查看。`:''}
+<strong>${t("个人记忆")}</strong>${t("（")}Claude ${t("跨对话记住的关于你的信息）就在导出包里——新版在")} <code>memories/{uuid}.json</code>${t("，旧版在")} <code>memories.json</code>${t("，导入后会自动显示在这里；本次数据未包含。")}<br><br>
+      ${t("导出包里的")} <strong>${t("记忆文件")}</strong>${t("（")}<code>memory_files</code>${t("）也会自动列出，无需手工导入。你仍可以点击左侧「＋")} ${t("导入全局记忆")} .md${t("」，补充自己的")} <code>.md</code> ${t("文件。")}
+      ${pmCount?`<br><br>💡 ${t("你的数据包含")} ${pmCount} ${t("个")}<strong>${t("项目记忆")}</strong>${t("，已归入")} <strong>📁 ${t("项目")}</strong> ${t("标签页对应项目下查看。")}`:''}
       </div></div>`;
     return;
   }
@@ -2340,15 +2375,15 @@ function renderMemoryPanel(item){
   staticPanel.style.display='block';detailView.style.display='none';
   if(item.type==='personal'){
     const txt=(appData.memories&&appData.memories.conversations_memory)||'';
-    staticPanel.innerHTML=`<div class="panel-title">🧠 个人记忆</div>
-      <div class="section-card"><div class="sc-body" style="font-size:12px;color:var(--t3);margin-bottom:8px">Claude 跨对话记住的关于你的信息（新版导出 <code>memories/{uuid}.json</code>，旧版 <code>memories.json</code>）</div>
+    staticPanel.innerHTML=`<div class="panel-title">🧠 ${t("个人记忆")}</div>
+      <div class="section-card"><div class="sc-body" style="font-size:12px;color:var(--t3);margin-bottom:8px">Claude ${t("跨对话记住的关于你的信息（新版导出")} <code>memories/{uuid}.json</code>${t("，旧版")} <code>memories.json</code>${t("）")}</div>
       <div class="mem-md">${marked.parse(txt)}</div></div>`;
     return;
   }
   const m=appData.globalMemory[item.idx];
   staticPanel.innerHTML=`<div class="panel-title" style="display:flex;align-items:center;justify-content:space-between">
     <span>🌐 ${esc(m.filename.replace(/\.md$/i,''))}</span>
-    <button class="exp-btn" data-export-memory="${item.idx}" style="font-size:11px">↓ 导出</button>
+    <button class="exp-btn" data-export-memory="${item.idx}" style="font-size:11px">↓ ${t("导出")}</button>
   </div><div class="section-card"><div class="mem-md">${marked.parse(m.text)}</div></div>`;
 }
 
@@ -2363,25 +2398,25 @@ function renderMemText(text){
 
 // ── ACCOUNT ───────────────────────────────────────────
 function renderAccountList(){
-  sbScroll.innerHTML='<div class="empty-hint">账户信息见右侧</div>';
+  sbScroll.innerHTML=t("<div class=\"empty-hint\">账户信息见右侧</div>");
   staticPanel.style.display='block';detailView.style.display='none';
-  if(!appData.account){staticPanel.innerHTML='<div class="panel-title">👤 账户</div><div class="empty-hint">未导入 users.json</div>';return;}
+  if(!appData.account){staticPanel.innerHTML=t("<div class=\"panel-title\">👤 账户</div><div class=\"empty-hint\">未导入 users.json</div>");return;}
   const a=appData.account;
-  staticPanel.innerHTML=`<div class="panel-title">👤 账户信息</div>
+  staticPanel.innerHTML=`<div class="panel-title">👤 ${t("账户信息")}</div>
     <div class="section-card"><div class="sc-kv">
-      <span class="sc-k">用户名</span><span class="sc-v">${esc(a.full_name||'—')}</span>
-      <span class="sc-k">邮箱</span><span class="sc-v">${esc(a.email_address||'—')}</span>
-      <span class="sc-k">手机号</span><span class="sc-v">${a.verified_phone_number?esc(a.verified_phone_number):'未绑定'}</span>
+      <span class="sc-k">${t("用户名")}</span><span class="sc-v">${esc(a.full_name||'—')}</span>
+      <span class="sc-k">${t("邮箱")}</span><span class="sc-v">${esc(a.email_address||'—')}</span>
+      <span class="sc-k">${t("手机号")}</span><span class="sc-v">${a.verified_phone_number?esc(a.verified_phone_number):t("未绑定")}</span>
       <span class="sc-k">UUID</span><span class="sc-v" style="font-family:var(--fm);font-size:11px">${esc(a.uuid||'—')}</span>
     </div></div>
-    <div class="section-card"><div class="sc-title">📊 数据统计</div><div class="sc-kv">
-      <span class="sc-k">对话数</span><span class="sc-v">${filteredConvs.length}</span>
-      <span class="sc-k">项目数</span><span class="sc-v">${appData.projects.length}</span>
-      <span class="sc-k">总消息数</span><span class="sc-v">${filteredConvs.reduce((s,c)=>s+c.msgCount,0)}</span>
-      <span class="sc-k">收藏对话</span><span class="sc-v">${favorites.size}</span>
-      <span class="sc-k">记忆数据</span><span class="sc-v">${appData.memories?'✅':'—'}</span>
-      <span class="sc-k">记忆文件</span><span class="sc-v">${(appData.globalMemory||[]).length||'—'}</span>
-      <span class="sc-k">Claude 回顾</span><span class="sc-v">${appData.reflections?(appData.reflections.reflections||[]).length+' 期':'—'}</span>
+    <div class="section-card"><div class="sc-title">📊 ${t("数据统计")}</div><div class="sc-kv">
+      <span class="sc-k">${t("对话数")}</span><span class="sc-v">${filteredConvs.length}</span>
+      <span class="sc-k">${t("项目数")}</span><span class="sc-v">${appData.projects.length}</span>
+      <span class="sc-k">${t("总消息数")}</span><span class="sc-v">${filteredConvs.reduce((s,c)=>s+c.msgCount,0)}</span>
+      <span class="sc-k">${t("收藏对话")}</span><span class="sc-v">${favorites.size}</span>
+      <span class="sc-k">${t("记忆数据")}</span><span class="sc-v">${appData.memories?'✅':'—'}</span>
+      <span class="sc-k">${t("记忆文件")}</span><span class="sc-v">${(appData.globalMemory||[]).length||'—'}</span>
+      <span class="sc-k">Claude ${t("回顾")}</span><span class="sc-v">${appData.reflections?(appData.reflections.reflections||[]).length+t(" 期"):'—'}</span>
     </div></div>
     ${renderLoginHistory()}`;
 }
@@ -2394,9 +2429,9 @@ function renderLoginHistory(){
   const loc=l=>{const p=[(l&&l.city)||'',(l&&l.region)||'',(l&&l.country)||''].filter(Boolean);return p.join(' / ')||'—';};
   const dev=u=>{if(!u)return'—';const b=[u.browser_family,u.browser_version].filter(Boolean).join(' ');
     const o=[u.os_family,u.os_version].filter(Boolean).join(' ');return[b,o].filter(Boolean).join(' · ')||'—';};
-  return `<div class="section-card"><div class="sc-title">🔐 登录记录（${rows.length}）</div>
+  return `<div class="section-card"><div class="sc-title">🔐 ${t("登录记录（")}${rows.length}${t("）")}</div>
     <div style="overflow-x:auto"><table class="lh-table">
-      <tr><th>时间</th><th>地区</th><th>设备</th><th>方式</th><th>IP</th></tr>
+      <tr><th>${t("时间")}</th><th>${t("地区")}</th><th>${t("设备")}</th><th>${t("方式")}</th><th>IP</th></tr>
       ${rows.map(e=>`<tr>
         <td style="white-space:nowrap">${esc(fmtFull(e.timestamp||''))}</td>
         <td>${esc(loc(e.location_info))}</td>
@@ -2405,7 +2440,7 @@ function renderLoginHistory(){
         <td class="lh-ip">${esc(e.ip_address||'—')}</td>
       </tr>`).join('')}
     </table></div>
-    <div class="sc-body" style="font-size:11px;color:var(--t3);margin-top:8px">来自导出包 <code>login_history.json</code></div></div>`;
+    <div class="sc-body" style="font-size:11px;color:var(--t3);margin-top:8px">${t("来自导出包")} <code>login_history.json</code></div></div>`;
 }
 
 // ── v6.0: CLAUDE 回顾（reflections）─────────────────
@@ -2416,11 +2451,11 @@ function renderReflect(){
   staticPanel.style.display='block';detailView.style.display='none';
   const list=(appData.reflections&&appData.reflections.reflections)||[];
   if(!list.length){
-    sbScroll.innerHTML='<div class="empty-hint">暂无回顾数据</div>';
-    staticPanel.innerHTML=`<div class="panel-title">🪞 Claude 回顾</div>
+    sbScroll.innerHTML=t("<div class=\"empty-hint\">暂无回顾数据</div>");
+    staticPanel.innerHTML=`<div class="panel-title">🪞 Claude ${t("回顾")}</div>
       <div class="section-card"><div class="sc-body">
-      <strong>Claude 回顾</strong>是 Claude 官方按月生成的使用回顾——你把时间花在了哪些主题上、用得最多的能力是什么、有什么值得想一想的地方。<br><br>
-      它在导出包的 <code>feedback-000.zip</code> 里（<code>reflections/{uuid}.json</code>）。旧版单 ZIP 从 2026 年 7 月起也含有这份数据。本次导入未包含。
+      <strong>Claude ${t("回顾")}</strong>${t("是")} Claude ${t("官方按月生成的使用回顾——你把时间花在了哪些主题上、用得最多的能力是什么、有什么值得想一想的地方。")}<br><br>
+      ${t("它在导出包的")} <code>feedback-000.zip</code> ${t("里（")}<code>reflections/{uuid}.json</code>${t("）。旧版单")} ZIP ${t("从")} 2026 ${t("年")} 7 ${t("月起也含有这份数据。本次导入未包含。")}
       </div></div>`;
     return;
   }
@@ -2459,18 +2494,18 @@ function renderReflectPanel(r){
       ${t.description?`<div class="rf-topic-desc">${esc(t.description)}</div>`:''}</div>`;
   }).join('');
   const sec=(title,html)=>html?`<div class="section-card"><div class="sc-title">${title}</div>${html}</div>`:'';
-  staticPanel.innerHTML=`<div class="panel-title">🪞 Claude 回顾</div>
+  staticPanel.innerHTML=`<div class="panel-title">🪞 Claude ${t("回顾")}</div>
     <div class="rf-hero">
       <div class="rf-period">${esc(c.period||r.period||'')}</div>
       <h2>${esc(c.hero_title||'')}</h2>
       ${c.hero_body?`<p>${esc(c.hero_body)}</p>`:''}
     </div>
     ${stats?`<div class="stat-grid">${stats}</div>`:''}
-    ${sec('📊 主题分布',topics)}
-    ${sec('⏱️ 时间都去哪了',items(c.about_your_time))}
-    ${sec('🚀 在拓展的能力',items(c.expanding_your_skills,true))}
-    ${sec('💡 值得想一想',items(c.worth_thinking_about))}
-    <div class="sc-body" style="font-size:11px;color:var(--t3);padding:0 4px">由 Claude 官方生成，来自导出包 <code>reflections/</code></div>`;
+    ${sec(t("📊 主题分布"),topics)}
+    ${sec(t("⏱️ 时间都去哪了"),items(c.about_your_time))}
+    ${sec(t("🚀 在拓展的能力"),items(c.expanding_your_skills,true))}
+    ${sec(t("💡 值得想一想"),items(c.worth_thinking_about))}
+    <div class="sc-body" style="font-size:11px;color:var(--t3);padding:0 4px">${t("由")} Claude ${t("官方生成，来自导出包")} <code>reflections/</code></div>`;
 }
 
 // ── OPEN CONVERSATION ──────────────────────────────────
@@ -2503,7 +2538,7 @@ function openConv(uuid,callback){
   // v5.7: 保留空消息。此前 filter 掉会把"Claude 当时没输出"显示成"消息不存在"，
   //        表现为对话后半段只剩用户单方发言，极易被误认为查看器丢了数据
   curMsgs=(raw.chat_messages||[]).slice();
-  const _t=raw.name||raw.summary||'（无标题对话）';
+  const _t=raw.name||raw.summary||t("（无标题对话）");
   if(raw._cc){const k=raw._cc.tokens;detailTitle.innerHTML=esc(_t)+` <span class="cc-tok">↑${fmtTok(k.in)} ↓${fmtTok(k.out)}${k.cacheR?' ⚡'+fmtTok(k.cacheR):''}</span>`;}
   else detailTitle.textContent=_t;
   clearSearch();initVS();showDetail(true);vp.scrollTop=0;
@@ -2652,13 +2687,13 @@ function buildMsg(msg,idx){
     inner.appendChild(bubble);
     // v5.1: 复制按钮
     const actions=document.createElement('div');actions.className='msg-actions';
-    const copyBtn=document.createElement('button');copyBtn.className='action-btn';copyBtn.textContent='📋 复制';
+    const copyBtn=document.createElement('button');copyBtn.className='action-btn';copyBtn.textContent=t("📋 复制");
     copyBtn.addEventListener('click',e=>{
       e.stopPropagation();
       navigator.clipboard.writeText(textContent).then(()=>{
-        copyBtn.textContent='✅ 已复制';copyBtn.classList.add('done');
-        setTimeout(()=>{copyBtn.textContent='📋 复制';copyBtn.classList.remove('done');},1500);
-      }).catch(()=>{copyBtn.textContent='❌ 失败';setTimeout(()=>copyBtn.textContent='📋 复制',1500);});
+        copyBtn.textContent=t("✅ 已复制");copyBtn.classList.add('done');
+        setTimeout(()=>{copyBtn.textContent=t("📋 复制");copyBtn.classList.remove('done');},1500);
+      }).catch(()=>{copyBtn.textContent=t("❌ 失败");setTimeout(()=>copyBtn.textContent=t("📋 复制"),1500);});
     });
     actions.appendChild(copyBtn);
     inner.appendChild(actions);
@@ -2672,7 +2707,7 @@ function buildMsg(msg,idx){
       const pillWrap=document.createElement('div');pillWrap.style.marginTop='6px';
       files.forEach(f=>{
         const pill=document.createElement('span');pill.className='file-pill';
-        pill.innerHTML='📄 '+esc(f.file_name||'文件');pillWrap.appendChild(pill);
+        pill.innerHTML='📄 '+esc(f.file_name||t("文件"));pillWrap.appendChild(pill);
       });
       inner.appendChild(pillWrap);
     }
@@ -2686,8 +2721,8 @@ function buildMsg(msg,idx){
   if(inner.childElementCount<=1){
     wrap.classList.add('is-empty');
     const ph=document.createElement('div');ph.className='empty-msg';
-    ph.textContent=isH?'此条消息在导出数据中为空':'此轮无回复内容 — 导出数据中该消息为空（当时生成失败或被中断）';
-    ph.title='原始导出包里这条消息的 content 就是空的，不是查看器丢失了内容';
+    ph.textContent=isH?t("此条消息在导出数据中为空"):t("此轮无回复内容 — 导出数据中该消息为空（当时生成失败或被中断）");
+    ph.title=t("原始导出包里这条消息的 content 就是空的，不是查看器丢失了内容");
     inner.appendChild(ph);
   }
   wrap.appendChild(inner);return wrap;
@@ -2704,9 +2739,9 @@ function replaceUnsupportedBlocks(text){
   // Remove the code-fence wrapping around the placeholder, then replace the line
   // Handles ```\n<placeholder>\n``` and bare placeholder lines.
   text=text.replace(/```[a-zA-Z]*\s*\n?\s*This block is not supported on your current device yet\.\s*\n?```/g,
-    '\n> ⚠️ **此处原为公式或可视化组件** — Claude 导出数据未包含其源码，请在 Claude 网页版查看。\n');
+    t("\n> ⚠️ **此处原为公式或可视化组件** — Claude 导出数据未包含其源码，请在 Claude 网页版查看。\n"));
   // Any remaining bare placeholders
-  text=text.split(placeholder).join('⚠️ 此处原为公式或可视化组件（导出数据未包含源码）');
+  text=text.split(placeholder).join(t("⚠️ 此处原为公式或可视化组件（导出数据未包含源码）"));
   return text;
 }
 
@@ -2754,14 +2789,14 @@ function enhanceCodeBlocks(container){
     if(pre.parentElement.classList.contains('code-wrap'))return;
     const wrap=document.createElement('div');wrap.className='code-wrap';
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);
-    const btn=document.createElement('button');btn.className='code-copy';btn.textContent='复制';
+    const btn=document.createElement('button');btn.className='code-copy';btn.textContent=t("复制");
     btn.addEventListener('click',e=>{
       e.stopPropagation();
       const code=pre.querySelector('code')?pre.querySelector('code').textContent:pre.textContent;
       navigator.clipboard.writeText(code).then(()=>{
-        btn.textContent='已复制 ✓';btn.classList.add('done');
-        setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done');},1500);
-      }).catch(()=>{btn.textContent='复制失败';setTimeout(()=>btn.textContent='复制',1500);});
+        btn.textContent=t("已复制 ✓");btn.classList.add('done');
+        setTimeout(()=>{btn.textContent=t("复制");btn.classList.remove('done');},1500);
+      }).catch(()=>{btn.textContent=t("复制失败");setTimeout(()=>btn.textContent=t("复制"),1500);});
     });
     wrap.appendChild(btn);
   });
@@ -2798,7 +2833,7 @@ function buildToolBlock(b){
   const toggle=document.createElement('div');toggle.className='thinking-toggle';
   const arrow=document.createElement('span');arrow.className='ti';arrow.textContent='▶';
   const label=document.createElement('span');label.style.fontWeight='500';
-  label.textContent=isUse?('🔧 工具调用'+(b.name?'：'+b.name:'')):'↩ 工具结果'+(b.is_error?'（错误）':'');
+  label.textContent=isUse?(t("🔧 工具调用")+(b.name?t("：")+b.name:'')):t("↩ 工具结果")+(b.is_error?t("（错误）"):'');
   toggle.appendChild(arrow);toggle.appendChild(label);
   const body=document.createElement('div');body.className='thinking-body';
   body.textContent=isUse?toolInputText(b):toolResultText(b);
@@ -2814,7 +2849,7 @@ function buildInjected(b){
   const wrap=document.createElement('div');wrap.className='thinking-block';
   const toggle=document.createElement('div');toggle.className='thinking-toggle';
   const arrow=document.createElement('span');arrow.className='ti';arrow.textContent='▶';
-  const label=document.createElement('span');label.style.fontWeight='500';label.textContent='系统注入提示';
+  const label=document.createElement('span');label.style.fontWeight='500';label.textContent=t("系统注入提示");
   const sumEl=document.createElement('span');sumEl.className='thinking-sum';
   if(b.injection_source)sumEl.textContent='— '+b.injection_source;
   toggle.appendChild(arrow);toggle.appendChild(label);toggle.appendChild(sumEl);
@@ -2827,21 +2862,21 @@ function buildThinking(b){
   const wrap=document.createElement('div');wrap.className='thinking-block';
   const toggle=document.createElement('div');toggle.className='thinking-toggle';
   const arrow=document.createElement('span');arrow.className='ti';arrow.textContent='▶';
-  const label=document.createElement('span');label.style.fontWeight='500';label.textContent='思考过程';
-  const sums=(b.summaries||[]).map(s=>s.summary).filter(Boolean).join('；');
+  const label=document.createElement('span');label.style.fontWeight='500';label.textContent=t("思考过程");
+  const sums=(b.summaries||[]).map(s=>s.summary).filter(Boolean).join(t("；"));
   const sumEl=document.createElement('span');sumEl.className='thinking-sum';
   if(sums)sumEl.textContent='— '+sums;
   toggle.appendChild(arrow);toggle.appendChild(label);toggle.appendChild(sumEl);
   const body=document.createElement('div');body.className='thinking-body';body.textContent=b.thinking||'';
   // v5.1: 复制思考按钮
   const actions=document.createElement('div');actions.className='think-actions';
-  const copyBtn=document.createElement('button');copyBtn.className='action-btn';copyBtn.textContent='📋 复制思考';
+  const copyBtn=document.createElement('button');copyBtn.className='action-btn';copyBtn.textContent=t("📋 复制思考");
   copyBtn.addEventListener('click',e=>{
     e.stopPropagation();
     navigator.clipboard.writeText(b.thinking||'').then(()=>{
-      copyBtn.textContent='✅ 已复制';copyBtn.classList.add('done');
-      setTimeout(()=>{copyBtn.textContent='📋 复制思考';copyBtn.classList.remove('done');},1500);
-    }).catch(()=>{copyBtn.textContent='❌ 失败';setTimeout(()=>copyBtn.textContent='📋 复制思考',1500);});
+      copyBtn.textContent=t("✅ 已复制");copyBtn.classList.add('done');
+      setTimeout(()=>{copyBtn.textContent=t("📋 复制思考");copyBtn.classList.remove('done');},1500);
+    }).catch(()=>{copyBtn.textContent=t("❌ 失败");setTimeout(()=>copyBtn.textContent=t("📋 复制思考"),1500);});
   });
   actions.appendChild(copyBtn);
   toggle.addEventListener('click',()=>{
@@ -2857,7 +2892,7 @@ function buildAttachment(a){
   const icon=document.createElement('span');icon.className='att-icon';
   icon.textContent=a.file_type==='text/x-python'?'🐍':a.file_type==='application/md'?'📝':'📄';
   const name=document.createElement('span');name.className='att-name';
-  name.textContent=a.file_name||'附件';
+  name.textContent=a.file_name||t("附件");
   const size=document.createElement('span');size.className='att-size';
   if(a.file_size)size.textContent=formatBytes(a.file_size);
   hdr.appendChild(icon);hdr.appendChild(name);hdr.appendChild(size);
@@ -2869,13 +2904,13 @@ function buildAttachment(a){
     hdr.addEventListener('click',()=>{const o=body.classList.toggle('open');ti.style.transform=o?'rotate(90deg)':'';});
     // v5.1: 复制附件内容按钮
     const actions=document.createElement('div');actions.className='att-actions';
-    const copyBtn=document.createElement('button');copyBtn.className='action-btn';copyBtn.textContent='📋 复制内容';
+    const copyBtn=document.createElement('button');copyBtn.className='action-btn';copyBtn.textContent=t("📋 复制内容");
     copyBtn.addEventListener('click',e=>{
       e.stopPropagation();
       navigator.clipboard.writeText(a.extracted_content).then(()=>{
-        copyBtn.textContent='✅ 已复制';copyBtn.classList.add('done');
-        setTimeout(()=>{copyBtn.textContent='📋 复制内容';copyBtn.classList.remove('done');},1500);
-      }).catch(()=>{copyBtn.textContent='❌ 失败';setTimeout(()=>copyBtn.textContent='📋 复制内容',1500);});
+        copyBtn.textContent=t("✅ 已复制");copyBtn.classList.add('done');
+        setTimeout(()=>{copyBtn.textContent=t("📋 复制内容");copyBtn.classList.remove('done');},1500);
+      }).catch(()=>{copyBtn.textContent=t("❌ 失败");setTimeout(()=>copyBtn.textContent=t("📋 复制内容"),1500);});
     });
     actions.appendChild(copyBtn);
     wrap.appendChild(hdr);wrap.appendChild(body);wrap.appendChild(actions);
@@ -2904,7 +2939,7 @@ function doSearch(){
       pos+=q.length;occ++;
     }
   });
-  if(!srchHits.length){searchCount.textContent='无结果';searchPrev.disabled=searchNext.disabled=true;renderSrchSidebar();return;}
+  if(!srchHits.length){searchCount.textContent=t("无结果");searchPrev.disabled=searchNext.disabled=true;renderSrchSidebar();return;}
   searchPrev.disabled=searchNext.disabled=false;srchCur=0;
   renderSrchSidebar();
   if(!srchSidebarOpen)toggleSrchSidebar(true);
@@ -2949,7 +2984,7 @@ function scrollCurIntoView(){
 function renderSrchSidebar(){
   srchSbList.innerHTML='';
   srchSbCount.textContent=srchHits.length?`(${srchHits.length})`:'';
-  if(!srchHits.length){srchSbList.innerHTML='<div class="empty-hint" style="font-size:12px;padding:20px">无匹配结果</div>';return;}
+  if(!srchHits.length){srchSbList.innerHTML=t("<div class=\"empty-hint\" style=\"font-size:12px;padding:20px\">无匹配结果</div>");return;}
   const q=srchQ.toLowerCase();
   srchHits.forEach((hit,j)=>{
     const m=curMsgs[hit.msgIdx];
@@ -3053,7 +3088,7 @@ function mdFence(content){
 
 function convToMd(conv,msgs){
   let md=`# ${conv.name||conv.summary||'conversation'}\n\n`;
-  md+=`> 创建：${fmtFull(conv.created_at||'')}${conv.updated_at?' · 最后更新：'+fmtFull(conv.updated_at):''} · ${msgs.length} 条消息\n\n`;
+  md+=`> ${t("创建：")}${fmtFull(conv.created_at||'')}${conv.updated_at?t(" · 最后更新：")+fmtFull(conv.updated_at):''} · ${msgs.length} ${t("条消息")}\n\n`;
   msgs.forEach(msg=>{
     const isH=msg.sender==='human';
     const textContent=(msg.content||[]).filter(b=>b.type==='text').map(b=>b.text||'').join('\n').trim()||msg.text||'';
@@ -3061,21 +3096,21 @@ function convToMd(conv,msgs){
     md+=`## ${isH?'🧑‍💻 You':'🤖 Claude'}  \`${fmtFull(msg.created_at||'')}\`\n\n`;
     // v5.7: 空消息导出成显式占位，避免只留一个光秃秃的标题
     if(isEmptyMsg(msg)){
-      md+=`> ⚠ ${isH?'此条消息在导出数据中为空':'此轮无回复内容 — 导出数据中该消息为空（当时生成失败或被中断）'}\n\n`;
+      md+=`> ⚠ ${isH?t("此条消息在导出数据中为空"):t("此轮无回复内容 — 导出数据中该消息为空（当时生成失败或被中断）")}\n\n`;
       return;
     }
     thinkings.forEach(t=>{
-      const sum=(t.summaries||[]).map(s=>s.summary).join('；');
-      md+=`<details>\n<summary>思考过程${sum?' — '+sum:''}</summary>\n\n${t.thinking||''}\n\n</details>\n\n`;
+      const sum=(t.summaries||[]).map(s=>s.summary).join(t("；"));
+      md+=`<details>\n<summary>${t("思考过程")}${sum?' — '+sum:''}</summary>\n\n${t.thinking||''}\n\n</details>\n\n`;
     });
     // v5.6: 工具调用 / 结果（Claude Code 会话核心内容；结果过大时截断）
     (msg.content||[]).filter(b=>b.type==='tool_use'||b.type==='tool_result').forEach(b=>{
       if(b.type==='tool_use'){
         const inp=toolInputText(b);const f=mdFence(inp);
-        md+=`**🔧 工具调用${b.name?'：'+b.name:''}**\n${f}\n${inp}\n${f}\n\n`;
+        md+=`**🔧 ${t("工具调用")}${b.name?t("：")+b.name:''}**\n${f}\n${inp}\n${f}\n\n`;
       }else{
-        const out=toolResultText(b);const cut=out.length>4000;const body=out.slice(0,4000)+(cut?'\n…（工具结果已截断）':'');const f=mdFence(body);
-        md+=`**↩ 工具结果${b.is_error?'（错误）':''}**\n${f}\n${body}\n${f}\n\n`;
+        const out=toolResultText(b);const cut=out.length>4000;const body=out.slice(0,4000)+(cut?t("\n…（工具结果已截断）"):'');const f=mdFence(body);
+        md+=`**↩ ${t("工具结果")}${b.is_error?t("（错误）"):''}**\n${f}\n${body}\n${f}\n\n`;
       }
     });
     if(textContent.trim())md+=shiftMdHeadings(textContent,2)+'\n\n';
@@ -3083,9 +3118,9 @@ function convToMd(conv,msgs){
     atts.forEach(a=>{
       if(!a.extracted_content)return;
       const cut=a.extracted_content.length>500;
-      const body=a.extracted_content.slice(0,500)+(cut?'\n…（附件内容已截断）':'');
+      const body=a.extracted_content.slice(0,500)+(cut?t("\n…（附件内容已截断）"):'');
       const f=mdFence(body);
-      md+=`**附件：${a.file_name||''}**\n${f}\n${body}\n${f}\n\n`;
+      md+=`**${t("附件：")}${a.file_name||''}**\n${f}\n${body}\n${f}\n\n`;
     });
     md+='---\n\n';
   });
@@ -3124,26 +3159,26 @@ $('exp-pdf').addEventListener('click',()=>{
   pre code{background:none}table{border-collapse:collapse;width:100%}th,td{border:1px solid #e8ddd3;padding:5px 9px}th{background:#f5e6d3}
   blockquote{border-left:3px solid #D97757;padding:3px 11px;color:#4a4543;font-style:italic}
   @media print{body{max-width:100%}}<\/style></head><body>
-  <h1>${esc(title)}</h1><div class="sub">${curMsgs.length}条消息 · ${fmtFull(new Date().toISOString())}导出</div>`;
+  <h1>${esc(title)}</h1><div class="sub">${curMsgs.length}${t("条消息")} · ${fmtFull(new Date().toISOString())}${t("导出")}</div>`;
   curMsgs.forEach(msg=>{
     const isH=msg.sender==='human';
     const tc=(msg.content||[]).filter(b=>b.type==='text').map(b=>b.text||'').join('\n').trim()||msg.text||'';
     const thinks=(msg.content||[]).filter(b=>b.type==='thinking');
     html+=`<div class="msg ${isH?'human':'assistant'}"><div class="mh"><span class="sl ${isH?'h':'a'}">${isH?'You':'Claude'}</span> · ${fmtFull(msg.created_at||'')}</div>`;
-    thinks.forEach(t=>{const sum=(t.summaries||[]).map(s=>s.summary).join('；');
-      html+=`<div class="think"><b>思考过程${sum?' — '+sum:''}</b><br>${esc((t.thinking||'').slice(0,800))}</div>`;});
+    thinks.forEach(t=>{const sum=(t.summaries||[]).map(s=>s.summary).join(t("；"));
+      html+=`<div class="think"><b>${t("思考过程")}${sum?' — '+sum:''}</b><br>${esc((t.thinking||'').slice(0,800))}</div>`;});
     if(tc.trim()){
       if(isH)html+=`<div class="bubble h">${esc(tc).replace(/\n/g,'<br>')}</div>`;
       else html+=`<div class="bubble a">${renderMdForExport(tc)}</div>`;
     }
     (msg.attachments||[]).forEach(a=>{if(a.file_name)html+=`<div class="att">📄 ${esc(a.file_name)}${a.file_size?' ('+formatBytes(a.file_size)+')':''}</div>`;});
     // v5.7: 空消息占位，保持与页面渲染一致
-    if(isEmptyMsg(msg))html+=`<div class="att" style="font-style:italic">⚠ ${isH?'此条消息在导出数据中为空':'此轮无回复内容 — 导出数据中该消息为空'}</div>`;
+    if(isEmptyMsg(msg))html+=`<div class="att" style="font-style:italic">⚠ ${isH?t("此条消息在导出数据中为空"):t("此轮无回复内容 — 导出数据中该消息为空")}</div>`;
     html+='</div>';
   });
   html+='</body></html>';
   const win=window.open('','_blank','width=900,height=700');
-  if(!win){alert('请允许弹出窗口以导出PDF');return;}
+  if(!win){alert(t("请允许弹出窗口以导出PDF"));return;}
   win.document.write(html);win.document.close();
   win.addEventListener('load',()=>setTimeout(()=>win.print(),300));
 });
@@ -3151,7 +3186,7 @@ $('exp-pdf').addEventListener('click',()=>{
 // ── EXPORT ALL (ZIP) ──────────────────────────────────
 async function exportAllZip(){
   if(!appData.convs.length)return;
-  showLoad('准备导出…',true);
+  showLoad(t("准备导出…"),true);
   try{
     const zip=new JSZip();
     const convs=appData.convs.filter(c=>hasContent(c));
@@ -3171,7 +3206,7 @@ async function exportAllZip(){
     a.href=URL.createObjectURL(blob);
     a.download='claude_export_md_'+new Date().toISOString().slice(0,10)+'.zip';
     a.click();URL.revokeObjectURL(a.href);
-  }catch(err){alert('导出失败：'+err.message);}
+  }catch(err){alert(t("导出失败：")+err.message);}
   hideLoad();
 }
 
@@ -3364,7 +3399,7 @@ function ccToConv(text,meta){
   for(const raw of text.split('\n')){if(!raw.trim())continue;
     try{const r=JSON.parse(raw);if(r.type==='user'||r.type==='assistant')records.push(r);}catch{}}
   const norm=c=>typeof c==='string'?(c.trim()?[{type:'text',text:c}]:[]):(Array.isArray(c)?c:[]);
-  const mapBlock=b=>(b&&b.type==='image')?{type:'text',text:'\n`[图片]`\n'}:b;
+  const mapBlock=b=>(b&&b.type==='image')?{type:'text',text:t("\n`[图片]`\n")}:b;
   const items=[];
   for(const r of records){
     const blocks=norm(r.message&&r.message.content).map(mapBlock);
@@ -3391,13 +3426,13 @@ function ccToConv(text,meta){
 async function openClaudeCodeDir(){
   const store=Object.create(CCStore);
   try{await store.pick();}
-  catch(e){if(e&&e.name==='AbortError')return;alert('无法打开目录：'+((e&&e.message)||e));return;}
-  showLoad('扫描 Claude Code 项目…');
+  catch(e){if(e&&e.name==='AbortError')return;alert(t("无法打开目录：")+((e&&e.message)||e));return;}
+  showLoad(t("扫描 Claude Code 项目…"));
   let projs;
   try{projs=await store.listProjects();}
-  catch(e){hideLoad();alert('扫描失败：'+e.message);return;}
+  catch(e){hideLoad();alert(t("扫描失败：")+e.message);return;}
   hideLoad();
-  if(!projs.length){alert('未找到任何 Claude Code 会话。\n请选择 .claude 目录（内含 projects/ 子目录）。');return;}
+  if(!projs.length){alert(t("未找到任何 Claude Code 会话。\n请选择 .claude 目录（内含 projects/ 子目录）。"));return;}
   ccStore=store;ccProjects=projs;ccSessionsCache.clear();ccConvCache.clear();ccExpanded.clear();ccActiveConvUuid=null;
   appMode='cc';ccView='list';
   showMain();applyMode();
@@ -3407,8 +3442,8 @@ function applyMode(){
   const cc=appMode==='cc';
   $('tabs').style.display=cc?'none':'flex';
   $('cc-tabs').style.display=cc?'flex':'none';
-  $('mode-switch').title=cc?'切换到 Claude.ai 导出数据':'打开/切换 Claude Code 会话';
-  shSub.textContent=cc?(ccProjects.length+' 个项目 · Claude Code'):exportSubText;
+  $('mode-switch').title=cc?t("切换到 Claude.ai 导出数据"):t("打开/切换 Claude Code 会话");
+  shSub.textContent=cc?(ccProjects.length+t(" 个项目 · Claude Code")):exportSubText;
   if(cc)updateCCTabs();
   showDetail(false);
 }
@@ -3420,7 +3455,7 @@ function renderCCSidebar(){
   sbScroll.innerHTML='';
   // 详情未打开时，右侧静态面板给出引导占位；打开时不要覆盖详情
   if(detailView.style.display!=='flex')
-    staticPanel.innerHTML='<div style="padding:60px;text-align:center;color:var(--t3);font-size:13px">← 展开项目并选择一个会话开始查看</div>';
+    staticPanel.innerHTML=t("<div style=\"padding:60px;text-align:center;color:var(--t3);font-size:13px\">← 展开项目并选择一个会话开始查看</div>");
   const filter=(sbSearch.value||'').trim().toLowerCase();
   ccProjects.forEach(p=>{
     const grp=document.createElement('div');grp.className='cc-proj';
@@ -3428,14 +3463,14 @@ function renderCCSidebar(){
     const arrow=document.createElement('span');arrow.className='cc-arrow'+(ccExpanded.has(p.dirName)?' open':'');arrow.textContent='▶';
     const nm=document.createElement('span');nm.className='cc-proj-name';nm.textContent=p.displayName;nm.title=p.cwd;
     head.appendChild(arrow);head.appendChild(nm);
-    if(p.hasActive){const dot=document.createElement('span');dot.className='cc-dot';dot.textContent='●';dot.title='有活跃会话';head.appendChild(dot);}
+    if(p.hasActive){const dot=document.createElement('span');dot.className='cc-dot';dot.textContent='●';dot.title=t("有活跃会话");head.appendChild(dot);}
     const cnt=document.createElement('span');cnt.className='cc-proj-count';cnt.textContent=p.count;head.appendChild(cnt);
     head.addEventListener('click',()=>toggleCCProject(p.dirName));
     grp.appendChild(head);
     if(ccExpanded.has(p.dirName)){
       const sessions=ccSessionsCache.get(p.dirName)||[];
       const shown=sessions.filter(s=>!filter||(s.displayTitle||'').toLowerCase().includes(filter));
-      if(!shown.length){const e=document.createElement('div');e.className='empty-hint';e.style.fontSize='12px';e.textContent=filter?'无匹配会话':'（空）';grp.appendChild(e);}
+      if(!shown.length){const e=document.createElement('div');e.className='empty-hint';e.style.fontSize='12px';e.textContent=filter?t("无匹配会话"):t("（空）");grp.appendChild(e);}
       shown.forEach(s=>grp.appendChild(buildCCSessionCard(p.dirName,s)));
     }
     sbScroll.appendChild(grp);
@@ -3446,7 +3481,7 @@ async function toggleCCProject(dirName){
   if(ccExpanded.has(dirName)){ccExpanded.delete(dirName);renderCCSidebar();return;}
   ccExpanded.add(dirName);
   if(!ccSessionsCache.has(dirName)){
-    showLoad('读取会话列表…');
+    showLoad(t("读取会话列表…"));
     try{ccSessionsCache.set(dirName,await ccStore.listSessions(dirName));}catch(e){}finally{hideLoad();}
   }
   renderCCSidebar();
@@ -3459,11 +3494,11 @@ function buildCCSessionCard(dirName,s){
   const name=document.createElement('div');name.className='card-name';name.textContent=s.displayTitle;
   top.appendChild(name);card.appendChild(top);
   const meta=document.createElement('div');meta.className='card-meta';
-  const b1=document.createElement('span');b1.className='badge';b1.textContent=s.userCount+' 轮';b1.title='用户轮数';meta.appendChild(b1);
-  if(s.inTokens||s.outTokens){const b2=document.createElement('span');b2.className='badge blue';b2.textContent='↑'+fmtTok(s.inTokens)+' ↓'+fmtTok(s.outTokens);b2.title='输入/输出 token';meta.appendChild(b2);}
-  if(s.cacheIn){const b4=document.createElement('span');b4.className='badge blue';b4.textContent='⚡'+fmtTok(s.cacheIn);b4.title='缓存读取 token';meta.appendChild(b4);}
-  if(s.isActive){const ba=document.createElement('span');ba.className='badge green';ba.textContent='● 活跃';meta.appendChild(ba);}
-  if(s.isAgent){const bg=document.createElement('span');bg.className='badge amber';bg.textContent='Agent';bg.title='子代理会话';meta.appendChild(bg);}
+  const b1=document.createElement('span');b1.className='badge';b1.textContent=s.userCount+t(" 轮");b1.title=t("用户轮数");meta.appendChild(b1);
+  if(s.inTokens||s.outTokens){const b2=document.createElement('span');b2.className='badge blue';b2.textContent='↑'+fmtTok(s.inTokens)+' ↓'+fmtTok(s.outTokens);b2.title=t("输入/输出 token");meta.appendChild(b2);}
+  if(s.cacheIn){const b4=document.createElement('span');b4.className='badge blue';b4.textContent='⚡'+fmtTok(s.cacheIn);b4.title=t("缓存读取 token");meta.appendChild(b4);}
+  if(s.isActive){const ba=document.createElement('span');ba.className='badge green';ba.textContent=t("● 活跃");meta.appendChild(ba);}
+  if(s.isAgent){const bg=document.createElement('span');bg.className='badge amber';bg.textContent='Agent';bg.title=t("子代理会话");meta.appendChild(bg);}
   const bz=document.createElement('span');bz.className='badge gray';bz.textContent=formatBytes(s.size);meta.appendChild(bz);
   const ct=document.createElement('span');ct.className='card-time';ct.textContent=s.lastModified?fmtDate(new Date(s.lastModified).toISOString()):'';meta.appendChild(ct);
   card.appendChild(meta);
@@ -3475,9 +3510,9 @@ async function openCCSession(dirName,s){
   const uuid=dirName+'::'+s.fileName;
   let conv=ccConvCache.get(uuid);
   if(!conv){
-    showLoad('读取会话…');
+    showLoad(t("读取会话…"));
     try{const text=await ccStore.readSessionText(dirName,s.fileName);conv=ccToConv(text,{dirName,s});ccConvCache.set(uuid,conv);}
-    catch(e){hideLoad();alert('读取失败：'+e.message);return;}
+    catch(e){hideLoad();alert(t("读取失败：")+e.message);return;}
     hideLoad();
   }
   ccActiveConvUuid=uuid;
@@ -3487,7 +3522,7 @@ async function openCCSession(dirName,s){
 
 async function openCCSessionByName(dirName,fileName){
   let sessions=ccSessionsCache.get(dirName);
-  if(!sessions){showLoad('读取…');try{sessions=await ccStore.listSessions(dirName);ccSessionsCache.set(dirName,sessions);}catch(e){}finally{hideLoad();}}
+  if(!sessions){showLoad(t("读取…"));try{sessions=await ccStore.listSessions(dirName);ccSessionsCache.set(dirName,sessions);}catch(e){}finally{hideLoad();}}
   const s=(sessions||[]).find(x=>x.fileName===fileName);if(!s)return;
   ccView='list';ccExpanded.add(dirName);updateCCTabs();
   await openCCSession(dirName,s);
@@ -3495,13 +3530,13 @@ async function openCCSessionByName(dirName,fileName){
 
 // ── CC 全局搜索（扫描全部 jsonl）──
 function renderCCSearch(){
-  sbScroll.innerHTML='<div class="empty-hint" style="font-size:12px">在右侧输入关键词，搜索全部 Claude Code 会话</div>';
+  sbScroll.innerHTML=t("<div class=\"empty-hint\" style=\"font-size:12px\">在右侧输入关键词，搜索全部 Claude Code 会话</div>");
   staticPanel.style.display='block';detailView.style.display='none';
   mainScreen.classList.add('detail-open');
-  staticPanel.innerHTML=`<div class="panel-title">🔍 全局搜索 · Claude Code</div>
+  staticPanel.innerHTML=`<div class="panel-title">🔍 ${t("全局搜索")} · Claude Code</div>
     <div class="gsearch-bar">
-      <input class="gsearch-input" id="cc-gs-input" placeholder="搜索全部会话内容…" type="text">
-      <button class="gsearch-btn" id="cc-gs-btn">搜索</button>
+      <input class="gsearch-input" id="cc-gs-input" placeholder="${t("搜索全部会话内容…")}" type="text">
+      <button class="gsearch-btn" id="cc-gs-btn">${t("搜索")}</button>
     </div>
     <div class="gsearch-count" id="cc-gs-count"></div>
     <div id="cc-gs-results"></div>`;
@@ -3511,10 +3546,10 @@ function renderCCSearch(){
 async function doCCSearch(){
   const q=($('cc-gs-input').value||'').trim();
   if(!q){$('cc-gs-count').textContent='';$('cc-gs-results').innerHTML='';return;}
-  $('cc-gs-count').textContent='搜索中…';
+  $('cc-gs-count').textContent=t("搜索中…");
   let results=[];
-  try{results=await ccStore.searchAll(q);}catch(e){$('cc-gs-count').textContent='搜索失败：'+e.message;return;}
-  $('cc-gs-count').textContent=results.length?`找到 ${results.length} 个会话`:'无结果';
+  try{results=await ccStore.searchAll(q);}catch(e){$('cc-gs-count').textContent=t("搜索失败：")+e.message;return;}
+  $('cc-gs-count').textContent=results.length?`${t("找到")} ${results.length} ${t("个会话")}`:t("无结果");
   const el=$('cc-gs-results');el.innerHTML='';
   results.slice(0,100).forEach(r=>{
     const div=document.createElement('div');div.className='gr-item';
@@ -3527,14 +3562,14 @@ async function doCCSearch(){
     div.addEventListener('click',()=>openCCSessionByName(r.dirName,r.fileName));
     el.appendChild(div);
   });
-  if(results.length>100){const more=document.createElement('div');more.className='empty-hint';more.textContent=`仅显示前100条，共${results.length}条`;el.appendChild(more);}
+  if(results.length>100){const more=document.createElement('div');more.className='empty-hint';more.textContent=`${t("仅显示前")}100${t("条，共")}${results.length}${t("条")}`;el.appendChild(more);}
 }
 
 // ── HELPERS ───────────────────────────────────────────
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function fmtTok(n){n=n||0;if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'k';return String(n);}
 function fmtDate(iso){
-  if(!iso)return'';try{const d=new Date(iso);return d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});}catch{return iso;}
+  if(!iso)return'';try{const d=new Date(iso);return d.toLocaleDateString(LANG==='zh'?'zh-CN':'en-US',{year:'numeric',month:'2-digit',day:'2-digit'});}catch{return iso;}
 }
 function fmtFull(iso){
   if(!iso)return'';try{const d=new Date(iso),p=n=>String(n).padStart(2,'0');
