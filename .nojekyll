@@ -1,0 +1,2 @@
+# Keep GitHub Pages from running Jekyll over the repository; the Pages site
+# serves index.html, which forwards to the single-file viewer.

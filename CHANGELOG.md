@@ -1,5 +1,35 @@
 # Changelog
 
+## [6.1.1] (2027-01-01) — BigFlubba fork
+
+### Features
+
+- **Docker stored exports (optional)**: when self-hosted, every import is
+  also saved on the server's disk (named Docker volume) and can be
+  re-opened from any browser on the network — the upload screen lists
+  them under "Exports on the server" with Open / Remove.
+- **Optional database (env-configurable)**: `CV_ENABLE_DB=true` keeps a
+  SQLite index of the stored exports (names, dates, sizes, counts) inside
+  the data directory; the default is a dependency-free file scan.
+- New stdlib-only server (`server/app.py`) replaces the nginx-only image;
+  the served copy relaxes CSP `connect-src` to `'self'` at runtime, while
+  the `file://` copy keeps its strict `connect-src 'none'` policy.
+- GitHub Pages entry configured: `index.html` forwards to the viewer and
+  `.nojekyll` is added; the README live-demo link points at the fork's
+  Pages site.
+
+### Fixes / polish
+
+- Grammar pass over the English translations — more fluent phrasing;
+  awkward fragment assemblies (reflections tab, data health check, memory
+  tab, cache prompt) rewritten as single fluent strings.
+
+### Repo
+
+- README restructured: header with quick links (download / live demo /
+  self-hosting), table of contents, and an offline note ("run it in
+  Docker or download the HTML"); bloat cut (~34 KB → ~13 KB).
+
 ## [6.1.0] (2027-01-01) — BigFlubba fork
 
 Fork of crownleo/ClaudeViewer v6.0 (GPL-3.0, attribution preserved).

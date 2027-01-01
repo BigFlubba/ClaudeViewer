@@ -1,3 +1,6 @@
-# Only the viewer file is needed to build the image.
+# Only the viewer file and the optional storage server are needed to
+# build the image.
 *
 !claude_viewer.html
+!server
+!server/app.py

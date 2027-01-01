@@ -1,11 +1,18 @@
 name: claudeviewer
 
 # Optional self-hosted deployment for the ClaudeViewer fork.
-# The image is a static nginx serving claude_viewer.html; the app remains
-# fully local-first (all processing happens in the visitor's browser,
-# nothing is stored server-side).
+#
+# The container serves the single-file viewer AND stores complete exports
+# on a local Docker volume, so your imports persist between visits and can
+# be re-opened from any browser on the network. All parsing and rendering
+# still happens in the visitor's browser — the server only holds files.
 #
 #   docker compose up -d --build          # build locally, serve on :8080
+#
+# Optional database (env-configurable): set CV_ENABLE_DB=true to keep a
+# SQLite index of the stored exports (names, dates, sizes, counts):
+#   CV_ENABLE_DB=true docker compose up -d
+# (or put CV_ENABLE_DB=true in a .env file next to this compose file)
 #
 # To run the prebuilt GHCR image instead (published by
 # .github/workflows/docker-publish.yml on releases):
@@ -18,4 +25,13 @@ services:
     image: claudeviewer:local
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8080:8080"
+    environment:
+      CV_PORT: "8080"
+      CV_DATA_DIR: /data
+      CV_ENABLE_DB: "${CV_ENABLE_DB:-false}"
+    volumes:
+      - claudeviewer-data:/data
+
+volumes:
+  claudeviewer-data:
