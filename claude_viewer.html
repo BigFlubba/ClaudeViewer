@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="light">
+<html lang="zh" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <!--
@@ -199,6 +199,9 @@ code.tag{background:var(--pl);color:var(--pd);padding:1px 7px;border-radius:4px;
 
 /* ── CONTENT AREA ── */
 #content-area{flex:1;overflow:hidden;display:flex;flex-direction:column}
+/* fork: conversation width — narrow by default, wide is opt-in (cv_width); max-width only constrains when there is room */
+#detail-view{max-width:880px;width:100%;margin-left:auto;margin-right:auto}
+body.conv-wide #detail-view{max-width:none}
 #static-panel{flex:1;overflow-y:auto;padding:24px;display:none}
 #static-panel::-webkit-scrollbar{width:5px}
 #static-panel::-webkit-scrollbar-thumb{background:var(--sand);border-radius:3px}
@@ -737,6 +740,7 @@ mark.hl.cur{background:var(--primary);color:#fff}
       <button class="icon-btn" id="arc-open-btn" title="档案库" data-i18n-title="档案库">📚</button>
       <button class="icon-btn" id="mode-switch" title="打开/切换 Claude Code 会话" data-i18n-title="打开/切换 Claude Code 会话">⇄</button>
       <button class="icon-btn" id="dark-btn" title="切换深色模式" data-i18n-title="切换深色模式">🌙</button>
+      <button class="icon-btn" id="width-btn" title="窄屏（默认）" data-i18n-title="窄屏（默认）">↔</button>
       <button class="icon-btn" id="reset-btn" title="重新导入" data-i18n-title="重新导入">↩</button>
       <button class="icon-btn" id="lang-btn-sb" title="Switch to English">EN</button>
       </div>
@@ -859,7 +863,10 @@ const I18N_EN={
 "从服务器打开失败：":"Failed to open from the server: ",
 "移除失败：":"Remove failed: ",
 "这个导出在服务器上没有文件。":"This export has no files on the server.",
-"服务器导出":"Server export"};
+"服务器导出":"Server export",
+"对话宽度":"Conversation width",
+"窄屏（默认）":"Narrow (default)",
+"宽屏（完整宽度）":"Wide (full width)"};
 function t(zh,vars){let s=LANG==='en'?(Object.prototype.hasOwnProperty.call(I18N_EN,zh)?I18N_EN[zh]:zh):zh;if(vars)for(const k in vars)s=s.split('{'+k+'}').join(String(vars[k]));return s;}
 function applyI18nStatic(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
@@ -900,7 +907,8 @@ let curTab='convs',curMemSection='';
 // LocalStorage state
 let favorites=new Set(JSON.parse(localStorage.getItem('cv_favs')||'[]'));
 let tags=JSON.parse(localStorage.getItem('cv_tags')||'{}');
-let darkMode=localStorage.getItem('cv_dark')==='1';
+let darkMode=localStorage.getItem('cv_dark')!=='0'; // fork: dark by default — only an explicit '0' (user chose light) turns it off
+let convWide=localStorage.getItem('cv_width')==='wide'; // fork: conversation width — narrow (default) unless the user opted into wide
 let filterFav=false,filterTag='';
 let dayFilter='';
 // v5.7: 全空对话（导出数据里每条消息都是空的）默认收起，避免污染列表；
@@ -1030,6 +1038,7 @@ const modalRememberWrap=$('modal-remember-wrap');
 
 // ── INIT ───────────────────────────────────────────────
 applyTheme();
+applyWidth();
 // v6.0: 推迟一轮再跑——档案库的 const/let 声明在脚本后半段，
 //        同步调用会踩 activeArc / arcGet 的暂时性死区
 setTimeout(()=>{
@@ -1157,6 +1166,18 @@ $('dark-btn').addEventListener('click',()=>{
   darkMode=!darkMode;
   localStorage.setItem('cv_dark',darkMode?'1':'0');
   applyTheme();
+});
+
+// ── CONVERSATION WIDTH (fork: narrow by default, wide opt-in; stored as cv_width) ──
+function applyWidth(){
+  document.body.classList.toggle('conv-wide',convWide);
+  const b=$('width-btn');
+  if(b){const k=convWide?'宽屏（完整宽度）':'窄屏（默认）';b.setAttribute('data-i18n-title',k);b.title=t(k);}
+}
+$('width-btn').addEventListener('click',()=>{
+  convWide=!convWide;
+  localStorage.setItem('cv_width',convWide?'wide':'narrow');
+  applyWidth();
 });
 
 // ── FILE INPUT ─────────────────────────────────────────
