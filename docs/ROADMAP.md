@@ -1,149 +1,150 @@
-# 🗺️ ClaudeViewer 路线图 Roadmap
+# 🗺️ ClaudeViewer Roadmap
 
-> 把零散的 Claude 对话，逐步变成**可管理、可复用的本地知识资产**。  
-> 本文档代表**方向而非承诺**，优先级会根据反馈调整。  
-> 分两档：**承诺方向**（阶段 1–3）与**远期探索**（阶段 4）。  
-> 最后更新：2026 年 9 月 · 当前版本 **v6.0**
-
----
-
-## 🧭 设计原则（一切规划的底线）
-
-任何新功能都必须遵守，**违背原则的需求一律不做**：
-
-1. **本地优先（Local-first）** — 数据永远只在你的浏览器里处理，不经过任何服务器。
-2. **单文件优先 + 可选伴侣** — 核心查看器**永远是一个 `claude_viewer.html`**，双击即用、零安装。少数重型功能（如语义搜索、本地摘要）做成**可选升级**（PWA / 本地小工具），不需要就不装；**绝不因为加功能而牺牲"双击即用"和隐私**。
-3. **隐私至上（Privacy）** — 不上传、不追踪、不埋点。你的对话是你的。
+> Turn scattered Claude conversations, step by step, into **manageable, reusable local knowledge assets**.
+> This document represents **direction, not commitment**; priorities shift with feedback.
+> Two tiers: **committed direction** (stages 1–3) and **long-term exploration** (stage 4).
+> Last updated: January 2027 · Current version **v6.1.0** (BigFlubba fork of [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer) v6.0)
 
 ---
 
-## 🪜 四阶段价值阶梯
+## 🧭 Design principles (the bottom line of every plan)
 
-| 阶段 | 定位 | 一句话 | 状态 |
+Every new feature must respect these; **features that violate them are not done**:
+
+1. **Local-first** — data is processed only in your browser, never through a server.
+2. **Single-file-first + optional companions** — the core viewer is **always one `claude_viewer.html`**, double-click to use, zero install. A few heavy features (semantic search, local summarization) become **optional upgrades** (PWA / small local tools) you install only if you want them; **"double-click to use" and privacy are never sacrificed for a feature**.
+3. **Privacy above all** — no upload, no tracking, no telemetry. Your conversations are yours.
+
+---
+
+## 🪜 The four-stage value ladder
+
+| Stage | Positioning | In one line | Status |
 |------|------|--------|------|
-| **1. 数据查看器** | 打得开、看得懂 | 让你成功打开、搜索、导出自己的 Claude 数据 | ✅ 基本完成 |
-| **2. 本地归档器** | 长期管理 | 把历史对话变成可管理的个人档案 | 🔜 进行中 |
-| **3. 本地知识库** | 知识复用 | 把零散对话变成可搜索、可复用、可整理的知识资产 | 🌿 目标 |
-| **4. AI 记忆中枢** | 多来源记忆 | 管理你与各类 AI 的历史交互 | 🔭 远期探索 · 未承诺 |
+| **1. Data viewer** | Opens and readable | Successfully open, search and export your own Claude data | ✅ Essentially done |
+| **2. Local archiver** | Long-term management | Turn history into manageable personal archives | 🔜 In progress |
+| **3. Local knowledge base** | Knowledge reuse | Turn scattered conversations into searchable, reusable, organized knowledge assets | 🌿 Goal |
+| **4. AI memory hub** | Multi-source memory | Manage your history with all kinds of AI | 🔭 Long-term · not committed |
 
 ---
 
-## ✅ 阶段 1：Claude 数据查看器（基本完成）
+## ✅ Stage 1: Claude data viewer (essentially done)
 
-**核心价值**
+**Core value**
 
-| 功能 | 解决的问题 |
+| Feature | Problem it solves |
 |------|-----------|
-| 导入 Claude 导出文件 | 数据打不开 |
-| 查看对话 | 阅读困难 |
-| 搜索历史内容 | 找回以前问过的问题 |
-| 导出 Markdown / PDF | 方便保存和二次整理 |
-| 统计分析 | 看到自己的使用情况 |
+| Import Claude export files | Data won't open |
+| View conversations | Hard to read |
+| Search history | Find what you asked before |
+| Export Markdown / PDF | Easy to save and reorganize |
+| Statistics | See your own usage |
 
-**目标**：让用户成功打开、搜索、导出自己的 Claude 数据。 → **已达成**，持续小步打磨：
+**Goal**: let users successfully open, search and export their own Claude data. → **Achieved**; ongoing small-step polish:
 
-- [ ] 英文界面 / 国际化（i18n）
-- [ ] 键盘快捷键（`⌘/Ctrl+F` 聚焦搜索、`↑↓` 切换结果、`Esc` 关闭面板）
-- [x] 移动端 / 响应式优化（v5.4 单栏主从布局已完成）
-
----
-
-## 🔜 阶段 2：Claude 本地归档器（进行中）
-
-不只是"打开一次"，而是**长期管理**。
-
-**目标**：把 Claude 历史对话变成可管理的个人档案。
-
-**头号功能（优先做）**
-
-- [x] **对话去重** — `finalizeData()` 已按 `uuid` 对对话去重（v6.0），分批 / 重复导入不再堆叠
-- [x] **档案库** — 一份档案 = 一次完整导出的原始字节，可保存多次备份并切换、重命名、原样取出，收藏与标签按档案隔离（v6.0）
-  > 设计思路来自 [@LiuHangyuWE](https://github.com/LiuHangyuWE) 的 PR #3；因 Claude 导出改为分片格式，落地时把粒度从「一个 ZIP」改为「一次导出」。
-- [ ] **增量导入** — 把新导出与已有档案合并，只补差量，而不是整份替换
-
-**其余功能**
-
-- [ ] **标签增强** — 给对话打标签（如"编程""英语""论文""简历"），支持批量、重命名
-- [ ] **收藏分组** — 标记并归类重要对话
-- [ ] **项目 / 主题分类** — 按 Claude Projects 或主题组织
-- [ ] **时间轴** — 按日期查看历史
-- [ ] **高级筛选** — 按时间、关键词、附件、模型、项目组合筛选
-
-**🏗 架构注记（趁早埋接缝）**  
-本阶段顺手引入**统一对话数据模型 + 可插拔导入层**。现状是解析代码写死了 Claude 导出格式（`classifyJson` 硬编码文件名、`chat_messages` / `content[].type` 直接贯穿全程）。趁数据量还小把归一化层抽出来，阶段 4 的多来源才不至于推倒重写。**这是一次性的低成本投资，回报在后面。**
-
-> **v6.0 的教训**：2026 年 9 月 Claude 把导出改成 `manifest` + 多 ZIP，`classifyJson` 里三处硬编码文件名当场失效，记忆数据被静默丢弃了整整一个版本周期。这正是上面这条注记预警的情况——**归一化层该抽了**。v6.0 用增加分支的方式先扛过去，但下一次格式变动前应当把「来源 → 归一化对象」这层真正独立出来（`ccToConv()` 已是一个可参照的样板）。
+- [x] English interface / i18n — done in this fork (v6.1.0): English default with a one-click toggle back to Chinese
+- [ ] Keyboard shortcuts (`⌘/Ctrl+F` focus search, `↑↓` cycle results, `Esc` close panels)
+- [x] Mobile / responsive (v5.4 single-column master-detail layout)
 
 ---
 
-## 🌿 阶段 3：本地知识库（目标）
+## 🔜 Stage 2: Claude local archiver (in progress)
 
-核心不是"存对话"，而是：**把零散的 Claude 对话，变成可搜索、可复用、可整理的知识资产。**
+Not "open once" but **long-term management**.
 
-按架构分两条子轨 —— 先做能塞进单文件的，AI 能力走可选伴侣。
+**Goal**: turn Claude history into manageable personal archives.
 
-**(A) 单文件内即可实现（低风险，优先）**
+**Headline features (priority)**
 
-- [ ] **Markdown 知识库导出** — 导出到 Obsidian / Notion / Typora（纯格式化，无 AI，无隐私风险，直接接入你已在用的工具）
-- [ ] **自动标题优化** — 用规则 / 启发式给历史对话生成更清楚的标题
-- [ ] **双链 / 引用** — 在对话之间建立关联
-- [ ] **全文索引加速** — 浏览器本地索引，让所有历史对话搜索更快
+- [x] **Conversation deduplication** — `finalizeData()` dedupes by `uuid` (v6.0); batch / repeated imports no longer stack
+- [x] **Archive library** — one archive = the raw bytes of one complete export; keep several backups, switch, rename, take originals back out; favorites and tags scoped per archive (v6.0)
+  > Design idea from [@LiuHangyuWE](https://github.com/LiuHangyuWE)'s PR #3; because Claude's export became sharded, the granularity was changed from "one ZIP" to "one export".
+- [x] **Import history + local-directory reload** — fork addition (v6.1.0): every import is recorded (name, time, counts) and folder-picker imports remember their directory, so a history entry re-opens the export straight from disk
+- [ ] **Incremental import** — merge a new export into an existing archive, adding only the delta instead of replacing everything
 
-**(B) 需要"可选伴侣"的 AI 能力（opt-in，绝不必需）**
+**Other features**
 
-- [ ] **本地摘要** — 给长对话生成摘要
-- [ ] **主题聚类** — 自动识别"编程 / 英语 / 面试 / 论文 / 工具"等主题
-- [ ] **知识卡片提取** — 从对话中提取结论、步骤、代码、清单
-- [ ] **语义搜索** — 不记得原词，也能找到相关内容
+- [ ] **Tag enhancements** — tag conversations ("coding", "English", "papers", "resume"), batch operations, renaming
+- [ ] **Favorite grouping** — mark and group important conversations
+- [ ] **Project / topic classification** — organize by Claude Projects or topic
+- [ ] **Timeline** — browse history by date
+- [ ] **Advanced filtering** — combine time, keyword, attachment, model and project filters
 
-> **🔒 隐私边界不能破。** 本地、隐私、不上传是本项目最大的卖点。以上 AI 能力一旦落地，**只会**通过以下方式实现：
-> - 本地模型（Ollama / LM Studio）
-> - 浏览器本地索引
-> - 用户明确选择的自带 API Key（BYO Key）
-> - **默认不上传任何数据**
+**🏗 Architecture note (lay the seams early)**
+This stage should also introduce a **unified conversation data model + pluggable import layer**. Today the parsing code hardcodes the Claude export format (`classifyJson` hardcodes filenames; `chat_messages` / `content[].type` run through everything). Extracting the normalization layer while the data is still small means stage 4's multi-source support won't require a rewrite. **A one-off, low-cost investment; the payoff comes later.**
+
+> **The v6.0 lesson**: in September 2026 Claude changed the export to `manifest` + multiple ZIPs; three hardcoded filenames in `classifyJson` broke at once and memory data was silently dropped for a whole release cycle. Exactly the situation the note above warns about — **the normalization layer needs extracting**. v6.0 survived by adding branches, but before the next format change the "source → normalized object" layer should be truly independent (`ccToConv()` is a working template).
+
+---
+
+## 🌿 Stage 3: Local knowledge base (goal)
+
+The core is not "storing conversations" but: **turning scattered Claude conversations into searchable, reusable, organized knowledge assets.**
+
+Two sub-tracks by architecture — first what fits in the single file; AI capability goes through optional companions.
+
+**(A) Implementable inside the single file (low risk, priority)**
+
+- [ ] **Markdown knowledge-base export** — export to Obsidian / Notion / Typora (pure formatting, no AI, no privacy risk, plugs into tools you already use)
+- [ ] **Automatic title improvement** — rules / heuristics that generate clearer titles for old conversations
+- [ ] **Backlinks / references** — link conversations to each other
+- [ ] **Faster full-text index** — a browser-local index so searching all history is faster
+
+**(B) AI capabilities needing an "optional companion" (opt-in, never required)**
+
+- [ ] **Local summarization** — summarize long conversations
+- [ ] **Topic clustering** — automatically identify "coding / English / interview / papers / tools" topics
+- [ ] **Knowledge-card extraction** — pull conclusions, steps, code and checklists out of conversations
+- [ ] **Semantic search** — find relevant content without remembering the exact words
+
+> **🔒 The privacy boundary must not break.** Local, private, no-upload is this project's biggest selling point. The AI capabilities above may only be implemented through:
+> - local models (Ollama / LM Studio)
+> - browser-local indexing
+> - a user-chosen API key (BYO Key)
+> - **no data uploaded by default**
 >
-> **绝不偷偷接云端 API** —— 那会摧毁项目赖以立足的信任。
+> **Never quietly wire up a cloud API** — that would destroy the trust the project is built on.
 
 ---
 
-## 🔭 阶段 4：个人 AI 记忆中枢（远期探索 · 未承诺）
+## 🔭 Stage 4: Personal AI memory hub (long-term · not committed)
 
-更远一点，ClaudeViewer 也许能成为 **Personal AI Conversation Memory Hub** —— 管理你与各类 AI 的历史交互。
+Further out, ClaudeViewer might become a **Personal AI Conversation Memory Hub** — managing your history with all kinds of AI.
 
-**重点不是"支持所有平台"，而是"数据模型做好、导入器可插拔"**（正是阶段 2 埋下的接缝）。只要 Claude 建模得当，新增一个来源就只是加一个导入器。
+**The point is not "support every platform" but "a good data model + pluggable importers"** (exactly the seams laid in stage 2). With Claude modeled properly, adding a source is just adding an importer.
 
-| 数据源 | 建议 |
+| Data source | Verdict |
 |--------|------|
-| **Claude** | 当前核心 |
-| ChatGPT 导出 | 中期可考虑 |
-| Gemini 导出 | 中期可考虑 |
-| Markdown 文件夹 | 很适合 |
-| Obsidian Vault | 很适合 |
-| Cursor / Codex / Claude Code 历史 | 有潜力 |
-| 微信聊天记录 | ❌ 不做（隐私与合规太复杂） |
-| 邮件 / 网盘 | ❌ 暂不考虑（太重） |
+| **Claude** | Current core |
+| ChatGPT export | Possible mid-term |
+| Gemini export | Possible mid-term |
+| Markdown folders | Very suitable |
+| Obsidian vault | Very suitable |
+| Cursor / Codex / Claude Code history | Promising |
+| WeChat chat records | ❌ Not doing (privacy and compliance too complex) |
+| Email / cloud drives | ❌ Not now (too heavy) |
 
-> **纪律**：先把 Claude 做深（阶段 1–3），再谈多来源。一上来就"大一统 AI 聊天记录管理器"，很容易变成烂尾大杂烩。
-
----
-
-## 🚫 明确不做（守住产品哲学）
-
-- ❌ 将数据上传到任何服务器 / 云端
-- ❌ 账号系统、登录、云同步
-- ❌ 任何需要后端服务才能运行的功能
-- ❌ 用户行为追踪、分析埋点、广告
-- ❌ 微信 / 邮件 / 网盘导入（隐私与合规负担过重）
-- ❌ **偷偷接云端 API**（会直接摧毁项目信任）
+> **Discipline**: go deep on Claude first (stages 1–3), then talk multi-source. Starting as a "grand unified AI chat manager" easily becomes a stalled hodgepodge.
 
 ---
 
-## 💬 参与和反馈
+## 🚫 Explicitly not doing (guarding the product philosophy)
 
-这个项目因为大家的使用和反馈而变得更好：
+- ❌ Uploading data to any server / cloud
+- ❌ Accounts, login, cloud sync
+- ❌ Any feature that needs a backend to run
+- ❌ User-behavior tracking, analytics telemetry, ads
+- ❌ WeChat / email / cloud-drive import (privacy and compliance burden too heavy)
+- ❌ **Quietly wiring up a cloud API** (would directly destroy project trust)
 
-- **提需求 / 报 Bug** — 欢迎在 [GitHub Issues](https://github.com/crownleo/ClaudeViewer/issues) 提出
-- **贡献代码** — 欢迎 PR；建议先开 Issue 讨论方向，避免与既有实现冲突
-- **点个 Star** ⭐ — 如果这个工具帮到了你
+---
 
-> 版本历史与更新说明见各个 [Release](https://github.com/crownleo/ClaudeViewer/releases)。
+## 💬 Participation and feedback
+
+This project gets better through use and feedback:
+
+- **Requests / bug reports** — welcome in [GitHub Issues](https://github.com/BigFlubba/ClaudeViewer/issues)
+- **Code contributions** — PRs welcome; open an Issue first to discuss direction and avoid conflicting with existing implementations
+- **A Star** ⭐ — if this tool helped you
+
+> Version history and release notes: [Releases](https://github.com/BigFlubba/ClaudeViewer/releases).

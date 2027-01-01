@@ -1,498 +1,482 @@
-# 🗂️ Claude 数据查看器 v6.1.0
+# 🗂️ Claude Data Viewer v6.1.0
 
-**简体中文** · [English](README.en.md)
+> **English-only enhanced fork of the upstream repo** — [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer). Repository documentation is English-only; the viewer itself defaults to English and keeps a one-click toggle back to the original Chinese UI.
 
-> 本地运行 · 零安装 · 数据不离开你的设备
+> Runs locally · Zero install · Your data never leaves your device
 
-一个单文件 HTML 工具，用于查看和分析从 Claude.ai 导出的个人数据。双击即用，无需服务器、无需联网、无需账号。**v5.2 起所有依赖库已内联进单文件，完全离线可用、零外部请求。**
+A single-file HTML tool for viewing and analyzing your personal data exported from Claude.ai. Double-click to use — no server, no network, no account required. **Since v5.2, all dependencies are inlined into the single file, so it works fully offline with zero external requests.**
 
-🔗 **在线体验**：<https://claudeviewersite.crownleo.cn/>
-📥 **下载单文件**：[最新 Release](https://github.com/crownleo/ClaudeViewer/releases/latest)　·　🗺️ [路线图](docs/ROADMAP.md)
+🔗 **Live demo (upstream)**: <https://claudeviewersite.crownleo.cn/>
+📥 **Download**: [latest release](https://github.com/BigFlubba/ClaudeViewer/releases/latest)　·　🗺️ [Roadmap](docs/ROADMAP.md)
 
-<p align="center"><img src="assets/main.png" alt="Claude 数据查看器" width="640"></p>
+<p align="center"><img src="assets/main.png" alt="Claude Data Viewer" width="640"></p>
 
-> 在线体验版同样在你的浏览器本地运行、不上传任何数据；如需长期使用，建议[下载单文件](https://github.com/crownleo/ClaudeViewer/releases/latest)离线保存。
+> The live demo also runs entirely in your browser and uploads nothing. For long-term use, [download the single file](https://github.com/BigFlubba/ClaudeViewer/releases/latest) and keep it offline.
 
-> **BigFlubba fork（v6.1.0）**：在 crownleo v6.0 基础上增加——英文界面（默认英文，一键切回中文）、导入历史数据库 + 本地目录一键重开、可选 Docker 自托管（GHCR 镜像）。产品底线不变：本地优先、单文件、零外部请求、`file://` 可用。详见 [CHANGELOG.md](CHANGELOG.md) 与下方版本历史。
-
----
-
-## 🚀 快速开始
-
-### 第一步：从 Claude 导出数据
-
-1. 打开 [claude.ai](https://claude.ai) 并登录
-2. 头像 → **Settings** → **Privacy** → **Export data**
-3. 点击 **Export**，等待邮件通知（通常几分钟内）
-4. 邮件里给到的是一个 **`manifest-….json`**，打开它能看到 **5 个下载链接**——把这 5 个文件**全部下载下来**
-
-> ⚠️ **manifest 里的下载链接只能用一次，点过即失效。** 请一口气把 5 个都下完；漏掉任何一个都无法补下，只能重新导出一次。
-
-### 第二步：把下载到的文件放进同一个文件夹
-
-**5 个 `.zip` 和那个 `manifest-….json` 放在一起，manifest 不要删。**
-
-![导出文件夹](assets/files.png)
-
-manifest 是判断**分片是否齐全**的唯一依据——对话量大时 `conversations` 会被切成 `-000` / `-001` / `-002` 多片，只有它知道总共该有几片。文件夹里应该有：
-
-| 文件 | 内容 |
-|---|---|
-| `conversations-000.zip` | 全部对话（消息、时间戳、Thinking、附件） |
-| `projects-000.zip` | 项目（名称、System Prompt、文档） |
-| `memories-000.zip` | 个人记忆、项目记忆、记忆文件 |
-| `feedback-000.zip` | Claude 官方月度回顾 |
-| `light_metadata-000.zip` | 账户信息、登录记录 |
-| `manifest-….json` | 清单（用于核对完整性，**请保留**） |
-
-> 文件夹叫什么名字都行，建议用日期命名（如 `20260907-claude备份`）——它会成为档案库里这份档案的默认名称。
-
-### 第三步：打开查看器
-
-双击 `claude_viewer.html`，在浏览器中打开。
-
-> **推荐浏览器**：Chrome / Edge
-> Safari 可正常查看对话，但 PDF 导出功能受限
-
-### 第四步：点「📁 选择导出文件夹」
-
-在上传页点 **「📁 选择导出文件夹」**，选中第二步那个文件夹即可——5 个 ZIP 会被一次性解析完。**也可以直接把整个文件夹拖进页面。**
-
-- 如果有分片没下全，会明确告诉你**缺哪个文件**
-- 导入成功后可以选择 **「📚 存入档案库」**，把这次导出的原始文件整套存下来，之后随时切换、原样取回
-
-> **旧版单 ZIP 依然完全支持**：2026 年 9 月之前导出的单个 `.zip`，直接拖进页面或点「选择单个文件」即可。
+> **BigFlubba fork (v6.1.0):** an English-only enhanced fork of crownleo/ClaudeViewer. Adds an English-first interface (one click back to Chinese), an import-history database with one-click reload from a remembered local directory, and optional Docker self-hosting (GHCR image). Product principles unchanged: local-first, single file, zero external requests, `file://` compatible. See [CHANGELOG.md](CHANGELOG.md) and the version history below.
 
 ---
 
-## ✨ 功能清单
+## 🚀 Quick Start
 
-### 数据导入
-| 方式 | 说明 |
+### Step 1: Export your data from Claude
+
+1. Open [claude.ai](https://claude.ai) and sign in
+2. Avatar → **Settings** → **Privacy** → **Export data**
+3. Click **Export** and wait for the email (usually within minutes)
+4. The email gives you a **`manifest-….json`** listing **5 download links** — download **all five files**
+
+> ⚠️ **Each link in the manifest works only once.** Download all five in one go; a missing file cannot be re-fetched and forces a fresh export.
+
+### Step 2: Put everything into one folder
+
+**Keep the 5 `.zip` files and the `manifest-….json` together — do not delete the manifest.**
+
+![Export folder](assets/files.png)
+
+The manifest is the only way to tell whether **every shard is present** — with a large history `conversations` is split into `-000` / `-001` / `-002`, and nothing else knows how many parts there should be. The folder should contain:
+
+| File | Content |
 |---|---|
-| **选择 / 拖入导出文件夹**（v6.0 新增） | Claude 新版导出是 `manifest` + 多个 `.zip`，整个文件夹丢进来一次吃完；自动按 manifest 核对分片完整性，缺片会明确告知 |
-| 拖放 `.zip` | 自动解析包内全部 JSON，新旧格式通吃；多个分片 ZIP 可一次全选 |
-| 拖放 / 选择 `.json` | 支持同时导入多个文件 |
-| 拖放 / 选择 `.md` | 导入自定义全局记忆文件（导出包自带的记忆文件已自动读取，无需手工导入） |
-| **📚 档案库**（v6.0 新增） | 一份档案 = 一次完整导出的**原始字节**，可保存多次备份、随时切换、重命名、原样取出；收藏与标签按档案各自独立 |
-| 空对话处理 | 完全没有消息的对话不展示；消息全为空的对话默认收起、可一键展开（v5.7 起不再无声丢弃） |
-| 本地持久化缓存 | 可选保存到浏览器，下次打开免重复导入 |
+| `conversations-000.zip` | All conversations (messages, timestamps, thinking, attachments) |
+| `projects-000.zip` | Projects (name, system prompt, docs) |
+| `memories-000.zip` | Personal memory, project memory, memory files |
+| `feedback-000.zip` | Claude's official monthly reflection |
+| `light_metadata-000.zip` | Account info, login history |
+| `manifest-….json` | The manifest (used for completeness checks — **keep it**) |
 
-### Claude Code 本地会话（v5.6 新增）
-| 功能 | 说明 |
+> The folder name is up to you; a date works well (e.g. `20260907-claude-backup`) — it becomes the default name of this archive in the archive library.
+
+### Step 3: Open the viewer
+
+Double-click `claude_viewer.html` to open it in your browser.
+
+> **Recommended browsers**: Chrome / Edge
+> Safari can view conversations fine, but PDF export is limited.
+
+### Step 4: Click "📁 Pick export folder"
+
+On the upload screen click **"📁 Pick export folder"** and select the folder from step 2 — all five ZIPs are parsed in one pass. **You can also drag the whole folder onto the page.**
+
+- If a shard is missing, the viewer names **exactly which file** is absent
+- After a successful import you can choose **"📚 Add to archive library"** to keep the whole set of original files, ready to switch back to or take out untouched at any time
+
+> **Legacy single ZIP is still fully supported**: for exports from before September 2026, drag the `.zip` onto the page or use "Pick a single file".
+
+---
+
+## ✨ Features
+
+### Data Import
+| Method | Notes |
 |---|---|
-| 一键打开本地对话 | 上传页「📂 打开 Claude Code 本地对话」，选择 `.claude` 目录即可 |
-| 只读浏览 | 全程只读，绝不改动/删除你的 `.claude` 文件 |
-| 项目分组 | 侧栏按项目（从 `cwd` 解析可读名）折叠分组，列出各会话 |
-| 会话元信息 | 每个会话显示轮数、输入/输出/缓存 Token、文件大小、修改时间 |
-| 活跃 ● / Agent 徽章 | 标记正在运行的会话与子代理（`agent-*.jsonl`）会话 |
-| 跨项目全文搜索 | 扫描全部 `.jsonl`，命中高亮，点击直达会话 |
-| 复用查看体验 | 思考/工具调用折叠、导航条、对话内搜索、导出 MD 全部通用 |
-| 双读取后端 | https/localhost 用 File System Access API（懒加载）；`file://` 自动降级为文件夹选择器 |
+| **Pick / drop the export folder** (new in v6.0) | Claude's new export is a `manifest` plus several `.zip` files — drop the whole folder and it is ingested in one pass, with shard completeness checked against the manifest and missing parts named explicitly |
+| Drop `.zip` | Auto-parses all JSON inside the archive; both the new and legacy formats work, and multiple shard ZIPs can be selected at once |
+| Drop / pick `.json` | Multiple files at once supported |
+| Drop / pick `.md` | Import custom global-memory files (memory files shipped inside the export are now read automatically) |
+| **📚 Archive Library** (new in v6.0) | One archive = the **raw bytes** of one complete export; keep several backups, switch between them, rename, and take the originals back out untouched. Favorites and tags are scoped per archive |
+| Empty-chat handling | Conversations with no messages at all are hidden; conversations whose messages are all empty are collapsed by default and expand in one click (no longer silently dropped since v5.7) |
+| Local persistent cache | Optionally save to the browser to skip re-importing next time |
 
-> Claude Code 会话与 Claude.ai 导出数据是两个独立模式，点击侧栏 ⇄ 可随时互相切换，互不清空。
-
-### 对话查看
-| 功能 | 说明 |
+### Claude Code Local Sessions (added in v5.6)
+| Feature | Notes |
 |---|---|
-| Human / Assistant 气泡 | Human 靠右橙米色，Claude 靠左白色边框 |
-| 完整时间戳 | 每条消息显示年-月-日 时:分 |
-| Markdown 渲染 | 标题、代码块、表格、引用等完整支持 |
-| LaTeX 公式渲染 | 支持 `$...$` 行内与 `$$...$$` 块级公式（KaTeX）|
-| 代码块一键复制 | 每个代码块右上角复制按钮，hover 显示 |
-| 思考过程（Thinking） | 默认折叠，点击展开；浅色背景斜体 |
-| 附件展示 | 文件名徽章 + txt/py/md 内容可折叠查看 |
-| 跳转顶部/底部 | 消息区悬浮按钮，长对话快速定位 |
-| 混合渲染 | ≤500 条消息一次性全渲染（流畅+支持 Ctrl+F），超长对话自动虚拟滚动 |
+| One-click local open | "📂 Open Claude Code local conversations" on the upload screen — just pick your `.claude` directory |
+| Read-only | Strictly read-only; your `.claude` files are never modified or deleted |
+| Grouped by project | The sidebar folds sessions into projects (readable names resolved from `cwd`) |
+| Session metadata | Each session shows turn count, input/output/cache tokens, file size and mtime |
+| Active ● / Agent badges | Marks currently running sessions and sub-agent (`agent-*.jsonl`) sessions |
+| Cross-project full-text search | Scans every `.jsonl`, highlights hits, click to jump straight to the session |
+| Shared viewing experience | Thinking/tool collapsing, navigator rail, in-conversation search and MD export all work the same |
+| Dual read backends | File System Access API (lazy loading) on https/localhost; automatic fallback to a folder picker on `file://` |
 
-### 搜索
-| 功能 | 说明 |
+> Claude Code sessions and Claude.ai exports are two independent modes — click ⇄ in the sidebar to switch at any time; neither clears the other.
+
+### Conversation Viewing
+| Feature | Notes |
 |---|---|
-| 对话内搜索 | 关键词高亮，↑↓ 逐次跳转（逐次匹配），匹配计数 |
-| 搜索结果侧边栏 | 一览所有命中位置，点击直接定位 |
-| 全局搜索 | 跨所有对话全文检索，点击结果定位到具体消息 |
-| 标题筛选 | 对话列表顶部实时过滤 |
+| Human / Assistant bubbles | Human right-aligned (sand color), Claude left-aligned (white, bordered) |
+| Full timestamps | Every message shows YYYY-MM-DD HH:MM |
+| Markdown rendering | Headings, code blocks, tables, quotes, etc. fully supported |
+| LaTeX rendering | Inline `$...$` and block `$$...$$` formulas (KaTeX) |
+| One-click code copy | Copy button on each code block, shown on hover |
+| Thinking blocks | Collapsed by default, click to expand; light italic style |
+| Attachment display | Filename badge + collapsible txt/py/md content |
+| Jump to top/bottom | Floating buttons in the message area for long chats |
+| Hybrid rendering | ≤500 messages render all at once (smooth + Ctrl+F); longer chats auto virtual-scroll |
 
-### 数据管理
-| 功能 | 说明 |
+### Search
+| Feature | Notes |
 |---|---|
-| ⭐ 收藏 | 星标对话，支持「仅显示收藏」筛选 |
-| 🏷 标签 | 自定义标签分类，多标签筛选，持久化 |
-| 🫥 全空对话收起 | 导出数据中消息全为空的对话默认收起，过滤栏显示数量、一点即展开（偏好持久化） |
+| In-conversation search | Keyword highlight, ↑↓ occurrence-level navigation, match count |
+| Search-result sidebar | See all hits at a glance, click to jump |
+| Global search | Full-text search across all conversations, click to locate the exact message |
+| Title filter | Live filtering at the top of the conversation list |
 
-### 统计与分析
-| 功能 | 说明 |
+### Data Management
+| Feature | Notes |
 |---|---|
-| 数据概览 | 对话数、消息数、思考块数、附件数、项目数 |
-| 月度柱状图 | 对话创建时间分布 |
-| 活动热力图 | 按天的对话热力图，悬停查看，点击筛选当天对话 |
-| 消息排行榜 | 前 10 条消息最多的对话，点击直接打开 |
-| 🩺 数据体检 | 检出导出包中本身为空的消息（数量/占比、受影响对话排行、按月分布），一键复制报告，用于分辨「平台没生成」与「查看器没显示」 |
+| ⭐ Favorites | Star conversations, filter by "favorites only" |
+| 🏷 Tags | Custom tag classification, multi-tag filtering, persisted |
+| 📋 One-click copy | Copy message / thinking / attachment content |
+| 🫥 Collapse all-empty chats | Conversations whose messages are all empty in the export are collapsed by default; the filter bar shows the count and expands them in one click (preference persisted) |
 
-### 多类型数据查看
-| Tab | 数据来源 | 内容 |
+### Statistics & Analysis
+| Feature | Notes |
+|---|---|
+| Overview | Conversation / message / thinking-block / attachment / project counts |
+| Monthly bar chart | Distribution of conversation creation time |
+| Activity heatmap | Per-day heatmap, hover to inspect, click to filter that day's chats |
+| Message ranking | Top 10 conversations by message count, click to open |
+| 🩺 Data health check | Detects messages that are empty in the export itself (count/share, worst-affected conversations, monthly distribution) with one-click report copy — tells "the platform generated nothing" apart from "the viewer didn't display it" |
+
+### Multi-type Data
+| Tab | Source | Content |
 |---|---|---|
-| 💬 对话 | `conversations.json` | 消息、思考、附件 |
-| 🔍 全局搜索 | 所有对话 | 跨对话全文检索 |
-| 📊 统计 | 所有对话 | 数据分析与可视化 |
-| 📁 项目 | `projects/*.json` | System Prompt、文档、**项目记忆** |
-| 🧠 记忆 | `memories/*.json` · `.md` 导入 | **个人记忆** + 导出包自带的**记忆文件**（v6.0 起自动读取，此前一直被忽略） |
-| 🪞 回顾 | `reflections/*.json` | **Claude 官方月度回顾**（v6.0 新增）——主题分布、时间去向、在拓展的能力、值得想一想 |
-| 👤 账户 | `users.json` · `login_history.json` | 基本信息、统计与**登录记录**（v6.0 新增） |
+| 💬 Conversations | `conversations.json` | Messages, thinking, attachments |
+| 🔍 Global Search | All conversations | Cross-conversation full-text search |
+| 📊 Statistics | All conversations | Analysis & visualization |
+| 📁 Projects | `projects/*.json` | System prompt, docs, **project memory** |
+| 🧠 Memory | `memories/*.json` · `.md` import | **Personal memory** plus the **memory files** shipped inside the export (read automatically since v6.0 — previously ignored) |
+| 🪞 Reflections | `reflections/*.json` | **Claude's official monthly reflection** (new in v6.0) — topic mix, where your time went, skills you're expanding, worth thinking about |
+| 👤 Account | `users.json` · `login_history.json` | Basic info, stats and **login history** (new in v6.0) |
 
-### 导出
-| 功能 | 操作 | 输出 |
+### Export
+| Feature | Action | Output |
 |---|---|---|
-| 导出当前对话 Markdown | 详情页「↓ MD」 | `.md` 文件，含思考过程折叠块和附件 |
-| 导出当前对话 PDF | 详情页「↓ PDF」 | 新窗口打印 → 存为 PDF（含公式）|
-| 批量导出全部对话 | 对话列表「↓ 全部导出」 | `.zip`，每条对话一个 MD 文件 |
-| 导出记忆文件 | 记忆 Tab「↓ 导出」 | `.md` 文件 |
-| 导出整份档案 | 档案库「↓ 导出整套」 | `.zip`，原始字节逐字节保真（v6.0 新增） |
-| 取出单个原件 | 档案库「取出原件」 | 未经任何转换的原始文件（v6.0 新增） |
+| Export current chat as Markdown | Detail page "↓ MD" | `.md` file with thinking blocks and attachments |
+| Export current chat as PDF | Detail page "↓ PDF" | New window → print → save as PDF (with formulas) |
+| Batch export all chats | List page "↓ Export All" | `.zip`, one MD file per conversation |
+| Export memory file | Memory tab "↓ Export" | `.md` file |
+| Export a whole archive | Archive library "↓ Export Set" | `.zip`, byte-for-byte faithful to the originals (new in v6.0) |
+| Take out a single original | Archive library "Take out original" | The untouched original file (new in v6.0) |
 
-### 界面
-| 功能 | 说明 |
+### Interface
+| Feature | Notes |
 |---|---|
-| 🌙 深色模式 | 一键切换，Claude 暖色深色主题，状态持久化 |
-| 📱 移动端适配 | 手机上单栏「主从」布局，列表与详情全宽切换，返回即回列表 |
-| 顶部导航栏 | 当前对话名称 + 返回按钮 |
+| 🌙 Dark mode | One-click toggle, Claude warm dark theme, state persisted |
+| 📱 Mobile support | Single-column master-detail on phones; full-width list/detail with back-to-list |
+| Top nav bar | Current conversation name + back button |
 
 ---
 
-## 📸 界面预览
+## 📸 Screenshots
 
-| 对话查看 · 导航条 | 全局搜索 |
+| Conversation view · navigator | Global search |
 |---|---|
-| ![对话查看](assets/nav.png) | ![全局搜索](assets/search.png) |
-| **统计分析** | **项目** |
-| ![统计分析](assets/stats.png) | ![项目](assets/projects.png) |
-| **记忆** | **工具调用** |
-| ![记忆](assets/mem.png) | ![工具调用](assets/tool.png) |
-| **LaTeX 公式** | **深色模式** |
-| ![LaTeX 公式](assets/latex.png) | ![深色模式](assets/dark.png) |
+| ![Conversation view](assets/nav.png) | ![Global search](assets/search.png) |
+| **Statistics** | **Projects** |
+| ![Statistics](assets/stats.png) | ![Projects](assets/projects.png) |
+| **Memory** | **Tool calls** |
+| ![Memory](assets/mem.png) | ![Tool calls](assets/tool.png) |
+| **LaTeX rendering** | **Dark mode** |
+| ![LaTeX rendering](assets/latex.png) | ![Dark mode](assets/dark.png) |
 
 ---
 
-## 🧮 关于 LaTeX 公式渲染
+## 🧮 About LaTeX Rendering
 
-ClaudeViewer 渲染的是 Claude **写在正文中的 LaTeX 文本**：
+ClaudeViewer renders the **LaTeX text Claude writes in the message body**:
 
-| 形式 | 是否渲染 |
+| Form | Rendered? |
 |---|---|
-| 行内公式 `$...$`、`\(...\)` | ✅ 渲染 |
-| 块级公式 `$$...$$`、`\[...\]` | ✅ 渲染 |
-| ` ```latex ` 代码块 | ⚪ 显示源码（代码块不渲染，符合预期）|
-| 特殊 widget/可视化组件 | ❌ 导出无源码，显示友好提示 |
+| Inline `$...$`, `\(...\)` | ✅ Rendered |
+| Block `$$...$$`, `\[...\]` | ✅ Rendered |
+| ` ```latex ` code blocks | ⚪ Shown as source (code blocks aren't rendered, as expected) |
+| Special widget/visualization blocks | ❌ No source in export, shows a friendly notice |
 
-> 若希望公式确保能在导出数据中显示，可在对话时要求 Claude「用正文 LaTeX 写公式，不要用代码块或可视化组件」。
+> To ensure formulas display in your export, you can ask Claude to "write formulas as body LaTeX, not as code blocks or visualization widgets."
 
 ---
 
-## ⌨️ 快捷键
+## ⌨️ Keyboard Shortcuts
 
-| 操作 | 快捷键 |
+| Action | Shortcut |
 |---|---|
-| 执行对话内搜索 | `Enter` |
-| 跳转下一个结果 | `Enter`（已有结果时）|
-| 执行全局搜索 | `Enter`（全局搜索框内）|
-| 添加标签确认 | `Enter` |
-| 取消添加标签 | `Escape` |
+| Run in-conversation search | `Enter` |
+| Jump to next result | `Enter` (when results exist) |
+| Run global search | `Enter` (in the global search box) |
+| Confirm adding a tag | `Enter` |
+| Cancel adding a tag | `Escape` |
 
 ---
 
-## 🔒 隐私说明
+## 🔒 Privacy
 
-- **完全本地运行**：所有数据仅在浏览器内处理，不经过任何服务器
-- **零外部网络请求**：v5.2 起 marked.js、JSZip、KaTeX 及其字体全部内联进单文件，打开页面不向任何 CDN 或第三方发起请求，可完全离线使用
-- **CSP 强制隔离**（v6.0 新增）：页面头部声明 `default-src 'none'; connect-src 'none'`，由**浏览器强制**保证本页无法向任何服务器发送请求。这意味着即使将来不慎引入外部资源，或渲染层出现漏洞，你的对话内容也无法被传出去。副作用：对话正文里指向外部站点的 Markdown 图片将不再加载——这本就是一条跟踪与泄露渠道
-- **默认不持久化**：除非你主动选择「保存到本地」
-- **IndexedDB 缓存**：选择保存后数据存于此设备浏览器，仅本机可读，可随时清除
-- **localStorage 存储**：收藏列表、标签、深色模式、缓存偏好、全空对话收起偏好、当前档案 id（不含对话内容）
-- **档案库存储**：选择加入档案库的导出文件，其**原始字节**存于此设备浏览器的独立 IndexedDB（`claude_viewer_archives_v1`），仅本机可读，可随时逐份移除
+- **Fully local**: all data is processed only in your browser, never sent to any server
+- **Zero external requests**: since v5.2, marked.js, JSZip, KaTeX and its fonts are all inlined into the single file — opening the page makes no request to any CDN or third party, and it works fully offline
+- **CSP enforcement** (new in v6.0): the page declares `default-src 'none'; connect-src 'none'`, so the **browser itself** guarantees this page cannot reach any server. Even if an external resource were introduced by accident, or a rendering bug were exploited, your conversations could not be sent anywhere. Side effect: Markdown images in conversation text that point at external sites no longer load — which was a tracking and leakage channel to begin with
+- **No persistence by default**: unless you explicitly choose "save locally"
+- **IndexedDB cache**: if you save, data lives in this device's browser, readable only locally, clearable anytime
+- **localStorage**: favorites, tags, dark mode, cache preference, collapse-empty-chats preference, current archive id (no conversation content)
+- **Archive library storage**: files you add to the library are kept as **raw bytes** in a separate IndexedDB on this device (`claude_viewer_archives_v1`), readable only locally and removable per archive at any time
 
-> ### ⚠️ 关于「清除浏览器数据会不会把聊天删掉」
+> ### ⚠️ Will "clear browsing data" delete my chats?
 >
-> **会。** 浏览器的「清除浏览数据 / 清除站点数据」会清空 localStorage 与 IndexedDB，本地缓存和档案库都在其中。这是浏览器行为，**任何网页都无法阻止**——能这么做正是「数据只在你手里」的另一面。
+> **Yes.** Clearing browsing data / site data wipes localStorage and IndexedDB, which is where both the local cache and the archive library live. That is browser behaviour and **no web page can prevent it** — it is the flip side of your data being genuinely yours.
 >
-> 所以请这样理解各层的定位：
->
-> | 层 | 作用 | 清浏览器数据后 |
+> | Layer | Purpose | After clearing browser data |
 > |---|---|---|
-> | **磁盘 / 网盘上的原始导出文件** | **唯一真正的备份** | ✅ 不受影响 |
-> | 档案库（原始字节） | 多份备份随时切换、可原样取回 | ❌ 丢失 |
-> | 本地缓存（解析结果） | 免重复导入 | ❌ 丢失 |
+> | **Original export files on disk / cloud storage** | **The only real backup** | ✅ Unaffected |
+> | Archive library (raw bytes) | Switch between backups, take originals back out | ❌ Gone |
+> | Local cache (parsed result) | Skip re-importing | ❌ Gone |
 >
-> 三条实际建议：
-> 1. **把 Claude 导出的原始文件留在磁盘或网盘上**，别导入完就删——档案库是「方便」，不是「备份」；
-> 2. 档案库每份都有「**↓ 导出整套**」，可把原件逐字节取回磁盘，建议定期做一次；
-> 3. v6.0 会自动向浏览器申请**持久化存储**（`navigator.storage.persist()`），获批后磁盘紧张时浏览器不会自动清理本站数据；档案库面板顶部会显示当前占用、配额与是否已获批。注意这只挡「浏览器自动清理」，挡不住用户手动清除。
+> Three practical recommendations:
+> 1. **Keep Claude's original export files on disk or in cloud storage** — don't delete them after importing. The archive library is convenience, not backup;
+> 2. Every archive has **"↓ Export Set"**, which returns the originals to disk byte-for-byte — do this periodically;
+> 3. v6.0 automatically requests **persistent storage** (`navigator.storage.persist()`); once granted, the browser will not evict this site's data under disk pressure. The archive panel shows current usage, quota and whether it was granted. Note this only guards against *automatic* eviction, not a manual clear.
 
 ---
 
-## 📦 技术栈
+## 📦 Tech Stack
 
-- 纯原生 HTML / CSS / JavaScript，无框架
-- [marked.js 9.1.6](https://marked.js.org/) — Markdown 渲染（已内联）
-- [JSZip 3.10.1](https://stuk.github.io/jszip/) — ZIP 解析与生成（已内联）
-- [KaTeX 0.16.9](https://katex.org/) — LaTeX 公式渲染（含字体，已内联）
-- 依赖内联：三方库与 KaTeX 字体通过 [`build/build.py`](build/build.py) 内联进单文件，零 CDN、完全离线；升级依赖时重跑脚本即可
-- 混合渲染：≤500 条全渲染 / 超长虚拟滚动（绝对定位 + requestAnimationFrame）
-- 统计图表 / 热力图：内联 SVG + DOM，无第三方图表库
-- 本地持久化：IndexedDB
-- 深色模式：CSS 变量 + `data-theme` 切换
+- Vanilla HTML / CSS / JavaScript, no framework
+- [marked.js 9.1.6](https://marked.js.org/) — Markdown rendering (inlined)
+- [JSZip 3.10.1](https://stuk.github.io/jszip/) — ZIP parsing & generation (inlined)
+- [KaTeX 0.16.9](https://katex.org/) — LaTeX rendering, fonts included (inlined)
+- Dependency inlining: third-party libs and KaTeX fonts are inlined into the single file via [`build/build.py`](build/build.py), zero CDN, fully offline; re-run the script to upgrade a dependency
+- Hybrid rendering: full render ≤500 / virtual scroll for long chats (absolute positioning + requestAnimationFrame)
+- Charts / heatmap: inline SVG + DOM, no third-party chart library
+- Local persistence: IndexedDB
+- Dark mode: CSS variables + `data-theme` toggle
 
 ---
 
-## 🌐 浏览器兼容性
+## 🌐 Browser Compatibility
 
-| 浏览器 | 对话查看 | PDF 导出 | 本地缓存 | 推荐 |
+| Browser | Viewing | PDF Export | Local Cache | Recommended |
 |---|---|---|---|---|
-| Chrome 90+ | ✅ | ✅ | ✅ | ⭐ 首选 |
+| Chrome 90+ | ✅ | ✅ | ✅ | ⭐ Best |
 | Edge 90+ | ✅ | ✅ | ✅ | ✅ |
 | Firefox 88+ | ✅ | ✅ | ✅ | ✅ |
-| Safari (Mac) | ✅ | ⚠️ 受限 | ✅ | — |
+| Safari (Mac) | ✅ | ⚠️ Limited | ✅ | — |
 
-> **Safari 注意**：Safari 有时会自动解压下载的 ZIP。若遇此问题，可右键已解压文件夹 → 压缩，或在 Safari 偏好设置中关闭「下载后打开安全的文件」。  
-> **本地缓存提示**：从本地 `file://` 打开时，Chrome/Edge 将所有本地文件视为同一 origin，共享同一 IndexedDB（移动/改名文件数据不丢，但不同本地 HTML 间隔离较弱）。Firefox 行为不同。需长期保存的数据建议用「↓ 全部导出」备份。
+> **Safari note**: Safari sometimes auto-unzips downloaded ZIPs. If so, right-click the extracted folder → Compress, or disable "Open safe files after downloading" in Safari settings.
+> **Local cache note**: When opened from local `file://`, Chrome/Edge treat all local files as one origin, sharing a single IndexedDB (moving/renaming the file keeps data, but isolation between local HTML files is weak). Firefox differs. For long-term storage, back up with "↓ Export All".
 
 ---
 
-## 🖥️ 可选：macOS 桌面伴侣
+## 🐳 Self-Hosting (Optional)
 
-**不需要它也能用。** 网页版永远是主角——双击 `claude_viewer.html` 就是完整功能。这个伴侣只是把同一份网页核心包进原生外壳，给习惯从「应用程序」启动、并希望把备份当普通文件长期存放的 Mac 用户。
+The viewer is a single static HTML file, so self-hosting is just serving that file — the container stores nothing and processes nothing; every bit of work still happens in the visitor's browser.
 
-它的存在不改变任何产品底线：**本地优先、零外部请求、原件不改写**。
-
-**它解决什么**
-
-- 从 Dock / 应用程序直接启动，不必每次去找 HTML 文件
-- 导入时把导出的**原始文件原样复制**到 `~/Library/Application Support/ClaudeViewer/Archives/`，并以那里的原件作为数据源
-- 原件与整理信息（收藏、标签）**分开存放**；可以在 Finder 里直接查看、备份、整套拿走
-- 删掉 App **不会带走**这些资料。将来不用它了，数据仍是普通 ZIP 和 JSON，任何查看器都能读
-
-**现状与边界**
-
-| 项 | 状态 |
-|---|---|
-| 源码位置 | [`macos/`](macos/)（外壳、适配器、构建脚本、测试） |
-| 获取方式 | **自行构建**（见下） |
-| 实测环境 | Apple Silicon (arm64) / macOS 26 |
-| 签名 | 本地 ad-hoc 签名，**未经 Apple 公证** |
-| Intel Mac / Windows | 未验证 / 无 |
-
-**怎么装:三条命令**
+**Build and run locally**
 
 ```bash
-xcode-select --install                                    # 1. 装 Apple 命令行开发工具（只需一次）
-git clone https://github.com/crownleo/ClaudeViewer.git    # 2. 拿到代码
-cd ClaudeViewer
-python3 macos/build.py                                    # 3. 构建
+docker compose up -d --build      # serves on http://localhost:8080
 ```
 
-完成后 `_release/ClaudeViewer.app` 拖进「应用程序」即可。完整步骤、常见问题见 [`macos/README.md`](macos/README.md#五分钟装好给用户)。
+**Run the prebuilt image** (published to GHCR on each release by [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml)):
 
-> **自己构建的 App 不会被系统拦下。** 「无法验证开发者」那个提示只针对**从网上下载**的文件；本机构建的产物没有下载标记,双击直接打开,不需要改动任何系统设置。这也是目前推荐自行构建、而不提供下载包的原因——本项目只做本地临时签名,未经 Apple 公证,**那样的 App 一旦经网络分发反而会被拦住**。
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ghcr.yml pull
+docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up -d
+```
 
-伴侣按 [贡献指南](CONTRIBUTING.md) 第五节的规则维护：它用版本锁钉住自己实测通过的那一版 `claude_viewer.html`，**主仓发版不等它**。伴侣落后于主仓是正常状态，详见 [`macos/README.md`](macos/README.md) 里当前对应的上游版本。
+> **File System Access API note**: "remember folder" / local-directory reload needs a secure context. On `localhost` it works; on a LAN address serve over HTTPS, or the app falls back to the folder picker. Opened via `file://` it also falls back gracefully.
+
+> **Removed in this fork**: the upstream macOS desktop companion (`macos/` + its build workflow). The web viewer is the product; the companion was optional and its build workflow was failing on push. The upstream companion remains available in [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer).
 
 ---
 
-## 📁 导出包文件说明
+## 📁 Export Package Files
 
-Claude.ai 的导出格式在 2026 年 9 月改版：由**一个 ZIP** 变成 **一个 manifest JSON + 多个分类 ZIP**。v6.0 两种都支持。
+Claude.ai changed its export format in September 2026: from **one ZIP** to **one manifest JSON plus several category ZIPs**. v6.0 supports both.
 
-### 新版（分片导出）
+### New (sharded export)
 
-下载页会先给你一个 `manifest-….json`，里面列出全部下载链接。把下载到的文件**全部放进同一个文件夹**，然后用「📁 选择导出文件夹」一次导入即可。
+The download page hands you a `manifest-….json` listing every download link. Put all downloaded files **into the same folder**, then import it in one go with "📁 Pick export folder".
 
-| ZIP | 内部路径 | 内容 |
+| ZIP | Inner path | Content |
 |---|---|---|
-| `conversations-000.zip` | `conversations.json` | 全部对话（消息、时间戳、Thinking、附件） |
-| `projects-000.zip` | `projects/{uuid}.json` | 项目元数据（名称、System Prompt、文档） |
-| `memories-000.zip` | `memories/{uuid}.json` | 个人记忆、项目记忆、**记忆文件** |
-| `feedback-000.zip` | `reflections/{uuid}.json` | **Claude 官方月度回顾** |
-| `light_metadata-000.zip` | `users.json`、`login_history.json` | 账户信息与**登录记录** |
+| `conversations-000.zip` | `conversations.json` | All conversations (messages, timestamps, thinking, attachments) |
+| `projects-000.zip` | `projects/{uuid}.json` | Project metadata (name, system prompt, docs) |
+| `memories-000.zip` | `memories/{uuid}.json` | Personal memory, project memory, **memory files** |
+| `feedback-000.zip` | `reflections/{uuid}.json` | **Claude's official monthly reflection** |
+| `light_metadata-000.zip` | `users.json`, `login_history.json` | Account info and **login history** |
 
-> ⚠️ 对话量大时 `conversations` 会被切成 `-000` / `-001` / `-002` 多片。**manifest 是判断分片是否齐全的唯一依据**，请把它一起放进文件夹——只有它能告诉查看器"总共应该有几片"。而 manifest 里的下载链接是**一次性**的，用过即失效，缺的文件只能重新导出。
+> ⚠️ With a large history, `conversations` is split into `-000` / `-001` / `-002`. **The manifest is the only way to know whether every shard is present**, so keep it in the folder — nothing else can tell the viewer how many parts there should be. Its download links are **single-use**, so a missing file can only be obtained by exporting again.
 
-### 旧版（单 ZIP）
+### Legacy (single ZIP)
 
-| 文件 | 内容 |
+| File | Content |
 |---|---|
-| `conversations.json` | 全部对话 |
-| `users.json` | 账户基本信息 |
-| `memories.json` | 个人记忆、项目记忆、记忆文件 |
-| `projects/{uuid}.json` | 项目元数据 |
-| `reflections/{uuid}.json` | Claude 月度回顾（2026 年 7 月起的导出才有） |
+| `conversations.json` | All conversations |
+| `users.json` | Basic account info |
+| `memories.json` | Personal memory, project memory, memory files |
+| `projects/{uuid}.json` | Project metadata |
+| `reflections/{uuid}.json` | Claude's monthly reflection (present in exports from July 2026 onward) |
 
-> 个人（全局）记忆与**记忆文件**都在导出包里，导入后自动显示在「记忆」Tab，**v6.0 起无需再手工导入 `.md`**（仍然支持补充导入自己的文件）。
+> Personal (global) memory **and** the memory files both live inside the export and show up in the "Memory" tab automatically — **since v6.0 no manual `.md` import is needed** (importing your own extra files is still supported).
 
 ---
 
-## ❓ 常见问题：为什么我的对话「只剩一半」？
+## ❓ FAQ: Why does my conversation "lose half of itself"?
 
-有用户反馈：一个对话前半段是一问一答，**后半段只剩自己在说话**，怀疑查看器丢了数据。
+Some users report that a conversation starts as a normal back-and-forth but **the second half shows only their own messages**, and suspect the viewer dropped data.
 
-**结论：绝大多数情况下，那些回复在 claude.ai 上当时就是空的，并非查看器丢失。**
+**Conclusion: in the vast majority of cases those replies were already empty on claude.ai — the viewer did not lose them.**
 
-Claude 生成失败或被中断时，会在对话里留下一条**没有内容的空消息**——当时在网页上就是空白气泡。导出包会忠实地把它导出成 `"content": [], "text": ""` 的消息壳子（uuid、时间戳都在，只是没内容）。
+When Claude fails to generate or gets interrupted, it leaves an **empty message** in the conversation — at the time, the web page showed a blank bubble. The export faithfully records it as a message shell with `"content": [], "text": ""` (uuid and timestamps present, just no content).
 
-v5.6 及更早版本会把这类空消息**静默过滤掉**，于是「Claude 当时没输出」被显示成「消息根本不存在」，看起来就像对话后半段只剩用户单方发言。
+v5.6 and earlier **silently filtered these out**, so "Claude produced no output" was displayed as "the message never existed" — which looks exactly like the second half of a conversation losing one side.
 
-**v5.7 起已修复**：空消息改为显示灰色占位提示，对话卡片标注 `⚠ N`，全空对话也不再从列表消失。
+**Fixed in v5.7**: empty messages now render as a grey placeholder, conversation cards carry a `⚠ N` badge, and all-empty conversations no longer vanish from the list.
 
-### 自查方法
+### How to check your own export
 
-打开「统计」Tab，拉到底部的 **🩺 数据体检**，可以直接看到：
+Open the **Statistics** tab and scroll to **🩺 Data Health Check** at the bottom. It reports:
 
-- 导出数据中有多少条空消息、占总量多少
-- 哪些对话受影响最严重（空消息数、最长连续空）
-- 空消息的按月分布——集中在个别月份说明是平台阶段性故障，而非你的数据或本工具的问题
-- 一键复制体检报告，便于反馈
+- how many empty messages the export contains, and what share of the total
+- which conversations are worst affected (empty count, longest empty run)
+- the monthly distribution of empty messages — a spike in specific months indicates a platform-side outage, not a problem with your data or this tool
+- a one-click "copy report" button for reporting issues
 
-也可以手工核对：解压导出的 ZIP，用文本编辑器打开 `conversations.json`，搜索出问题的那段对话。如果看到一连串 `"content": [], "text": ""` 的 `assistant` 消息，就说明是原始对话本身就空——任何查看器都恢复不了，claude.ai 上当时也是空白的。
+You can also verify by hand: unzip the export, open `conversations.json` in a text editor, and find the affected conversation. A run of `assistant` messages with `"content": [], "text": ""` means the original conversation was empty — no viewer can recover it, and claude.ai showed blank bubbles at the time too.
 
-### 其他可能的「记录不全」
+### Other causes of "incomplete history"
 
-| 现象 | 原因 | 处理 |
+| Symptom | Cause | Fix |
 |---|---|---|
-| 整段历史缺失 | 导出文件名里的 `batch-0000` 表示分片，对话量大的账号会有 `batch-0001`、`batch-0002`… | 把所有分片 ZIP 一并导入 |
-| 同一问题出现多个回答 | 编辑过提问或点过「重新生成」，导出包含全部分支 | 正常现象，非缺失 |
-| 附件内容打不开 | 导出包只含附件的 uuid 引用，不含文件本体 | 平台限制，无法恢复 |
+| Whole stretches of history missing | The `batch-0000` in the export filename means it is sharded; large accounts also get `batch-0001`, `batch-0002`, … | Import every shard ZIP |
+| Multiple answers to the same question | You edited a prompt or hit "regenerate"; the export contains all branches | Expected, not data loss |
+| Attachment contents unavailable | The export only carries attachment uuid references, not the files themselves | Platform limitation, unrecoverable |
 
 ---
 
-## 📋 版本历史
+## 📋 Version History
 
 **v6.1.0** *(2027-01-01) — BigFlubba fork*
 
-> Fork 自 crownleo v6.0。新增：英文优先界面（可一键切回中文）、导入历史数据库与本地目录一键重开、可选 Docker 自托管。产品底线不变：本地优先、单文件、零外部请求、`file://` 兼容。
+> Fork of crownleo v6.0 — an English-only enhanced fork. Adds: an English-first interface (one click back to Chinese), an import-history database with one-click reload from a remembered local directory, and optional Docker self-hosting. Product principles unchanged: local-first, single file, zero external requests, `file://` compatible.
 
-- **英文 / 中文切换** — 默认英文；上传页与侧栏各有一个按钮一键切回原始中文；选择持久化（`cv_lang`）；切换语言即时重渲染当前视图、标题与静态文案
-- **导入历史** — 每次新导入都会记录（名称、时间、对话/消息/记忆数量）到一个小型 IndexedDB 存储；上传页列出最近 8 条，可一键打开或移除
-- **本地目录一键重开** — 通过文件夹选择器导入时记住目录句柄（File System Access API）；点历史记录即可直接从磁盘重开该导出，无需重新选择文件（权限自动重申请；API 不可用时回退到文件选择）
-- **Docker 自托管（可选）** — `Dockerfile` + compose 文件用 nginx 服务单文件；`docker-publish.yml` 在发布时构建并推送 GHCR 镜像（SHA 固定的 actions）。容器只提供静态 HTML——所有处理仍在浏览器本地
-- **仓库规范** — issue 模板、dependabot、PR 模板、SECURITY.md、双语文档同步
-- 修复：导入新版 `{memory_files, account_uuid}` 记忆导出结构（原版 v6.0 会漏读）
+- **English / 中文 toggle** — English by default; one click on the upload screen or sidebar switches back to the original Chinese; the choice persists (`cv_lang`); switching language re-renders the open view, title and static text live
+- **Import history** — every fresh import records its name, time and conversation/message/memory counts in a small IndexedDB store; the upload screen lists the last 8 entries with Open / Remove actions
+- **Local-directory reload** — folder-picker imports remember the directory handle (File System Access API); clicking a history entry re-opens that export straight from disk without re-selecting files (permission re-request handled; falls back to the file picker when the API is unavailable)
+- **Docker self-hosting (optional)** — `Dockerfile` + compose files serve the single file via nginx; `docker-publish.yml` builds and pushes a GHCR image on releases (SHA-pinned actions). The container only serves static HTML — all processing stays in the browser
+- **Repo hygiene** — issue templates, dependabot, PR template, SECURITY.md
+- **English-only repository** — all documentation is English-only (upstream kept bilingual zh/en docs)
+- **macOS companion removed** — the optional upstream companion (`macos/` + its build workflow) is dropped from this fork; the web viewer remains the product
+- Fix: import the new `{memory_files, account_uuid}` memory export shape (stock v6.0 missed it)
 
 **v6.0** *(2026-09-08)*
 
-> 从「查看器」迈向 [路线图](docs/ROADMAP.md) **阶段 2：本地归档器**。此前每次导入都是一次性的——看完就散，换一份备份就得推倒重来。v6.0 引入**档案库**：一份档案 = 一次完整导出的**原始字节**，多次备份可以并存、随时切换、原样取回。查看器从此不只是"打开一次"，而是**长期管理**你的 Claude 历史。
+> The step from "viewer" toward [roadmap](docs/ROADMAP.md) **stage 2: local archiver**. Until now every import was a one-off — close the tab and it was gone; opening a different backup meant starting over. v6.0 introduces the **archive library**: one archive is the **raw bytes** of one complete export, so several backups coexist, switch instantly, and can be taken back out untouched. The viewer stops being something you "open once" and becomes a way to **manage your Claude history over time**.
 
-- **适配 Claude 新版分片导出** — 导出由单 ZIP 改为 `manifest` + 多个分类 ZIP，新增 `memories/{uuid}.json`、`reflections/`、`login_history.json`，全部支持；旧版单 ZIP 完全兼容
-- **导出文件夹一键导入** — 选择或拖入整个文件夹即可，按 manifest 精确核对分片完整性，缺片明确报出文件名（下载链接一次性，早发现才来得及重导）；一个文件夹里放了多次备份时可选择打开哪一份
-- **📚 档案库** — 保存多次导出的原始字节，支持切换、重命名、整套导出、逐个取出原件、逐份移除；收藏与标签**按档案隔离**，重开浏览器自动恢复上次的档案
-- **导入后可直接存入档案库** — 保存弹窗新增「📚 存入档案库」，不必再去档案库把同一批文件重选一遍；档案名自动取 manifest 的导出时间
-- **记忆文件不再被忽略** — `memory_files` 从旧版导出时代就在包里却从未被读取，现在自动列入「🧠 记忆」Tab，手工导入 `.md` 的步骤可以省了
-- **新增「🪞 回顾」Tab** — 展示 Claude 官方生成的月度回顾：主题分布、时间去向、在拓展的能力、值得想一想
-- **账户页新增登录记录** — 时间 / 地区 / 设备 / 方式
-- **对话按 uuid 去重** — 分批导入、重复导入同一份不再堆叠
-- **CSP 安全加固** — 页面声明 `default-src 'none'; connect-src 'none'`，把「零外部请求」交给浏览器强制执行；顺带堵住了对话正文里外部 Markdown 图片这条跟踪与泄露渠道
-- **申请持久化存储** — 自动调用 `navigator.storage.persist()`，获批后磁盘紧张时浏览器不会自动清理本站数据；档案库面板显示占用、配额与获批状态
-- 修复：补全 HTML 属性转义并清除全部内联 `onclick`（改为事件委托）、保存缓存的竞态与静默失败、对话回调竞态、两种模式 uuid 撞车取错对话；ZIP 导入开启 CRC32 校验以检出下载损坏
-- 平台注入的系统提示（`injected_prompt_block`）以折叠块呈现，不再被丢弃
-- 侧栏头部改为两行布局，标题与摘要不再被图标按钮挤到换行截断
-- 新增 [`CONTRIBUTING.md`](CONTRIBUTING.md)，写明四条产品硬约束与验证清单
+- **Support for Claude's new sharded export** — the export moved from a single ZIP to a `manifest` plus category ZIPs, adding `memories/{uuid}.json`, `reflections/` and `login_history.json`; all supported, and the legacy single ZIP still works unchanged
+- **One-click export-folder import** — pick or drop the whole folder; shard completeness is checked against the manifest and missing files are named explicitly (download links are single-use, so noticing early is what lets you re-export in time); if a folder holds several backups you choose which one to open
+- **📚 Archive library** — keep the raw bytes of several exports; switch, rename, export the whole set, take single originals back out, remove one at a time. Favorites and tags are **scoped per archive**, and the last archive is restored automatically on reopen
+- **Save straight into the library after importing** — the save dialog gains "📚 Add to archive library", so you no longer have to re-pick the same files inside the library; the archive is named from the manifest's export date
+- **Memory files are no longer ignored** — `memory_files` has shipped inside exports since the single-ZIP era but was never read; it now populates the "🧠 Memory" tab automatically, retiring the manual `.md` import step
+- **New "🪞 Reflections" tab** — Claude's official monthly reflection: topic mix, where your time went, skills you're expanding, worth thinking about
+- **Login history on the Account tab** — time / region / device / method
+- **Conversations deduplicated by uuid** — importing in batches, or importing the same export twice, no longer stacks up
+- **CSP hardening** — the page declares `default-src 'none'; connect-src 'none'`, so the browser enforces "zero external requests"; this also closes a tracking and leakage channel: external Markdown images inside conversation text used to be fetched for real
+- **Persistent storage requested** — `navigator.storage.persist()` is called automatically; once granted the browser will not evict this site's data under disk pressure. The archive panel shows usage, quota and grant status
+- Fixes: complete HTML attribute escaping and removal of every inline `onclick` (replaced by event delegation), a save-cache race and its silent failure, an open-conversation callback race, uuid collisions between the two modes; CRC32 verification on ZIP import to catch corrupted downloads
+- Platform-injected system prompts (`injected_prompt_block`) render as a collapsed block instead of being dropped
+- The sidebar header is now two rows, so the title and summary are no longer squeezed into truncation by the icon buttons
+- Added [`CONTRIBUTING.md`](CONTRIBUTING.md) with the four hard product constraints and a verification checklist
 
 **v5.7** *(2026-08-05)*
 
-- **空消息不再被静默丢弃** — Claude 当时生成失败留下的空消息改为显示灰色占位；此前会让对话后半段看起来只剩用户单方发言，被误认为查看器丢了数据
-- **纯附件消息**（只上传文件、一个字没打）不再被判空丢弃，此前会连附件一起消失
-- **全空对话不再从列表消失** — 默认收起以保持列表清爽，但过滤栏常驻「🫥 N 个全空对话已隐藏」标签，一点即展开
-- 对话卡片新增 `⚠ N` 徽章标出空消息数
-- 统计页新增 **🩺 数据体检** — 空消息数量/占比、受影响对话排行、按月分布，一键复制报告，不装 Python 也能自查
-- MD / PDF 导出同步输出占位说明，不再只留一个光秃秃的标题
+- **Empty messages are no longer silently dropped** — messages left empty by a failed generation render as a grey placeholder; previously the second half of a conversation appeared to lose one side entirely and was mistaken for viewer data loss
+- **Attachment-only messages** (a file uploaded with no text typed) are no longer judged empty and discarded, which previously took the attachment down with them
+- **All-empty conversations no longer disappear** from the list — collapsed by default, with a permanent "🫥 N all-empty conversations hidden" chip that expands them in one click
+- Conversation cards gain a `⚠ N` badge showing the empty-message count
+- New **🩺 Data Health Check** in the Statistics tab — empty-message count/share, worst-affected conversations, monthly distribution, one-click report copy; no Python or command line needed
+- Markdown / PDF export emit the same placeholder note instead of leaving a bare heading
 
 **v5.6** *(2026-07-23)*
 
-- **接入 Claude Code 本地会话** — 上传页新增「📂 打开 Claude Code 本地对话」，选择 `.claude` 目录即可只读浏览 `projects/**/*.jsonl`
-- 按项目分组，显示轮数 / Token / 大小 / 时间，标记活跃 ● 与 Agent 会话
-- 跨项目全文搜索
-- 通过归一化适配器复用主查看器的思考/工具折叠、导航条、对话内搜索与 MD 导出（MD 导出同步补全工具调用/结果）
-- 双读取后端 — 安全上下文用 File System Access API 懒加载，`file://` 自动降级为文件夹选择器
-- 与 Claude.ai 导出为独立可切换模式，侧栏 ⇄ 互切不清空。全程只读，绝不改动本地文件
+- **Claude Code local sessions** — "📂 Open Claude Code local conversations" on the upload screen; pick your `.claude` directory to browse `projects/**/*.jsonl` read-only
+- Grouped by project with turn count / tokens / size / time, marking active ● and Agent sessions
+- Cross-project full-text search
+- A normalization adapter reuses the main viewer's thinking/tool collapsing, navigator rail, in-conversation search and MD export (tool calls/results now included)
+- Dual read backends — File System Access API with lazy loading in secure contexts, automatic fallback to a folder picker on `file://`
+- An independent mode alongside Claude.ai exports, switchable from the sidebar without clearing either. Strictly read-only
 
 **v5.5** *(2026-07-10)*
 
-- 导出文件名以对话创建时间开头（如 `2026-05-26_1430_标题.md`），归档排序更自然
-- 导出内容标题层级规范化 — 消息头改为二级标题，正文中 Claude 自带的标题整体降级，大纲不再混乱
-- 附件代码围栏动态加长，内容含连续反引号时不再击穿格式，截断处增加提示
-- 文档头新增创建/更新时间与消息数元信息
-- 统计页月度柱状图修复拉伸变形（限制柱宽、只缩不放、最小柱高、悬停提示）
-- 活动热力图加大格子并新增月份 / 星期标签
+- Export filenames start with the conversation's creation time (e.g. `2026-05-26_1430_title.md`) for natural archival sorting
+- Heading levels normalized on export — message headers become H2 and Claude's own headings are demoted, so the outline stays coherent
+- Attachment code fences lengthen dynamically so runs of backticks no longer break the format; truncation points are labelled
+- Document header gains created/updated times and message count
+- Monthly bar chart no longer stretches out of shape (capped bar width, shrink-only, minimum bar height, hover tooltips)
+- Activity heatmap gains larger cells plus month and weekday labels
 
 **v5.4** *(2026-07-05)*
 
-- **移动端适配** — 手机上改为单栏「主从」布局：对话列表全宽，点开对话/统计/项目/记忆后详情全宽显示，返回即回列表
-- 解决了此前手机上右侧详情被挤成一条竖缝、看不了对话的问题；桌面两栏布局不变
+- **Mobile layout** — a single-column master/detail flow on phones: full-width conversation list, full-width detail after opening a conversation/stats/project/memory, back returns to the list
+- Fixes the previous state where the detail pane was squeezed into a sliver and conversations were unreadable on phones; the desktop two-column layout is unchanged
 
 **v5.3** *(2026-07-04)*
 
-- **个人记忆** — 导出 `memories.json` 里的全局个人记忆直接显示在「记忆」Tab（此前被忽略）
-- **工具调用渲染** — `tool_use` / `tool_result`（联网、代码分析、MCP 等）以默认折叠块补全显示，修复用过工具的对话内容缺失
-- **对话导航条** — 右侧竖条按提问定位，悬停展开、点击跳转
+- **Personal memory** — global personal memory from the export's `memories.json` now shows in the "Memory" tab (previously ignored)
+- **Tool call rendering** — `tool_use` / `tool_result` (web search, code analysis, MCP, …) render as collapsed blocks, fixing missing content in conversations that used tools
+- **Conversation navigator rail** — a vertical rail on the right anchored to your questions; hover to expand, click to jump
 
 **v5.2** *(2026-07-01)*
 
-- **舍弃 CDN，依赖全部内联** — marked.js、JSZip、KaTeX 及其字体全部打包进单文件，页面加载零外部请求、完全离线可用
-- 解决了此前 CDN 在部分网络下加载慢 / 失败的问题
-- 项目以 **GPL-3.0** 开源，封面与运行界面加入作者署名与版权声明
+- **CDN dropped, dependencies inlined** — marked.js, JSZip, KaTeX and its fonts are bundled into the single file; the page loads with zero external requests and works fully offline
+- Fixes the previous slow/failing CDN loads on some networks
+- The project is open sourced under **GPL-3.0**, with author attribution and copyright notices on the cover and in the running UI
 
 **v5.1** *(2026-06-28)*
 
-- **一键复制** — 消息 / 思考过程 / 附件内容
-- **间距优化** — 防止消息重叠、思考过程完整展示
+- **One-click copy** — messages / thinking / attachment content
+- **Spacing fixes** — no more overlapping messages, thinking blocks display in full
 
 **v5.0** *(2026-06-27)*
 
-- 稳定整合发布：在 v4 系列全部功能基础上，包含 LaTeX 公式渲染、混合渲染模式、逐次搜索匹配、不支持组件友好提示
+- Stable consolidated release: everything from the v4 series plus LaTeX rendering, hybrid render mode, step-through search matching, and friendly notices for unsupported components
 
-主要能力：
-- 数据查看：ZIP/JSON/MD 导入，对话/项目/记忆/账户，混合渲染，思考过程，附件展示，代码块复制，LaTeX 公式
-- 搜索：对话内逐次搜索 + 结果侧边栏 + 全局搜索（精准定位）
-- 统计：概览卡片、月度柱状图、按天活动热力图（点击筛选）、消息排行榜
-- 管理：收藏、标签、深色模式、IndexedDB 本地持久化
-- 导出：单条 Markdown/PDF（含公式）、全部对话批量 ZIP
+Core capabilities:
+- Viewing: ZIP/JSON/MD import, conversations/projects/memory/account, hybrid rendering, thinking, attachments, code copy, LaTeX
+- Search: in-conversation occurrence-level search + result sidebar + global search
+- Statistics: overview cards, monthly bar chart, daily activity heatmap (click to filter), message ranking
+- Management: favorites, tags, dark mode, IndexedDB persistence
+- Export: single Markdown/PDF (with formulas), batch ZIP of all conversations
 
-> 演进脉络：v1 对话查看与虚拟滚动 → v2 ZIP 导入与多类型数据 → v3 全局搜索与统计 → v4 搜索侧边栏、热力图、本地持久化、LaTeX、混合渲染 → v5 稳定整合发布 → v5.1 一键复制与间距优化 → v5.2 舍弃 CDN、依赖内联 → v5.3 个人记忆、工具调用、对话导航 → v5.4 移动端适配 → v5.5 MD 导出修复、统计图美化 → v5.6 接入 Claude Code 本地会话 → v5.7 空消息占位修复与数据体检 → v6.0 适配分片导出、档案库与 CSP 加固。
-
----
-
-## 🙏 致谢
-
-- [**@LiuHangyuWE**](https://github.com/LiuHangyuWE) — 档案库的设计思路（原始字节保真、多档案切换、收藏标签隔离、面板无障碍处理），以及多项安全与竞态修复、CSP nonce 加固思路，均来自 [PR #3](https://github.com/crownleo/ClaudeViewer/pull/3)。v6.0 因导出格式改为分片而重写了数据模型，但方向与相关代码来自这份贡献。
-
-  另外贡献了可选的 [macOS 桌面伴侣](macos/)（AppKit/WebKit 外壳、注入式适配器、构建脚本与测试），并在自己的 Apple Silicon Mac 上完成构建与实机验证。
-
-欢迎参与——动手前请先看 [贡献指南](CONTRIBUTING.md)。
+> Evolution: v1 conversation viewing & virtual scroll → v2 ZIP import & multi-type data → v3 global search & statistics → v4 search sidebar, heatmap, local persistence, LaTeX, hybrid rendering → v5 stable consolidation → v5.1 one-click copy & spacing → v5.2 drop CDN, inline dependencies → v5.3 personal memory, tool calls, conversation navigator → v5.4 mobile support → v5.5 MD export fixes & stats charts polish → v5.6 Claude Code local sessions → v5.7 empty-message placeholders & data health check → v6.0 sharded-export support, archive library & CSP hardening.
 
 ---
 
-## 🗺️ 路线图
+## 🗺️ Roadmap
 
-想了解项目未来的发展方向？查看 [**Roadmap 路线图**](docs/ROADMAP.md)，也欢迎在 [Issues](https://github.com/crownleo/ClaudeViewer/issues) 提出你的想法。
+Curious about where the project is headed? See the [**Roadmap**](docs/ROADMAP.md), and feel free to share ideas in [Issues](https://github.com/BigFlubba/ClaudeViewer/issues).
+
+---
+
+## 🙏 Acknowledgements
+
+- **Upstream: [crownleo/ClaudeViewer](https://github.com/crownleo/ClaudeViewer)** — the original single-file viewer this fork is built on (GPL-3.0). All upstream features, design, data model and code are crownleo's; this fork adds the English-first interface, import history, and optional Docker self-hosting on top of v6.0, and removes the optional macOS companion.
+
+- [**@LiuHangyuWE**](https://github.com/LiuHangyuWE) — the archive-library design (byte-faithful originals, switching between archives, per-archive favorites and tags, accessible panel handling), several security and race-condition fixes, and the CSP nonce idea all come from [PR #3](https://github.com/crownleo/ClaudeViewer/pull/3). v6.0 rewrote the data model because the export format became sharded, but the direction and much of the code come from that contribution. They also contributed the optional macOS desktop companion (kept in the upstream repo; removed from this fork).
+
+Contributions are welcome — please read the [contributing guide](CONTRIBUTING.md) first.
 
 ---
 
 ## ⭐ Star
 
-如果这个工具帮到了你，欢迎点个 Star 支持一下 ⭐
+If this tool helps you, a Star would mean a lot ⭐
 
-[![GitHub stars](https://img.shields.io/github/stars/crownleo/ClaudeViewer?style=for-the-badge&logo=github&label=Star&color=f5c518)](https://github.com/crownleo/ClaudeViewer/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/BigFlubba/ClaudeViewer?style=for-the-badge&logo=github&label=Star&color=f5c518)](https://github.com/BigFlubba/ClaudeViewer/stargazers)
 
 ---
 
-## 📄 许可证 & 署名
+## 📄 License & Attribution
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-本项目以 [GNU GPL-3.0](LICENSE) 开源。你可以自由使用、学习、修改、再分发，但**必须保留版权声明与作者署名**，且衍生作品需同样以 GPL-3.0 开源。
+This project is open source under the [GNU GPL-3.0](LICENSE). You are free to use, study, modify, and redistribute it, but **you must keep the copyright notice and author attribution**, and derivative works must also be licensed under GPL-3.0.
 
-- 作者：**crownleo**　·　小红书：**kingguan4**
-- GitHub：<https://github.com/crownleo/>（问题与联系请走 [Issues](https://github.com/crownleo/ClaudeViewer/issues)）
+- **Upstream author: [crownleo](https://github.com/crownleo/)** · Xiaohongshu: **kingguan4** — reach out via [Issues](https://github.com/crownleo/ClaudeViewer/issues)
+- **Fork maintained by [BigFlubba](https://github.com/BigFlubba)** — reach out via [Issues](https://github.com/BigFlubba/ClaudeViewer/issues)
 
-© 2026 crownleo · Released under GPL-3.0
+© 2026 crownleo (upstream) · Fork modifications © 2027 BigFlubba · Released under GPL-3.0
 
 ---
 
-*Claude 数据查看器 v6.0 · 个人数据，本地掌控*
+*Claude Data Viewer v6.1.0 (BigFlubba fork) · Your data, under your control*

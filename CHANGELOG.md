@@ -29,6 +29,13 @@ requests, `file://` compatible.
   processing stays in the visitor's browser.
 - **Repo hygiene**: issue templates (bug / feature / other), dependabot
   (actions + docker), pull-request template, SECURITY.md.
+- **English-only repository**: all documentation is English-only (upstream
+  kept bilingual zh/en docs; this fork keeps a single English README).
+- **macOS companion removed**: the optional upstream companion (`macos/` +
+  its build workflow) is dropped from this fork; the web viewer remains the
+  product. The upstream companion stays available in crownleo/ClaudeViewer.
+- **Upstream credited**: the README acknowledgements and license sections
+  credit crownleo/ClaudeViewer as the upstream project (GPL-3.0).
 
 ### Fixes
 

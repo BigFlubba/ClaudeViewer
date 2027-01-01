@@ -2,104 +2,121 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-> **Fork 说明（BigFlubba/ClaudeViewer，基于 crownleo v6.0）**
-> - **i18n**：默认英文、可一键切回中文。运行时字典 `I18N_EN` + `t(zh, vars)` 位于 IIFE 顶部（`APP_VERSION` 之后）；`LANG` 持久化于 `localStorage cv_lang`。静态骨架用 `data-i18n*` 属性 + `applyI18nStatic()`。新增界面文案一律写成 `t("中文键")` 并把中文键加入 `I18N_EN`，不要硬编码 UI 文本；语言切换经 `rerenderForLang()` 重渲染当前视图。
-> - **导入历史**：IndexedDB `claude_viewer_v4` 版本升为 **2**，新增 `history` store（keyPath `id`，索引 `importedAt`）；`histAdd/histList/histRemove`；`finalizeData` 对新导入记录（含 `pickExportDir` 记住的目录句柄）；上传页 `renderHistory` 渲染，`openHistoryEntry` 一键从本地目录重开。
-> - **Docker（可选）**：根目录 `Dockerfile`（nginx 服务 `claude_viewer.html`）、`docker-compose.yml` / `docker-compose.ghcr.yml`、`.github/workflows/docker-publish.yml`（发布/手动触发时推 GHCR，actions 全部 SHA 固定，参照 OpenHaven 模式）。
-> - **验证方式**：无头 jsdom harness（`%TEMP%\viewer-test`，DB 路径配 fake-indexeddb）+ `node --check`；未经同意不要驱动桌面浏览器。
-> - **发版同步**：`APP_VERSION`、`README.md` + `README.en.md`（双语同改）、`CHANGELOG.md`、必要时 `docs/ROADMAP.md`。
+> **Fork note (BigFlubba/ClaudeViewer, based on crownleo v6.0)**
+> - **English-only repo**: all documentation is English-only (upstream kept bilingual zh/en docs; here `README.md` is the single English README). The viewer itself defaults to English and keeps a one-click toggle back to Chinese.
+> - **i18n**: runtime dictionary `I18N_EN` + `t(zh, vars)` at the top of the IIFE (right after `APP_VERSION`); `LANG` persisted in `localStorage cv_lang` (default `'en'`). Static skeleton uses `data-i18n*` attributes + `applyI18nStatic()`. New UI text must be written as `t("中文键")` with the Chinese key added to `I18N_EN` — never hardcode UI text. Language switching re-renders the open view via `rerenderForLang()`.
+> - **Import history**: IndexedDB `claude_viewer_v4` bumped to version **2** with a `history` store (keyPath `id`, index `importedAt`); `histAdd/histList/histRemove`; `finalizeData` records fresh imports (including the directory handle remembered by `pickExportDir`); the upload screen renders via `renderHistory`, and `openHistoryEntry` re-opens a remembered local directory in one click.
+> - **Docker (optional)**: `Dockerfile` at the root (nginx serves `claude_viewer.html`), `docker-compose.yml` / `docker-compose.ghcr.yml`, `.github/workflows/docker-publish.yml` (pushes to GHCR on release / manual dispatch; all actions SHA-pinned, following the BigFlubba/OpenHaven pattern).
+> - **macOS companion removed**: the upstream `macos/` directory and its build workflow are dropped from this fork; the web viewer is the product.
+> - **Verification**: headless jsdom harness (`%TEMP%\viewer-test`, with `fake-indexeddb` for DB paths) + `node --check`; do not drive a desktop browser without asking first.
+> - **Release sync**: `APP_VERSION`, `README.md` (English-only), `CHANGELOG.md`, and `docs/ROADMAP.md` when needed.
 
-## 项目性质
+## Nature of the project
 
-ClaudeViewer 是一个**单文件**浏览器应用：`claude_viewer.html`（约 940 KB，含内联依赖）。没有构建系统、没有依赖管理器、没有测试框架。改代码 = 直接编辑这一个文件，改完在浏览器里刷新即可验证。
+ClaudeViewer is a **single-file** browser application: `claude_viewer.html` (~1 MB including inlined dependencies). No build system, no dependency manager, no test framework. Editing code = editing this one file; verify by refreshing it in a browser.
 
-产品底线（来自 `docs/ROADMAP.md`，任何新功能都必须遵守，违背者不做）：
+Product bottom lines (from `docs/ROADMAP.md`; every new feature must respect them, violations are not done):
 
-1. **本地优先** — 数据只在浏览器内处理，绝不上传，不引入后端。
-2. **单文件优先** — 核心查看器永远是一个可双击打开的 HTML；重型能力只能做成可选伴侣。
-3. **零外部请求** — 不得新增 CDN 链接、外部字体、fetch 到第三方；不得埋点追踪。
-4. `file://` 直接打开必须可用（因此不能依赖 fetch 本地文件、module script、Service Worker 等受 origin 限制的能力）。
+1. **Local-first** — data is processed only in the browser, never uploaded, no backend.
+2. **Single-file-first** — the core viewer is always one double-clickable HTML; heavy capabilities may only be optional companions.
+3. **Zero external requests** — no new CDN links, external fonts, third-party fetch; no telemetry.
+4. **`file://` must work** — so no dependence on fetch for local files, module scripts, Service Workers or other origin-restricted features.
 
-`claude_viewer.html` 头部有 GPL-3.0 版权声明与作者署名注释（第 5–17 行）以及页面内的署名区块（`.u-credit` / `.sb-credit`），**任何修改都必须保留**。
+The header of `claude_viewer.html` carries the GPL-3.0 copyright and author-attribution comments plus the in-page attribution blocks (`.u-credit` / `.sb-credit`); **every modification must preserve them**.
 
-## 常用命令
+## Common commands
 
 ```bash
-# 运行：直接用浏览器打开（推荐 Chrome/Edge）
+# Run: open directly in a browser (Chrome/Edge recommended)
 start claude_viewer.html                    # Windows
-python -m http.server 8000                  # 需要测试 File System Access API 时用 localhost
+python -m http.server 8000                  # use localhost when testing the File System Access API
 
-# 演示数据（内联的 DEMO_DATA，无需导入文件）
-# 打开 claude_viewer.html?demo=1
+# Demo data (inline DEMO_DATA, no import needed)
+# open claude_viewer.html?demo=1
 
-# 仅在新增/升级三方库时才需要跑（会重写 claude_viewer.html 的 vendor 区块）
+# Only needed when adding/upgrading a third-party library (rewrites the vendor block)
 python build/build.py
+
+# Optional self-hosting
+docker compose up -d --build                # serves on http://localhost:8080
 ```
 
-没有 lint / test 命令。验证靠手动：导入 ZIP → 看对话（含 thinking / 工具调用 / LaTeX / 附件）→ 对话内搜索 → 全局搜索 → 统计页 → 导出 MD/PDF → 深色模式 → 移动端窄屏 → Claude Code 模式。
+There are no lint / test commands. Verification is manual: import a ZIP → inspect conversations (thinking / tool calls / LaTeX / attachments) → in-conversation search → global search → statistics → export MD/PDF → dark mode → mobile narrow screen → Claude Code mode. Headless jsdom harnesses are also accepted (see fork note).
 
-## 文件内部结构（按行区间）
+## Internal file structure (by line ranges)
 
-`claude_viewer.html` 共约 2600 行，但第 21–46 行是压缩后的单行巨型内容——**不要整文件读取，也不要用 grep 不带行号范围地扫**：
+`claude_viewer.html` is ~2,650 lines, but lines 21–46 are one giant compressed line — **do not read the whole file, and do not grep it without line ranges**:
 
-| 行区间 | 内容 |
+| Range | Content |
 |---|---|
-| 1–20 | `<head>` + GPL 版权注释 |
-| 21–46 | `<!-- vendor:start … vendor:end -->` **由 `build/build.py` 生成，禁止手改**：JSZip 3.10.1、marked 9.1.6、KaTeX 0.16.9（JS/CSS/base64 字体）、auto-render |
-| 47–578 | 全部 CSS。主题靠 `:root` / `[data-theme="dark"]` 的 CSS 变量，深色模式只切 `data-theme` |
-| 580–702 | HTML 骨架：`#upload-screen`、`#main-screen`（`#sidebar` + `#content-area`）、`#modal-overlay`、`#loading`、`#print-area` |
-| 703–2623 | 全部 JS，单个 `(function(){'use strict'; … })()` IIFE |
+| 1–20 | `<head>` + GPL copyright comment |
+| 21–46 | `<!-- vendor:start … vendor:end -->` **generated by `build/build.py`, do not hand-edit**: JSZip 3.10.1, marked 9.1.6, KaTeX 0.16.9 (JS/CSS/base64 fonts), auto-render |
+| ~47–590 | All CSS. Theming via `:root` / `[data-theme="dark"]` CSS variables; dark mode only toggles `data-theme` |
+| ~590–720 | HTML skeleton: `#upload-screen`, `#main-screen` (`#sidebar` + `#content-area`), `#modal-overlay`, `#loading`, `#print-area` |
+| ~720–2650 | All JS, one `(function(){'use strict'; … })()` IIFE |
 
-JS 内部顺序：常量与 `DEMO_DATA` → STATE → IndexedDB → DOM 引用 → 导入解析 → Tab/侧栏渲染 → 统计 → 对话渲染 → 搜索 → 导出 → Claude Code 模式 → 工具函数 → 事件绑定。
+(Ranges shift as the file grows — locate sections by searching for their anchor strings, not by trusting these numbers.)
 
-## 架构要点
+JS internal order: constants and `DEMO_DATA` → i18n module (`APP_VERSION`, `LANG`, `I18N_EN`, `t()`, `applyI18nStatic()`) → STATE → IndexedDB (incl. the `history` store helpers) → DOM references → import parsing → tab/sidebar rendering → statistics → conversation rendering → search → export → Claude Code mode → utilities → event binding.
 
-### 两种数据模式，一套查看器
+## Architecture notes
 
-`appMode` 为 `'export'`（Claude.ai 导出包）或 `'cc'`（Claude Code 本地会话），侧栏 ⇄ 按钮切换，互不清空（`applyMode()`）。
+### Two data modes, one viewer
 
-- **export 模式**：`loadFiles()` → `parseZip()` / `classifyJson()` / `classifyMd()` 按文件名把数据塞进 `appData{convs,projects,memories,account,globalMemory}` → `finalizeData()` 过滤空对话、按 uuid 去重项目、生成 `filteredConvs` 列表摘要。
-- **cc 模式**：`CCStore` 是文件访问抽象，两套后端——安全上下文用 File System Access API（`showDirectoryPicker`，懒加载单个文件），`file://` 降级为 `<input webkitdirectory>`（`ccPickWebkitDir` + `ccIndexWebFiles` 一次性索引）。**全程只读，绝不写用户的 `.claude` 目录。**
+`appMode` is `'export'` (Claude.ai export package) or `'cc'` (Claude Code local sessions); the sidebar ⇄ button switches modes and neither clears the other (`applyMode()`).
 
-关键设计：`ccToConv()` 是**归一化适配器**，把 `projects/**/*.jsonl` 逐行记录转成与导出包同构的 conv 对象（`{uuid,name,created_at,chat_messages[{sender,content[]}],_cc:{…}}`），塞进 `ccConvCache`。因此 `openConv()`、渲染、导航条、对话内搜索、MD 导出全部零改动复用。**新增数据来源时照此模式做适配器，不要在渲染层加分支。**
+- **export mode**: `loadFiles()` → `parseZip()` / `classifyJson()` / `classifyMd()` route data by filename into `appData{convs,projects,memories,account,globalMemory}` → `finalizeData()` filters empty conversations, dedupes projects by uuid, builds the `filteredConvs` list summary, and records the import into the history store.
+- **cc mode**: `CCStore` is the file-access abstraction with two backends — File System Access API (`showDirectoryPicker`, lazy single-file loading) in secure contexts, automatic fallback to `<input webkitdirectory>` (`ccPickWebkitDir` + `ccIndexWebFiles`) on `file://`. **Strictly read-only; never writes the user's `.claude` directory.**
 
-消息内容统一是 `content[]` 块数组，块类型：`text` / `thinking` / `tool_use` / `tool_result`，分别由 `buildMsg` 里的 `buildThinking` / `buildToolBlock` / `buildAttachment` 渲染。
+Key design: `ccToConv()` is the **normalization adapter** — it converts `projects/**/*.jsonl` records into conv objects shaped like the export package (`{uuid,name,created_at,chat_messages[{sender,content[]}],_cc:{…}}`) and pushes them into `ccConvCache`. `openConv()`, rendering, the navigator rail, in-conversation search and MD export are therefore reused with zero changes. **For a new data source, build an adapter in this pattern; do not add branches in the rendering layer.**
 
-### 渲染：全渲染 / 虚拟滚动双模式
+Message content is uniformly a `content[]` block array; block types `text` / `thinking` / `tool_use` / `tool_result` are rendered by `buildThinking` / `buildToolBlock` / `buildAttachment` inside `buildMsg`.
 
-`initVS()` 按 `FULL_RENDER_THRESHOLD`(=500) 选择：
+### i18n (fork addition)
 
-- `initFullRender()` — 消息全部进普通文档流（流畅 + 浏览器 Ctrl+F 可用）。
-- `initVirtualScroll()` — 绝对定位 + `heights/offsets` 估高，滚动时 `renderVisible()` 在 rAF 里补渲染并回填真实高度。
+`LANG` comes from `localStorage cv_lang` (default `'en'`). Every user-facing string is wrapped as `t("中文键")`; the dictionary `I18N_EN` maps the Chinese source string to English (the key itself is the zh fallback). `t(zh, vars)` interpolates `{var}` placeholders. Static skeleton text carries `data-i18n*` attributes applied by `applyI18nStatic()`; `setLang()` persists the choice and calls `rerenderForLang()` to re-render the current view, title and static text. When adding UI text, always go through `t()` and add the key to `I18N_EN`.
 
-**改任何会影响消息高度的东西（折叠块展开、图片、KaTeX 渲染完成）时，虚拟滚动模式下必须调用 `reflowMsgHeight(wrap)` 回填高度**，否则后续消息位置全错。跨两种模式取消息位置一律走 `msgTop(idx)`，别直接读 `offsets`。
+### Import history (fork addition)
 
-### 搜索
+IndexedDB `claude_viewer_v4` version **2** adds a `history` object store (keyPath `id`, index `importedAt`). `histAdd/histList/histRemove` manage it; `finalizeData(fromCache)` records a fresh import (`{id,name,importedAt,convs,msgs,memories,dirHandle}`); `renderHistory()` renders the last 8 rows on the upload screen; `openHistoryEntry()` re-opens a remembered directory handle (permission re-request handled; falls back to the file picker otherwise).
 
-- 对话内：`doSearch()` 收集命中 → `applyHL()`/`hlEl()` 注入 `<mark>`，`removeHL()` 还原；`nextHit()` 逐次跳转，`renderSrchSidebar()` 是结果面板。高亮是对已渲染 DOM 做的，虚拟滚动模式下每次 `renderVisible()` 后会重新 `applyHL()`。
-- 跨对话：`doGlobalSearch()`（export 模式，扫 `appData.convs`）与 `doCCSearch()` → `CCStore.searchAll()`（cc 模式，逐文件读文本）。
+### Rendering: full-render / virtual-scroll dual mode
 
-### 导出
+`initVS()` picks by `FULL_RENDER_THRESHOLD` (=500):
 
-- MD：`convToMd()` + `shiftMdHeadings()`（把正文标题整体降 2 级，围栏内不动）+ `mdFence()`（围栏长度 = 内容中最长反引号串 +1，防击穿）。文件名以对话创建时间开头。
-- PDF：`renderMdForExport()` 在父窗口用已内联的 marked + KaTeX **预渲染**，把 HTML 烘焙进弹窗——弹窗里没有任何脚本，才能离线打印。
-- 批量：`exportAllZip()` 用 JSZip 打包。
+- `initFullRender()` — all messages in normal document flow (smooth + browser Ctrl+F works).
+- `initVirtualScroll()` — absolute positioning + `heights/offsets` estimates; `renderVisible()` backfills real heights on rAF while scrolling.
 
-### 持久化
+**When changing anything that affects message height (collapsible expansion, images, KaTeX finishing), call `reflowMsgHeight(wrap)` in virtual-scroll mode**, or every following message lands wrong. Read message positions via `msgTop(idx)` in both modes, never `offsets` directly.
 
-- IndexedDB `claude_viewer_v4` / objectStore `store`：完整 `appData`（仅当用户选择「保存到本地」）。
-- localStorage：`cv_favs`（收藏）、`cv_tags`（标签）、`cv_dark`、`cv_cachemode`（`always`/`never`/空）。不存对话内容。
+### Search
 
-## 编码约定
+- In-conversation: `doSearch()` collects hits → `applyHL()`/`hlEl()` inject `<mark>`, `removeHL()` restores; `nextHit()` steps through them; `renderSrchSidebar()` is the results panel. Highlighting operates on rendered DOM, so in virtual-scroll mode `applyHL()` is re-run after each `renderVisible()`.
+- Cross-conversation: `doGlobalSearch()` (export mode, scans `appData.convs`) and `doCCSearch()` → `CCStore.searchAll()` (cc mode, reads file text).
 
-- 版本号只有一处：JS 顶部的 `APP_VERSION`，运行时覆盖 `document.title` 和 `#ver-badge`。`<head>` 里的静态 `<title>` 自 v5.7 起**不带版本号**（此前长期停留在 v5.5，在 JS 执行前/GitHub 浏览源码时会显示过时版本，造成误解），不要再往里加版本号。
-- 全部用原生 API，不引框架、不引 npm。新库只能通过 `build/build.py` 内联，且要先确认体积与「零外部请求」是否值得。
-- DOM 用 `$(id)` 取，常用节点在 703 行后统一声明为 const；风格是紧凑单行 + 中文注释标注版本来源（如 `// v5.6: …`），跟随周围写法。
-- 任何插入用户/对话文本的地方走 `esc()`（`innerHTML` 场景）或 `textContent`。
-- 其他工具函数：`fmtDate`/`fmtFull`/`fmtFileTime`/`fmtTok`/`formatBytes`/`download`。
+### Export
 
-## 发布
+- MD: `convToMd()` + `shiftMdHeadings()` (demotes body headings by 2 levels, fences untouched) + `mdFence()` (fence length = longest backtick run in content + 1, prevents breakage). Filenames start with the conversation creation time.
+- PDF: `renderMdForExport()` pre-renders with the inlined marked + KaTeX in the parent window and bakes the HTML into a popup — the popup has no scripts, so it prints offline.
+- Batch: `exportAllZip()` packs with JSZip.
 
-- 发版快照放 `_release/claude_viewer_v{X.Y}.html`；`.gitignore` 忽略 `_*/`，不入库。
-- 同步更新：`APP_VERSION`、`README.md` + `README.en.md`（功能表 + 版本历史，双语必须同时改）、必要时 `docs/ROADMAP.md`。
-- `vercel.json` 把 `/` rewrite 到 `/claude_viewer.html`，在线体验站即由此部署。
+### Persistence
+
+- IndexedDB `claude_viewer_v4` (version 2): objectStore `store` holds the full `appData` (only when the user chooses "save locally"); objectStore `history` holds import-history records (fork addition).
+- localStorage: `cv_favs` (favorites), `cv_tags` (tags), `cv_dark`, `cv_cachemode` (`always`/`never`/empty), `cv_lang` (fork addition), `cv_active_arc`. No conversation content.
+- IndexedDB `claude_viewer_archives_v1`: the archive library (raw bytes).
+
+## Coding conventions
+
+- The version number lives in exactly one place: `APP_VERSION` at the top of the JS; it overrides `document.title` and `#ver-badge` at runtime. The static `<title>` in `<head>` carries **no version** since v5.7 — do not add one.
+- Native APIs only; no frameworks, no npm. New libraries go through `build/build.py` inlining only, after checking the size cost against the "zero external requests" rule.
+- Fetch DOM with `$(id)`; common nodes are declared as consts after the skeleton. Style: compact single lines with comments noting the version origin (e.g. `// v6.1.0: …`); in this fork, write new comments in English.
+- Everywhere user/conversation text is inserted: `esc()` for `innerHTML`, `textContent` otherwise.
+- Other utilities: `fmtDate`/`fmtFull`/`fmtFileTime`/`fmtTok`/`formatBytes`/`download`.
+
+## Releases
+
+- Release snapshots go to `_release/claude_viewer_v{X.Y}.html`; `.gitignore` ignores `_*/`, so they stay out of the repo.
+- Sync on release: `APP_VERSION`, `README.md` (English-only — there is no second README), `CHANGELOG.md`, and `docs/ROADMAP.md` when needed.
+- Publishing a GitHub release triggers `.github/workflows/docker-publish.yml`, which builds and pushes the GHCR image (tag = release tag without the leading `v`, plus `latest`).
+- `vercel.json` rewrites `/` → `/claude_viewer.html`; the upstream online demo is deployed that way.
