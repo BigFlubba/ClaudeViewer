@@ -35,46 +35,27 @@ jobs:
       configs: ${{ steps.filter.outputs.configs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
         with:
-          fetch-depth: 0
-      # Classify the diff with plain git instead of dorny/paths-filter: on this
-      # repo a fresh third-party action fails to resolve, so any run using one
-      # dies at startup with zero jobs (startup_failure), while actions/checkout
-      # and run steps run fine. The git diff produces the same true/false
-      # outputs the gated jobs consume, for both push and pull_request events.
-      - id: filter
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
-          BEFORE: ${{ github.event.before }}
-        run: |
-          set -eu
-          if [ "$EVENT_NAME" = "pull_request" ]; then
-            # The checkout is the PR merge commit; diff it against the merge
-            # base with the target branch so only this PR's own changes count.
-            git fetch --no-tags --prune origin "$BASE_REF"
-            BASE_SHA=$(git merge-base HEAD FETCH_HEAD)
-          else
-            BASE_SHA="$BEFORE"
-            # A new branch or force-push reports all zeros; anchor to the root
-            # commit so the diff is still well-defined.
-            if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
-              BASE_SHA=$(git rev-list --max-parents=0 HEAD | tail -1)
-            fi
-          fi
-          CHANGED=$(git diff --name-only "$BASE_SHA" HEAD)
-          echo "Changed files:"
-          echo "$CHANGED"
-          setflag() {
-            if printf '%s\n' "$CHANGED" | grep -Eq "$2"; then
-              echo "$1=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "$1=false" >> "$GITHUB_OUTPUT"
-            fi
-          }
-          setflag viewer '^(claude_viewer\.html|tests/|\.github/workflows/test\.yml)'
-          setflag docker '^(claude_viewer\.html|server/|^Dockerfile$|^\.dockerignore$|^docker-compose[^/]*\.yml$|\.github/workflows/test\.yml)'
-          setflag configs '^(release-please-config\.json|^\.release-please-manifest\.json$|^\.github/workflows/|^docker-compose[^/]*\.yml$)'
+          filters: |
+            viewer:
+              - 'claude_viewer.html'
+              - 'tests/**'
+              - '.github/workflows/test.yml'
+            docker:
+              - 'claude_viewer.html'
+              - 'server/**'
+              - 'Dockerfile'
+              - '.dockerignore'
+              - 'docker-compose*.yml'
+              - '.github/workflows/test.yml'
+            configs:
+              - 'release-please-config.json'
+              - '.release-please-manifest.json'
+              - '.github/workflows/**'
+              - 'docker-compose*.yml'
+              - '.github/workflows/test.yml'
 
   # Viewer harnesses: syntax check plus the jsdom i18n/history/server tests,
   # all run against the committed claude_viewer.html.
